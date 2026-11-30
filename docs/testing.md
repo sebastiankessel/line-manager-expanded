@@ -41,7 +41,7 @@ each run, look for lines starting with `[line_manager_stats]` in
 - [ ] UI Overhaul's "Line Manager" setting off: our columns show
 - [x] Mod added to an existing save, and removed again: the save loads, no errors
 - [x] No `[line_manager_stats]` error lines in the log
-- [ ] Mod Hub validation (upload screen, without publishing) passes
+- [x] Mod Hub validation (upload screen, without publishing) passes
 
 ## Results (2026-11-29, build 40444)
 
@@ -51,4 +51,5 @@ each run, look for lines starting with `[line_manager_stats]` in
   row lines its content up from the right; fixed-width slots for the icon had no effect in game).
 - UI Overhaul above this mod: UI Overhaul's rows win (its own check); below: our columns, and UI
   Overhaul logs that it steps back for this mod.
-- Not yet run: font sizes other than medium, 100+ lines scrolling, Mod Hub validation with the new cover.
+- Mod Hub validation (PC and console) passes with the cover image.
+- Not yet run: font sizes other than medium, 100+ lines scrolling, removing the mod from a save.
