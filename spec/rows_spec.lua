@@ -86,6 +86,13 @@ describe("rows", function()
 		assert.equals(1, original.args.n)
 	end)
 
+	it("marks its own layout and the original's wrapper, for the stylesheet", function()
+		line(10, { vehicles = 2, balance = 5, cargo = {}, oldest = 0 })
+		local node = render({ entity = 10 })
+		assert.equals("lms-row", node.meta.class)
+		assert.equals("lms-icons", node.children[2].meta.class)
+	end)
+
 	it("(b) renders cargo, vehicles and balance before the original", function()
 		line(10, { vehicles = 2, balance = 5, cargo = { 0, 1 }, oldest = 0 })
 		local node, info = render({ entity = 10 })

@@ -18,26 +18,37 @@ function data()
 		return api.gui.genericRep.get(api.gui.genericRep.find("::/gui/main/default_colors.gres")).data
 	end)
 	local row = "R::LmsRowInfo "
-	add(row .. "BoxLayout!lms-info", { innerSpacing = { 10, 0 }, margin = { 0, 8, 0, 0 } })
-	-- three 16-wide icons and their spacing: a fixed width, so the columns after it line up
+	-- The replacement's own layout: packed to the left at its natural width. Left to the game, it
+	-- filled the rest of the row and centred its content, so a wider cargo column or a problem icon
+	-- moved every column of that row (observed in game).
+	local own = "R::LmsManagerNotificationWidget "
+	add(own .. "BoxLayout!lms-row", { gravity = { 0, 0.5 }, innerSpacing = { 0, 0 } })
+	add(own .. "BoxLayout!lms-icons", { gravity = { 0, 0.5 } })
+	add(row .. "BoxLayout!lms-info", { innerSpacing = { 6, 0 }, margin = { 0, 4, 0, 0 }, gravity = { 0, 0.5 } })
+	-- three 16-wide icons and their spacing: a fixed width (on the cell and its layout), so the
+	-- columns after it line up
+	add(row .. "Component!lms-cargo", { size = { 52, -1 }, gravity = { 0, 0.5 } })
 	add(row .. "BoxLayout!lms-cargo-icons", { innerSpacing = { 2, 0 }, gravity = { 0, 0.5 }, size = { 52, -1 } })
 	add(row .. "ImageView!lms-cargo-icon", { size = { 16, 16 }, margin = { 0, 0, 0, 0 },
 		padding = { 0, 0, 0, 0 }, gravity = { 0, 0.5 } })
 	add(row .. "TextView!lms-cargo-more", { minSize = { 16, -1 }, textAlignment = { 0, 0.5 } })
 	add(row .. "TextView!lms-count", { size = { 28, -1 }, textAlignment = { 1, 0.5 } })
 	add(row .. "TextView!lms-money", { size = { 64, -1 }, textAlignment = { 1, 0.5 } })
-	add(row .. "TextView!lms-load", { size = { 40, -1 }, textAlignment = { 1, 0.5 } })
+	add(row .. "TextView!lms-load", { size = { 36, -1 }, textAlignment = { 1, 0.5 } })
 	add(row .. "ImageView!lms-condition", { size = { 16, 16 }, gravity = { 0, 0.5 } })
 	add(row .. "Component!lms-condition", { size = { 16, 16 } })
+	-- the age ("55 years") needs its room: the vehicle row cut it to its first letters (observed in game)
+	add(row .. "TextView!lms-age", { minSize = { 56, -1 }, textAlignment = { 0, 0.5 } })
 	if ok and type(colors) == "table" and colors.NeutralMedium then
 		add(row .. "TextView!lms-young", { color = colors.NeutralMedium })
 	end
 	-- wider figures at medium and large text, where "$-199 K" lost its last letter (observed by
 	-- UI Overhaul in game)
-	for font, widths in pairs({ medium = { 30, 72, 44 }, large = { 34, 84, 50 } }) do
+	for font, widths in pairs({ medium = { 30, 72, 40, 64 }, large = { 34, 84, 46, 74 } }) do
 		add("!font-" .. font .. " " .. row .. "TextView!lms-count", { size = { widths[1], -1 } })
 		add("!font-" .. font .. " " .. row .. "TextView!lms-money", { size = { widths[2], -1 } })
 		add("!font-" .. font .. " " .. row .. "TextView!lms-load", { size = { widths[3], -1 } })
+		add("!font-" .. font .. " " .. row .. "TextView!lms-age", { minSize = { widths[4], -1 } })
 	end
 	-- The game's own elements, in the Line Manager window only.
 	local lm = "#menu.management "
@@ -54,7 +65,8 @@ function data()
 	local vm = lm .. "R::VehicleManager "
 	add(vm .. "R::ToggleSelectVehicle", { maxSize = { 32, -1 } })
 	add(vm .. "R::VehicleLineSmall", { maxSize = { 32, -1 } })
-	add(vm .. "R::VehicleName", { maxSize = { 130, -1 } })
+	-- 100 leaves room for the age (130, UI Overhaul's width, cut it off; observed in game)
+	add(vm .. "R::VehicleName", { maxSize = { 100, -1 } })
 	add(vm .. "R::VehicleIcon R::VehicleWidget ScrollArea!vehicle-list", { size = { 80, -1 } })
 	return result
 end

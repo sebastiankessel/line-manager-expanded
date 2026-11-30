@@ -183,8 +183,10 @@ local Replacement = react.RegisterRecipe("LmsManagerNotificationWidget", functio
 	end)
 	if not ok then log.once("could not set up a row: " .. tostring(err)) end
 	local node = original(params)
-	if node ~= nil then children[#children + 1] = builtin.BoxLayout{ children = { node } } end
-	return horizontal(children)
+	if node ~= nil then
+		children[#children + 1] = builtin.BoxLayout{ meta = { class = "lms-icons" }, children = { node } }
+	end
+	return horizontal(children, "lms-row")
 end)
 
 --- Called by install.lua before the UI starts.
