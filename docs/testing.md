@@ -1,7 +1,7 @@
 # In-game test checklist
 
 Deploy with `tools/deploy.sh`, start the game with the mod enabled, then check each point. After
-each run, look for lines starting with `[line_manager_stats]` in
+each run, look for lines starting with `[kesso247_line_manager_stats]` in
 `~/Library/Application Support/Steam/userdata/<id>/3493540/local/crash_dump/stdout.txt`.
 
 ## Line rows
@@ -40,13 +40,13 @@ each run, look for lines starting with `[line_manager_stats]` in
 - [x] UI Overhaul above this mod: UI Overhaul's rows; no errors
 - [ ] UI Overhaul's "Line Manager" setting off: our columns show
 - [x] Mod added to an existing save, and removed again: the save loads, no errors
-- [x] No `[line_manager_stats]` error lines in the log
+- [x] No `[kesso247_line_manager_stats]` error lines in the log
 - [x] Mod Hub validation (upload screen, without publishing) passes
 
 ## Results (2026-11-29, build 40444)
 
 - Vanilla test game and the user's own save (with Improved Line Manager and other GUI mods): columns
-  shown, no `[line_manager_stats]` lines in the log.
+  shown, no `[kesso247_line_manager_stats]` lines in the log.
 - Known limit: a line row with a game problem icon sits one icon-width to the left of the others (the
   row lines its content up from the right; fixed-width slots for the icon had no effect in game).
 - UI Overhaul above this mod: UI Overhaul's rows win (its own check); below: our columns, and UI

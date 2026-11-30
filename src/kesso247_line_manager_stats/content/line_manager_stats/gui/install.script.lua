@@ -9,7 +9,7 @@ local function call(name, replacement_api)
 		local install = require(INSTALL)
 		install[name](replacement_api)
 	end)
-	if not ok then debugPrint("[line_manager_stats] " .. name .. " failed: " .. tostring(err)) end
+	if not ok then debugPrint("[kesso247_line_manager_stats] " .. name .. " failed: " .. tostring(err)) end
 end
 
 function stub.early(replacement_api) call("early", replacement_api) end

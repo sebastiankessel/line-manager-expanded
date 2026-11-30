@@ -8,8 +8,8 @@
 # removes it again. Dev only, not shipped.
 #
 # Publishing writes _metadata/mod.io_fileid.txt into the staging copy; it links the mod to its
-# mod.io entry. If the repo lacks it, it is copied back (commit it), so later uploads update the
-# existing mod.io entry instead of creating a new one.
+# mod.io entry. Every _metadata file the repo lacks is copied back (commit it), so later uploads update
+# the existing mod.io entry instead of creating a new one, and nothing Mod Hub wrote there is lost.
 #
 # Usage: tools/deploy.sh [--remove]
 # The staging area is found automatically (macOS Steam); set TF3_STAGING to override.
@@ -25,10 +25,17 @@ if [ "${1:-}" = "--remove" ]; then remove=1; fi
 staging="${TF3_STAGING:-$(ls -d "$HOME/Library/Application Support/Steam/userdata/"*/3493540/local/staging_area 2>/dev/null | head -n 1)}"
 [ -d "$staging" ] || { echo "staging area not found; set TF3_STAGING" >&2; exit 1; }
 
-link="_metadata/mod.io_fileid.txt"
-if [ -f "$staging/$name/$link" ] && [ ! -f "$dir/$link" ]; then
-	cp "$staging/$name/$link" "$dir/$link"
-	echo "adopted $dir/$link from the staging area; commit it"
+# Files the game wrote into the staging copy's _metadata (mod.io_fileid.txt after the first upload, a
+# logo set in Mod Hub ...) that the repo lacks are copied back first, so replacing the copy loses none.
+if [ -d "$staging/$name/_metadata" ]; then
+	for file in "$staging/$name/_metadata/"*; do
+		[ -f "$file" ] || continue
+		base="$(basename "$file")"
+		if [ ! -f "$dir/_metadata/$base" ]; then
+			cp "$file" "$dir/_metadata/$base"
+			echo "adopted _metadata/$base from the staging area; commit it"
+		fi
+	done
 fi
 rm -rf "${staging:?}/$name"
 if [ "$remove" -eq 1 ]; then

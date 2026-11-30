@@ -33,7 +33,8 @@ savegame. All are on by default. Hover over a setting's name for what it shows.
 
 So the columns line up, line names in the Line Manager get a fixed width and long names are cut
 short. In the vehicle list, the vehicle picture gets a fixed width and a long train scrolls inside
-it. These layout changes stay even with every column switched off.
+it. These layout changes stay even with every column switched off, and when another Line
+Manager mod's version of the rows is used (it comes first in the mod list).
 
 ## Install
 
@@ -56,7 +57,7 @@ If you use other mods that change the Line Manager, this mod only works when it 
 ## Reporting a problem
 
 Name the window, your mod list in its order, and add the lines starting with
-`[line_manager_stats]` from the game log: `stdout.txt` in
+`[kesso247_line_manager_stats]` from the game log: `stdout.txt` in
 `Steam/userdata/<your Steam id>/3493540/local/crash_dump` (copy it before you start the game again).
 
 ## Development

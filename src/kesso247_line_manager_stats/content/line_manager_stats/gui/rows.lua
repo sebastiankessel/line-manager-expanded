@@ -51,15 +51,18 @@ local function now()
 end
 
 --- Plain data for a row (engine reads only: runs in the timer callback).
+-- Each result names its entity: the list can reuse a row for another entity, and until the timer
+-- reads again the state still holds the previous entity's figures.
 local function read(entity)
 	local t = now()
 	if line_data.is_line(entity) then
 		local d = line_data.read(entity, t)
-		return d and { kind = "line", data = d, now = t, year = api.util.getDefaultYearDuration() } or nil
+		return d and { entity = entity, kind = "line", data = d, now = t, year = api.util.getDefaultYearDuration() }
+			or nil
 	end
 	if vehicle_data.is_vehicle(entity) then
 		local d = vehicle_data.read(entity)
-		return d and { kind = "vehicle", data = d, now = t } or nil
+		return d and { entity = entity, kind = "vehicle", data = d, now = t } or nil
 	end
 	return nil
 end
@@ -143,11 +146,12 @@ local RowInfo = react.RegisterRecipe("LmsRowInfo", function(entity)
 	local state = engine_react_util.useStepStateTimer(function()
 		local ok, r = pcall(read, entity)
 		if ok then return r end
-		return { kind = "error", message = tostring(r) }
+		return { entity = entity, kind = "error", message = tostring(r) }
 	end, REFRESH)
 	local ok, node = pcall(function()
 		local r = state:old()
-		if r == nil then return horizontal({}, "lms-info") end
+		-- nothing until this row's own entity has been read (a reused row; see `read`)
+		if r == nil or r.entity ~= entity then return horizontal({}, "lms-info") end
 		if r.kind == "error" then
 			log.once("could not read a row: " .. r.message)
 			return horizontal({}, "lms-info")

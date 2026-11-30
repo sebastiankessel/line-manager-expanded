@@ -17,8 +17,11 @@ local ROWS = "kesso247_line_manager_stats::/line_manager_stats/gui/rows.lua"
 
 local install = {}
 
--- mods that replaced the widget, in call order (each once)
+-- mods that replaced the widget, in call order (each once), and each one's (last) replacement
 install.replacers = {}
+local replacement_of = {}
+-- the widget was replaced from a place on the stack that names no mod
+local unknown_replacer = false
 
 local widget = line_react_util.ManagerNotificationWidget
 
@@ -30,13 +33,15 @@ end
 
 local installing = false -- this mod's own replacement is under way
 
-local function record(recipe)
+local function record(recipe, replacement)
 	if installing or not is_widget(recipe) then return end
-	local mod = load_order.caller_mod() or "?"
-	for _i, known in ipairs(install.replacers) do
-		if known == mod then return end
+	local mod = load_order.caller_mod()
+	if mod == nil then
+		unknown_replacer = true
+		return
 	end
-	install.replacers[#install.replacers + 1] = mod
+	if replacement_of[mod] == nil then install.replacers[#install.replacers + 1] = mod end
+	replacement_of[mod] = replacement
 end
 
 --- Before ordinary mods: records who replaces the widget, and forwards every call.
@@ -45,7 +50,7 @@ function install.early(replacement_api)
 		local base = replacement_api.ReplaceRecipe
 		if type(base) ~= "function" then error("the replacement api has no ReplaceRecipe") end
 		replacement_api.ReplaceRecipe = function(recipe, replacement)
-			pcall(record, recipe)
+			pcall(record, recipe, replacement)
 			-- a tail call: this function leaves the stack before `base` runs, so a mod that wrapped
 			-- ReplaceRecipe before this one (UI Overhaul) still finds the real caller on the stack
 			-- (observed in game: with a plain call, UI Overhaul blamed this mod for others' calls)
@@ -66,15 +71,18 @@ local function decide()
 	if not ok then
 		return true, "could not check the mod list order (" .. tostring(err) .. "); this mod's columns are used"
 	end
-	local note = nil
+	local note, winner = nil, nil
 	for _i, mod in ipairs(install.replacers) do
 		local first = load_order.comes_before(mod, settings.MOD_ID)
-		if first == true then return false, mod end
-		if first == nil then
+		if first == true then
+			-- the first-listed of the mods before this one
+			if winner == nil or load_order.comes_before(mod, winner) then winner = mod end
+		elseif first == nil then
 			note = "could not place " .. mod .. " in the mod list; this mod's columns are used"
 		end
 	end
-	if note == nil and #install.replacers == 0 and widget_replaced() then
+	if winner then return false, winner end
+	if note == nil and (unknown_replacer or (#install.replacers == 0 and widget_replaced())) then
 		note = "the rows were changed by an unknown mod; this mod's columns are used"
 	end
 	return true, note
@@ -92,6 +100,12 @@ function install.late(replacement_api)
 			replace, detail = true, "could not check the mod list order (" .. tostring(replace) .. "); this mod's columns are used"
 		end
 		if not replace then
+			-- A mod after it may have replaced the widget again (the last replacement wins): put the
+			-- first-listed mod's version back, so the mod list decides.
+			installing = true
+			local put_back = pcall(function() replacement_api.ReplaceRecipe(widget, replacement_of[detail]) end)
+			installing = false
+			if not put_back then log.once("could not put back the version of " .. detail) end
 			log.once(detail .. " comes first in the mod list and changes the same rows; its version is used")
 			return
 		end

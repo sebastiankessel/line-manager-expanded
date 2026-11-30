@@ -48,7 +48,7 @@ describe("install", function()
 		install.late(rapi)
 		assert.equals(0, installs)
 		assert.equals(1, count("ui_overhaul_1 comes first in the mod list and changes the same rows; its version is used"))
-		assert.equals("[line_manager_stats] ", LOG[1]:sub(1, 21))
+		assert.equals("[kesso247_line_manager_stats] ", LOG[1]:sub(1, 30))
 	end)
 
 	it("(c) installs over a mod that comes later", function()
@@ -144,6 +144,26 @@ describe("install", function()
 		call_as("other_mod", other_recipe, function() end)
 		install.late(rapi)
 		assert.same({ "other_mod" }, seen)
+	end)
+
+	it("puts back the first-listed mod's version when a later mod replaced the widget too", function()
+		local first_fn, later_fn = function() end, function() end
+		install.early(rapi)
+		call_as("ui_overhaul_1", widget, first_fn) -- position 5, before us (9)
+		call_as("other_mod", widget, later_fn) -- position 12, after us
+		install.late(rapi)
+		assert.equals(0, installs)
+		assert.equals(first_fn, _react.recipeReplace[106])
+		assert.equals(1, count("ui_overhaul_1 comes first in the mod list and changes the same rows; its version is used"))
+	end)
+
+	it("treats a replacer it could not identify as unknown", function()
+		install.early(rapi)
+		rapi.ReplaceRecipe(widget, function() end) -- no mod frame on the stack
+		install.late(rapi)
+		assert.equals(1, installs)
+		assert.equals(1, count("the rows were changed by an unknown mod; this mod's columns are used"))
+		assert.equals(0, count("could not place ?"))
 	end)
 
 	it("installs when rows.install is reached even if the wrapper failed", function()

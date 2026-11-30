@@ -209,6 +209,20 @@ describe("rows", function()
 		assert.equals(first, table.concat(instance.hooks, ","))
 	end)
 
+	it("shows nothing for a reused row until its own data is read", function()
+		line(10, { vehicles = 2, balance = 5, cargo = {}, oldest = 0 })
+		line(11, { vehicles = 7, balance = 9, cargo = {}, oldest = 0 })
+		local made = fake.mount(replacement).render({ entity = 10 }).children[1]
+		local instance = fake.mount(made.recipe)
+		local first = instance.render(10)
+		assert.equals("2", first.children[2].text)
+		-- the list reuses the instance for line 11; the timer has not run yet
+		local reused = instance.render(11)
+		assert.same({}, reused.children)
+		instance.step()
+		assert.equals("7", instance.render(11).children[2].text)
+	end)
+
 	it("shows +N with the hidden cargo names", function()
 		mock.state.cargo_names = { [3] = "Coal", [4] = "Grain" }
 		line(10, { vehicles = 1, balance = 0, cargo = { 0, 1, 3, 4 }, oldest = 0 })
