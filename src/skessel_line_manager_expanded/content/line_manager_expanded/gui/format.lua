@@ -1,0 +1,59 @@
+-- cargo_slots and lifetime are adapted from UI Overhaul by maxblan
+-- (https://github.com/maxblan/ui-overhaul), src/ui_overhaul/content/ui_overhaul/gui/line_cargo.lua and
+-- lvm_rows.lua, commit fad37645c118ca1289fc86528469d81781d929df.
+-- Copyright (c) 2026 maxblan. MIT License: see LICENSE_THIRD_PARTY.txt in this mod's folder. The
+-- copyright notice and the permission notice there apply to this file.
+--
+--- The rules for what the row columns show, without any engine access.
+local format = {}
+
+--- Splits cargo ids into the icons shown and the rest behind a "+N". When they do not all fit, the
+-- last slot holds the "+N".
+function format.cargo_slots(ids, slots)
+	local shown, more = {}, {}
+	local fit = #ids <= slots and slots or slots - 1
+	for i, id in ipairs(ids) do
+		if i <= fit then shown[#shown + 1] = id else more[#more + 1] = id end
+	end
+	return shown, more
+end
+
+--- Whether a vehicle's lifespan is reached and, if not, the share of it used so far. As in the game's
+-- vehicle table, a model without a lifespan (0, some modded models) counts as reached, so nothing is
+-- divided by it.
+function format.lifetime(purchase, lifespan, now)
+	if lifespan <= 0 or now >= purchase + lifespan then return true, nil end
+	return false, (now - purchase) / lifespan
+end
+
+--- Whole months since `oldest` (game time, ms); nil when the age is not known.
+function format.months_old(oldest, now, year_ms)
+	if oldest == nil then return nil end
+	return math.floor((now - oldest) * 12 / year_ms)
+end
+
+--- Whether a line is younger than a year, so its balance covers only part of the period.
+function format.is_young(oldest, now, year_ms)
+	return oldest ~= nil and now - oldest < year_ms
+end
+
+--- How the balance is shown: "young" (grey) wins over "negative" (red).
+function format.balance_style(balance, young)
+	if young then return "young" end
+	if balance < 0 then return "negative" end
+	return "normal"
+end
+
+--- How the vehicle count is shown: a line without vehicles stands out in red.
+function format.count_style(count)
+	if count == 0 then return "negative" end
+	return "normal"
+end
+
+--- How full a vehicle is (0..1); nil for a vehicle without capacity.
+function format.load_fraction(load, capacity)
+	if capacity <= 0 then return nil end
+	return load / capacity
+end
+
+return format
