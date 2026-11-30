@@ -1,0 +1,17 @@
+{
+    "archives": null,
+    "files": [
+        "line_manager_expanded/gui/format.lua",
+        "line_manager_expanded/gui/install.lua",
+        "line_manager_expanded/gui/install.script.lua",
+        "line_manager_expanded/gui/install_early.res.lua",
+        "line_manager_expanded/gui/install_late.res.lua",
+        "line_manager_expanded/gui/line_data.lua",
+        "line_manager_expanded/gui/load_order.lua",
+        "line_manager_expanded/gui/log.lua",
+        "line_manager_expanded/gui/rows.css.lua",
+        "line_manager_expanded/gui/rows.lua",
+        "line_manager_expanded/gui/settings.lua",
+        "line_manager_expanded/gui/vehicle_data.lua"
+    ]
+}

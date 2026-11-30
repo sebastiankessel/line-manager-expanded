@@ -1,2 +1,68 @@
-# line-manager-expanded
-Expansion for the TF3 Line Manager
+# Line Manager Expanded
+
+A Transport Fever 3 mod that adds six columns to the game's own Line Manager, so weak, empty or old
+lines and vehicles stand out without opening each one.
+
+**Line rows**
+
+- **Cargo:** icons of what the line carries, passengers first. With more than three cargo types,
+  two icons and "+N" (its tooltip names the others).
+- **Vehicles:** the number of vehicles on the line, red when it has none.
+- **Balance:** the line's profit or loss over the last 12 months, red when negative. The tooltip
+  gives the exact amount. For a line younger than a year the figure is grey, and the tooltip says
+  how old the line is, so a partial year isn't compared with full ones.
+
+**Vehicle rows**
+
+- **Load:** how full the vehicle is now, as a percentage of its capacity.
+- **Condition:** the game's condition icon, as in the vehicle window.
+- **Age:** the vehicle's age, red once its lifespan is reached. The tooltip shows how much of the
+  lifespan is used.
+
+The game's own problem icons stay where they are, after the new columns.
+
+## Settings
+
+Each column has its own On/Off switch: the gear next to the mod in the mod list, also when loading a
+savegame. All are on by default.
+
+## Install
+
+Subscribe on mod.io (in the game's Mod Hub) and enable the mod in the mod list.
+
+The mod changes only the user interface. You can add it to a savegame and remove it again at any
+time.
+
+## Compatibility
+
+If you use other mods that change the Line Manager, this mod only works when it loads before them in the mod list.
+
+- With **UI Overhaul**: if Line Manager Expanded is above it, the six columns show and UI Overhaul's
+  "Line Manager" part switches itself off (its other features stay). If UI Overhaul is above, its
+  version of the rows is used instead.
+- The mod relies on internals of the game's user interface, which game updates can change. If a
+  part of it fails, the rows fall back to the game's own and the rest of the game keeps working.
+
+## Reporting a problem
+
+Name the window, your mod list in its order, and add the lines starting with
+`[line_manager_expanded]` from the game log: `stdout.txt` in
+`Steam/userdata/<your Steam id>/3493540/local/crash_dump` (copy it before you start the game again).
+
+## Development
+
+- `npm install`, then `npm test` runs the Lua specs (Node + fengari, no native Lua needed).
+- `python3 tools/check_strings.py` checks the translations; `python3 tools/content_index.py`
+  rewrites `_content.json`.
+- `tools/deploy.sh` copies `src/skessel_line_manager_expanded` into the game's staging area
+  (`--remove` takes it out again).
+- `docs/testing.md` is the in-game checklist.
+
+## Credits
+
+Based on UI Overhaul by maxblan (https://github.com/maxblan/ui-overhaul), MIT License. See
+`THIRD_PARTY_NOTICES.md`; the shipped mod carries the notice in `LICENSE_THIRD_PARTY.txt`.
+
+## License
+
+MIT, see `LICENSE`.

@@ -3,7 +3,9 @@
   "private": true,
   "description": "Dev tooling for the Line Manager Expanded TF3 mod: Lua specs on fengari.",
   "scripts": {
-    "test": "node tools/lua/run_specs.js"
+    "test": "node tools/lua/run_specs.js",
+    "deploy": "tools/deploy.sh",
+    "content": "python3 tools/content_index.py"
   },
   "devDependencies": {
     "fengari": "0.1.4"
