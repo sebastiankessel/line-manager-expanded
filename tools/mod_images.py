@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Builds the mod.io cards (_metadata/0.png title card, 1.png line rows, 2.png vehicle rows), 1920x1080.
+"""Builds the mod.io cards, 1920x1080: _metadata/0.png (cover) and 1.png (first gallery image) the title
+card, 2.png line rows, 3.png vehicle rows.
 Dev only, not shipped. Needs Pillow.
 
 Usage: python3 tools/mod_images.py <assets dir> <output dir>
@@ -152,17 +153,19 @@ def feature_card(kicker, title, body, panel, tiles):
     tiles_row(bg, d, tiles, max(520, py + ph + 70))
     return bg
 
-title_card().save(OUT + "/0.png", optimize=True)
+title = title_card()
+title.save(OUT + "/0.png", optimize=True)  # cover (mod grid)
+title.save(OUT + "/1.png", optimize=True)  # first gallery image
 feature_card("LINE MANAGER STATS", "Line Rows",
              "What every line carries, how many vehicles it runs and what it earned over the last 12 months. "
              "Red when a line loses money or has no vehicles; grey while it is younger than a year.",
              line_list_tip, [(cargo_tile, "Cargo"), (count_tile, "Vehicles"), (money_tile, "12-Month Balance")]
-             ).save(OUT + "/1.png", optimize=True)
+             ).save(OUT + "/2.png", optimize=True)
 feature_card("LINE MANAGER STATS", "Vehicle Rows",
              "How full each vehicle is right now, its condition and its age. The age turns red once the "
              "vehicle's lifespan is reached.",
              line_and_vehicles, [(load_tile, "Load"), (cond_tile, "Condition"), (age_tile, "Age")]
-             ).save(OUT + "/2.png", optimize=True)
-for n in "012":
+             ).save(OUT + "/3.png", optimize=True)
+for n in "0123":
     p = OUT + "/" + n + ".png"
     print(n, Image.open(p).size, os.path.getsize(p))

@@ -4,11 +4,11 @@ In `src/kesso247_line_manager_stats/_metadata/`, built by `tools/mod_images.py` 
 screenshots taken 2026-11-29 (vanilla test game, build 40444, medium font, ⌘⇧3 on a 5120x2880 display),
 in the game's own font (Lato, from `base/content/locale.zip`):
 
-1. `0.png`, title card: "Line Manager Stats", a one-line description, the line list, and three tiles
+1. `0.png` (cover in the mod grid) and `1.png` (first gallery image), title card: "Line Manager Stats", a one-line description, the line list, and three tiles
    (line stats, 12-month balance, vehicle stats).
-2. `1.png`, Line Rows: description, the line list with a young line's balance tooltip, and tiles for
+2. `2.png`, Line Rows: description, the line list with a young line's balance tooltip, and tiles for
    cargo, vehicles and 12-month balance (each column picked out, the rest dimmed).
-3. `2.png`, Vehicle Rows: description, a selected line with its vehicle list, and tiles for load,
+3. `3.png`, Vehicle Rows: description, a selected line with its vehicle list, and tiles for load,
    condition and age.
 
 To rebuild: take the same two views (a hovered grey balance; a selected line with its vehicles), put them
