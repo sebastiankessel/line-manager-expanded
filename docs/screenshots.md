@@ -1,11 +1,12 @@
-# Shot list for mod.io (1920x1080, PNG)
+# mod.io images (1920x1080, PNG)
 
-Take these in game (F12 or the game's screenshot key), at medium font, with a save that has a mix of
-lines. Name them as below and put them in `src/kesso247_line_manager_stats/_metadata/`.
+In `src/kesso247_line_manager_stats/_metadata/`, taken 2026-11-29 in a vanilla test game (build 40444,
+medium font, ⌘⇧3 on a 5120x2880 display, cropped to 16:9):
 
-1. `0.png` (cover): Line Manager with the line list in view, all three line columns visible, at least
-   one red balance and one cargo line with several icons. No overlay text (guidelines).
-2. `1.png`: the line list close up, with a young line (grey balance, tooltip open showing its age).
-3. `2.png`: a line with 0 vehicles (red "0") next to normal lines.
-4. `3.png`: the vehicle list of one line: load, condition and age, one vehicle past its lifespan (red age).
-5. `4.png`: the mod's settings in the mod list (the six On/Off switches).
+1. `0.png` (cover): the Line Manager with the line list and a line's vehicle list, the new columns
+   outlined; no overlay text (guidelines).
+2. `1.png`: the line list 1:1, with a young line's balance tooltip ("Line is 1 month old"), a red 0
+   on a line without vehicles, red losses and a problem icon.
+3. `2.png`: a selected line and its vehicle list 1:1: load, condition and age per vehicle.
+
+To retake: same three views; crop 16:9 around the Line Manager and scale to 1920x1080.
