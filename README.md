@@ -39,8 +39,9 @@ it. These layout changes stay even with every column switched off.
 
 Subscribe on mod.io (in the game's Mod Hub) and enable the mod in the mod list.
 
-The mod changes only the user interface. You can add it to a savegame and remove it again at any
-time.
+**Safe to add and safe to remove at any time.** The mod changes only the user interface, nothing in
+the game world. You can add it to a running savegame, and you can switch it off or delete
+it at any time: your savegames keep loading as before.
 
 ## Compatibility
 
