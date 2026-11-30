@@ -9,11 +9,11 @@
 -- decides between itself and this mod in its own late config, by the same rule.
 local react = require("::/gui/main/react.lua")
 local line_react_util = require("::/gui/line_vehicle_mgmt/line_react_util.tl")
-local load_order = require("skessel_line_manager_expanded::/line_manager_expanded/gui/load_order.lua")
-local settings = require("skessel_line_manager_expanded::/line_manager_expanded/gui/settings.lua")
-local log = require("skessel_line_manager_expanded::/line_manager_expanded/gui/log.lua")
+local load_order = require("skessel_line_manager_stats::/line_manager_stats/gui/load_order.lua")
+local settings = require("skessel_line_manager_stats::/line_manager_stats/gui/settings.lua")
+local log = require("skessel_line_manager_stats::/line_manager_stats/gui/log.lua")
 
-local ROWS = "skessel_line_manager_expanded::/line_manager_expanded/gui/rows.lua"
+local ROWS = "skessel_line_manager_stats::/line_manager_stats/gui/rows.lua"
 
 local install = {}
 

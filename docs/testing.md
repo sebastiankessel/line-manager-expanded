@@ -1,7 +1,7 @@
 # In-game test checklist
 
 Deploy with `tools/deploy.sh`, start the game with the mod enabled, then check each point. After
-each run, look for lines starting with `[line_manager_expanded]` in
+each run, look for lines starting with `[line_manager_stats]` in
 `~/Library/Application Support/Steam/userdata/<id>/3493540/local/crash_dump/stdout.txt`.
 
 ## Line rows
@@ -40,5 +40,5 @@ each run, look for lines starting with `[line_manager_expanded]` in
 - [ ] UI Overhaul above this mod: UI Overhaul's rows; no errors
 - [ ] UI Overhaul's "Line Manager" setting off: our columns show
 - [ ] Mod added to an existing save, and removed again: the save loads, no errors
-- [ ] No `[line_manager_expanded]` error lines in the log
+- [ ] No `[line_manager_stats]` error lines in the log
 - [ ] Mod Hub validation (upload screen, without publishing) passes

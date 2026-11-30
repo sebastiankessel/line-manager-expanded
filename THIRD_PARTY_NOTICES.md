@@ -1,6 +1,6 @@
 # Third-party notices
 
-Line Manager Expanded is based on the Line Manager row code and the spec tooling of
+Line Manager Stats is based on the Line Manager row code and the spec tooling of
 **UI Overhaul** by maxblan: https://github.com/maxblan/ui-overhaul (commit
 `fad37645c118ca1289fc86528469d81781d929df`). Every file that contains code from it says so in its
 header and names the source file.

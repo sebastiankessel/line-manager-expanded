@@ -21,11 +21,11 @@ local line_react_util = require("::/gui/line_vehicle_mgmt/line_react_util.tl")
 local vehicle_util = require("::/gui/line_vehicle_mgmt/vehicle_util.tl")
 local lang_util = require("::/scripts/lang_util.tl")
 local cargo_react_util = require("::/gui/main/cargo_react_util.tl")
-local format = require("skessel_line_manager_expanded::/line_manager_expanded/gui/format.lua")
-local line_data = require("skessel_line_manager_expanded::/line_manager_expanded/gui/line_data.lua")
-local vehicle_data = require("skessel_line_manager_expanded::/line_manager_expanded/gui/vehicle_data.lua")
-local settings = require("skessel_line_manager_expanded::/line_manager_expanded/gui/settings.lua")
-local log = require("skessel_line_manager_expanded::/line_manager_expanded/gui/log.lua")
+local format = require("skessel_line_manager_stats::/line_manager_stats/gui/format.lua")
+local line_data = require("skessel_line_manager_stats::/line_manager_stats/gui/line_data.lua")
+local vehicle_data = require("skessel_line_manager_stats::/line_manager_stats/gui/vehicle_data.lua")
+local settings = require("skessel_line_manager_stats::/line_manager_stats/gui/settings.lua")
+local log = require("skessel_line_manager_stats::/line_manager_stats/gui/log.lua")
 
 local rows = {}
 
@@ -68,15 +68,15 @@ local function cargo_column(ids)
 	local shown, more = format.cargo_slots(ids, CARGO_SLOTS)
 	local children = {}
 	for _i, id in ipairs(shown) do
-		children[#children + 1] = cargo_react_util.makeCargoIcon(id, "lme-cargo-icon")
+		children[#children + 1] = cargo_react_util.makeCargoIcon(id, "lms-cargo-icon")
 	end
 	if #more > 0 then
 		local names = {}
 		for i, id in ipairs(more) do names[i] = api.res.cargoTypeRep.get(id).name end
-		children[#children + 1] = text("+" .. tostring(#more), "font-scale-body, lme-cargo-more",
+		children[#children + 1] = text("+" .. tostring(#more), "font-scale-body, lms-cargo-more",
 			table.concat(names, ", "))
 	end
-	return builtin.Component{ meta = { class = "lme-cargo" }, layout = horizontal(children, "lme-cargo-icons") }
+	return builtin.Component{ meta = { class = "lms-cargo" }, layout = horizontal(children, "lms-cargo-icons") }
 end
 
 local function age_text(months)
@@ -90,22 +90,22 @@ local function render_line(r)
 	local children = {}
 	if settings.enabled("cargo") then children[#children + 1] = cargo_column(d.cargo) end
 	if settings.enabled("vehicles") then
-		local class = format.count_style(d.vehicles) == "negative" and "font-scale-body, negative, lme-count"
-			or "font-scale-body, lme-count"
+		local class = format.count_style(d.vehicles) == "negative" and "font-scale-body, negative, lms-count"
+			or "font-scale-body, lms-count"
 		children[#children + 1] = text(tostring(d.vehicles), class, _("Vehicles"))
 	end
 	if settings.enabled("balance") then
 		local young = format.is_young(d.oldest, r.now, r.year)
 		local style = format.balance_style(d.balance, young)
-		local class = "font-scale-body, lme-money"
-		if style == "negative" then class = "font-scale-body, negative, lme-money" end
-		if style == "young" then class = "font-scale-body, lme-young, lme-money" end
+		local class = "font-scale-body, lms-money"
+		if style == "negative" then class = "font-scale-body, negative, lms-money" end
+		if style == "young" then class = "font-scale-body, lms-young, lms-money" end
 		local tooltip = _("Profit or loss in the last 12 months") .. ": " .. api.util.formatMoney(d.balance)
 		if young then tooltip = tooltip .. "\n" .. age_text(format.months_old(d.oldest, r.now, r.year)) end
 		children[#children + 1] = text(api.util.getAppConfig().moneyPrefix .. api.util.formatKMB(d.balance),
 			class, tooltip)
 	end
-	return horizontal(children, "lme-info")
+	return horizontal(children, "lms-info")
 end
 
 local function render_vehicle(r)
@@ -114,14 +114,14 @@ local function render_vehicle(r)
 	if settings.enabled("load") then
 		local fraction = format.load_fraction(d.load, d.capacity)
 		children[#children + 1] = text(fraction and api.util.toStringPercentPrecision(fraction, 0) or "",
-			"font-scale-body, lme-load")
+			"font-scale-body, lms-load")
 	end
 	if settings.enabled("condition") then
 		if d.condition then
-			children[#children + 1] = builtin.ImageView{ meta = { class = "lme-condition" },
+			children[#children + 1] = builtin.ImageView{ meta = { class = "lms-condition" },
 				path = vehicle_util.getConditionIcon(d.condition), scaling = builtin.type.ImageViewScaling.AutoFit }
 		else
-			children[#children + 1] = builtin.Component{ meta = { class = "lme-condition" } }
+			children[#children + 1] = builtin.Component{ meta = { class = "lms-condition" } }
 		end
 	end
 	if settings.enabled("age") then
@@ -132,14 +132,14 @@ local function render_vehicle(r)
 			age = api.engine.util.formatAge(r.now, d.purchase + d.lifespan),
 		}) or _("Lifetime Reached")
 		children[#children + 1] = text(api.engine.util.formatAge(d.purchase, r.now),
-			reached and "font-scale-body, negative, lme-age" or "font-scale-body, lme-age", tooltip)
+			reached and "font-scale-body, negative, lms-age" or "font-scale-body, lms-age", tooltip)
 	end
-	return horizontal(children, "lme-info")
+	return horizontal(children, "lms-info")
 end
 
 -- The row's columns. The hook comes first and is declared on every render; its callback catches
 -- every error, so the hook is never left half declared. Rendering is guarded on its own.
-local RowInfo = react.RegisterRecipe("LmeRowInfo", function(entity)
+local RowInfo = react.RegisterRecipe("LmsRowInfo", function(entity)
 	local state = engine_react_util.useStepStateTimer(function()
 		local ok, r = pcall(read, entity)
 		if ok then return r end
@@ -147,17 +147,17 @@ local RowInfo = react.RegisterRecipe("LmeRowInfo", function(entity)
 	end, REFRESH)
 	local ok, node = pcall(function()
 		local r = state:old()
-		if r == nil then return horizontal({}, "lme-info") end
+		if r == nil then return horizontal({}, "lms-info") end
 		if r.kind == "error" then
 			log.once("could not read a row: " .. r.message)
-			return horizontal({}, "lme-info")
+			return horizontal({}, "lms-info")
 		end
 		if r.kind == "line" then return render_line(r) end
 		return render_vehicle(r)
 	end)
 	if ok then return node end
 	log.once("could not render a row: " .. tostring(node))
-	return horizontal({}, "lme-info")
+	return horizontal({}, "lms-info")
 end)
 
 --- Which columns a row gets: "line", "vehicle", or nil (depot rows, entities that are gone, rows
@@ -175,7 +175,7 @@ local function original(params)
 	return nil
 end
 
-local Replacement = react.RegisterRecipe("LmeManagerNotificationWidget", function(params)
+local Replacement = react.RegisterRecipe("LmsManagerNotificationWidget", function(params)
 	local children = {}
 	local ok, err = pcall(function()
 		local entity = type(params) == "table" and params.entity or params

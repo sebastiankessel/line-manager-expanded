@@ -1,5 +1,5 @@
 {
-  "name": "line-manager-expanded",
+  "name": "line-manager-stats",
   "private": true,
   "description": "Dev tooling for the Line Manager Expanded TF3 mod: Lua specs on fengari.",
   "scripts": {

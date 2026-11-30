@@ -1,6 +1,6 @@
 -- Every rule of the mod's stylesheets selects this mod's own recipe or classes.
 describe("stylesheets", function()
-	it("select only R::Lme recipes and lme- classes", function()
+	it("select only R::Lms recipes and lms- classes", function()
 		mock.reset()
 		api.gui = { genericRep = {
 			find = function() return 1 end,
@@ -12,15 +12,15 @@ describe("stylesheets", function()
 		} }
 		unload_mod()
 		local env = setmetatable({}, { __index = _G })
-		local chunk = load(read_file("src/" .. MOD_ID .. "/content/line_manager_expanded/gui/rows.css.lua"),
+		local chunk = load(read_file("src/" .. MOD_ID .. "/content/line_manager_stats/gui/rows.css.lua"),
 			"@rows.css.lua", "t", env)
 		chunk()
 		env.data()
 		assert.is_true(#rules > 10)
 		for _i, selector in ipairs(rules) do
 			local stripped = selector:gsub("!font%-%a+ ", "")
-			assert.is_truthy(stripped:find("^R::Lme%a+ "), selector)
-			assert.is_truthy(stripped:find("!lme%-"), selector)
+			assert.is_truthy(stripped:find("^R::Lms%a+ "), selector)
+			assert.is_truthy(stripped:find("!lms%-"), selector)
 		end
 	end)
 end)

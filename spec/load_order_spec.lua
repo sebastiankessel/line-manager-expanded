@@ -7,8 +7,8 @@ describe("load_order", function()
 		load_order = load_mod("load_order")
 		mock.generic(5, "ui_overhaul_1::/ui_overhaul/gui/a.res")
 		mock.generic(6, "ui_overhaul_1::/ui_overhaul/gui/b.res")
-		mock.generic(9, MOD_ID .. "::/line_manager_expanded/gui/install_early.res")
-		mock.generic(10, MOD_ID .. "::/line_manager_expanded/gui/install_late.res")
+		mock.generic(9, MOD_ID .. "::/line_manager_stats/gui/install_early.res")
+		mock.generic(10, MOD_ID .. "::/line_manager_stats/gui/install_late.res")
 		mock.generic(12, "other_mod::/c.res")
 		mock.generic(3, "::/base_game.res") -- the game's own: no mod
 		mock.generic(2, "plugin_mod::/p.res", {}, "react-plugin X") -- another type: not read

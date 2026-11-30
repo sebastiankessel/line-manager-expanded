@@ -1,4 +1,4 @@
-Line Manager Expanded contains code adapted from UI Overhaul by maxblan
+Line Manager Stats contains code adapted from UI Overhaul by maxblan
 (https://github.com/maxblan/ui-overhaul). Each such file names its source in its header.
 That code is used under the following license:
 

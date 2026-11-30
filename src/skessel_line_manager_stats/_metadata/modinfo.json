@@ -1,0 +1,15 @@
+{
+    "authors": [
+        {
+            "name": "Sebastian Kessel",
+            "role": "CREATOR"
+        }
+    ],
+    "description": "Six columns in the game's own Line Manager, so weak, empty or old lines and vehicles stand out without opening each one.\n\nLine rows\n- Cargo: icons of what the line carries, passengers first (\"+N\" for more than three)\n- Vehicles: the number of vehicles on the line, red when it has none\n- Balance: profit or loss over the last 12 months, red when negative; grey for a line younger than a year, with its age in the tooltip\n\nVehicle rows\n- Load: how full the vehicle is now, in % of its capacity\n- Condition: the game's condition icon\n- Age: red once the lifespan is reached; the tooltip shows how much of it is used\n\nThe game's own problem icons stay. Each column can be switched off in the mod's settings (the gear next to the mod in the mod list).\n\nThe mod changes only the user interface: you can add it to a savegame and remove it again at any time. If a part of it fails, the rows fall back to the game's own.\n\nCompatibility\nIf you use other mods that change the Line Manager, this mod only works when it loads before them in the mod list.\n\nReporting a problem\nPlease name the window and your mod list in its order, and add the lines starting with [line_manager_stats] from the game log: stdout.txt in Steam/userdata/<your Steam id>/3493540/local/crash_dump (copy it before you start the game again).\n\nLanguages: all the game's languages.\n\nCredits: based on UI Overhaul by maxblan (https://github.com/maxblan/ui-overhaul), MIT License.",
+    "name": "Line Manager Stats",
+    "summary": "Line rows show cargo, vehicles and 12-month balance; vehicle rows show load, condition and age.",
+    "tags": [
+        "Script Mod"
+    ],
+    "url": ""
+}

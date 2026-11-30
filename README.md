@@ -1,4 +1,4 @@
-# Line Manager Expanded
+# Line Manager Stats
 
 A Transport Fever 3 mod that adds six columns to the game's own Line Manager, so weak, empty or old
 lines and vehicles stand out without opening each one.
@@ -37,7 +37,7 @@ time.
 
 If you use other mods that change the Line Manager, this mod only works when it loads before them in the mod list.
 
-- With **UI Overhaul**: if Line Manager Expanded is above it, the six columns show and UI Overhaul's
+- With **UI Overhaul**: if Line Manager Stats is above it, the six columns show and UI Overhaul's
   "Line Manager" part switches itself off (its other features stay). If UI Overhaul is above, its
   version of the rows is used instead.
 - The mod relies on internals of the game's user interface, which game updates can change. If a
@@ -46,7 +46,7 @@ If you use other mods that change the Line Manager, this mod only works when it 
 ## Reporting a problem
 
 Name the window, your mod list in its order, and add the lines starting with
-`[line_manager_expanded]` from the game log: `stdout.txt` in
+`[line_manager_stats]` from the game log: `stdout.txt` in
 `Steam/userdata/<your Steam id>/3493540/local/crash_dump` (copy it before you start the game again).
 
 ## Development
@@ -54,7 +54,7 @@ Name the window, your mod list in its order, and add the lines starting with
 - `npm install`, then `npm test` runs the Lua specs (Node + fengari, no native Lua needed).
 - `python3 tools/check_strings.py` checks the translations; `python3 tools/content_index.py`
   rewrites `_content.json`.
-- `tools/deploy.sh` copies `src/skessel_line_manager_expanded` into the game's staging area
+- `tools/deploy.sh` copies `src/skessel_line_manager_stats` into the game's staging area
   (`--remove` takes it out again).
 - `docs/testing.md` is the in-game checklist.
 

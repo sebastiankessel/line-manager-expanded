@@ -6,7 +6,7 @@ import json
 import os
 import pathlib
 
-MOD = pathlib.Path(__file__).resolve().parent.parent / "src" / "skessel_line_manager_expanded"
+MOD = pathlib.Path(__file__).resolve().parent.parent / "src" / "skessel_line_manager_stats"
 content = MOD / "content"
 files = sorted(
     os.path.relpath(os.path.join(root, name), content).replace(os.sep, "/")

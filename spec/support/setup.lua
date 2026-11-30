@@ -3,7 +3,7 @@
 -- game's own modules ("::/...") to stand-ins.
 package.path = "spec/support/?.lua;" .. package.path
 
-MOD_ID = "skessel_line_manager_expanded"
+MOD_ID = "skessel_line_manager_stats"
 local CONTENT = "src/" .. MOD_ID .. "/content"
 
 local fake_react = require("fake_react")
@@ -51,7 +51,7 @@ end
 
 --- This mod's module `file` ("settings" -> .../gui/settings.lua), freshly loaded.
 function load_mod(file)
-	return require(MOD_ID .. "::/line_manager_expanded/gui/" .. file .. ".lua")
+	return require(MOD_ID .. "::/line_manager_stats/gui/" .. file .. ".lua")
 end
 
 _ = function(s) return s end -- luacheck: ignore 121

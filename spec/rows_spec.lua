@@ -2,7 +2,7 @@ local fake_react = require("fake_react")
 
 local fake, rows, widget, replacement, line_reads, vehicle_reads, kinds
 
-local DATA = MOD_ID .. "::/line_manager_expanded/gui/"
+local DATA = MOD_ID .. "::/line_manager_stats/gui/"
 
 local function element(kind)
 	return function(p) p.kind = kind; return p end
@@ -16,7 +16,7 @@ local function render(params)
 	local node = fake.mount(replacement).render(params)
 	local info, original
 	for _i, child in ipairs(node.children) do
-		if child.name == "LmeRowInfo" then
+		if child.name == "LmsRowInfo" then
 			local _instance, rendered = fake.render_node(child)
 			info = rendered.children
 		elseif child.kind == "BoxLayout" then
@@ -89,9 +89,9 @@ describe("rows", function()
 	it("(b) renders cargo, vehicles and balance before the original", function()
 		line(10, { vehicles = 2, balance = 5, cargo = { 0, 1 }, oldest = 0 })
 		local node, info = render({ entity = 10 })
-		assert.equals("LmeRowInfo", node.children[1].name)
+		assert.equals("LmsRowInfo", node.children[1].name)
 		assert.equals(3, #info)
-		assert.equals("lme-cargo", info[1].meta.class)
+		assert.equals("lms-cargo", info[1].meta.class)
 		assert.equals("2", info[2].text)
 		assert.equals("$5", info[3].text)
 		assert.equals("Vehicles", info[2].meta.tooltip)
@@ -107,7 +107,7 @@ describe("rows", function()
 	it("(d) greys a young line's balance and says its age", function()
 		line(10, { vehicles = 2, balance = -5, cargo = {}, oldest = 120000 - 10000 }) -- 2 months
 		local _node, info = render({ entity = 10 })
-		assert.is_truthy(classes(info[3]):find("lme-young", 1, true))
+		assert.is_truthy(classes(info[3]):find("lms-young", 1, true))
 		assert.is_falsy(classes(info[3]):find("negative", 1, true))
 		assert.is_truthy(info[3].meta.tooltip:find("Line is 2 months old", 1, true))
 	end)
@@ -125,11 +125,11 @@ describe("rows", function()
 		line(10, { vehicles = 0, balance = 0, cargo = {}, oldest = nil })
 		local _node, info = render({ entity = 10 })
 		assert.is_truthy(classes(info[2]):find("negative", 1, true))
-		assert.is_falsy(classes(info[3]):find("lme-young", 1, true))
+		assert.is_falsy(classes(info[3]):find("lms-young", 1, true))
 	end)
 
 	it("(f) leaves out a column that is switched off", function()
-		mock.mod_params({ [MOD_ID] = { lme_balance = 2 } })
+		mock.mod_params({ [MOD_ID] = { lms_balance = 2 } })
 		line(10, { vehicles = 2, balance = 5, cargo = {}, oldest = 0 })
 		local _node, info = render({ entity = 10 })
 		assert.equals(2, #info)
@@ -164,7 +164,7 @@ describe("rows", function()
 	end)
 
 	it("leaves out the vehicle columns that are off", function()
-		mock.mod_params({ [MOD_ID] = { lme_load = 2, lme_condition = 2, lme_age = 2 } })
+		mock.mod_params({ [MOD_ID] = { lms_load = 2, lms_condition = 2, lms_age = 2 } })
 		vehicle(40, { load = 30, capacity = 60, condition = 0.9, purchase = 0, lifespan = 0 })
 		local node = render({ entity = 40 })
 		assert.equals(1, #node.children)

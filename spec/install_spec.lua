@@ -24,11 +24,11 @@ describe("install", function()
 			["::/gui/line_vehicle_mgmt/line_react_util.tl"] = { ManagerNotificationWidget = widget },
 		}
 		mock.generic(5, "ui_overhaul_1::/a.res")
-		mock.generic(9, MOD_ID .. "::/line_manager_expanded/gui/install_early.res")
+		mock.generic(9, MOD_ID .. "::/line_manager_stats/gui/install_early.res")
 		mock.generic(12, "other_mod::/c.res")
 		unload_mod()
 		installs = 0
-		package.loaded[MOD_ID .. "::/line_manager_expanded/gui/rows.lua"] = {
+		package.loaded[MOD_ID .. "::/line_manager_stats/gui/rows.lua"] = {
 			install = function(api_table) installs = installs + 1; assert(api_table == rapi) end,
 		}
 		install = load_mod("install")
@@ -48,7 +48,7 @@ describe("install", function()
 		install.late(rapi)
 		assert.equals(0, installs)
 		assert.equals(1, count("ui_overhaul_1 comes first in the mod list and changes the same rows; its version is used"))
-		assert.equals("[line_manager_expanded] ", LOG[1]:sub(1, 24))
+		assert.equals("[line_manager_stats] ", LOG[1]:sub(1, 21))
 	end)
 
 	it("(c) installs over a mod that comes later", function()
@@ -69,7 +69,7 @@ describe("install", function()
 
 	it("(e) installs nothing when all columns are off", function()
 		local p = {}
-		for _i, c in ipairs({ "cargo", "vehicles", "balance", "load", "condition", "age" }) do p["lme_" .. c] = 2 end
+		for _i, c in ipairs({ "cargo", "vehicles", "balance", "load", "condition", "age" }) do p["lms_" .. c] = 2 end
 		mock.mod_params({ [MOD_ID] = p })
 		install.early(rapi)
 		install.late(rapi)
@@ -113,7 +113,7 @@ describe("install", function()
 	end)
 
 	it("does not record its own replacement", function()
-		package.loaded[MOD_ID .. "::/line_manager_expanded/gui/rows.lua"].install = function(api_table)
+		package.loaded[MOD_ID .. "::/line_manager_stats/gui/rows.lua"].install = function(api_table)
 			installs = installs + 1
 			api_table.ReplaceRecipe(widget, function() end)
 		end
