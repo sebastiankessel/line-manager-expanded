@@ -54,4 +54,5 @@ each run, look for lines starting with `[kesso247_line_manager_stats]` in
 - Mod Hub validation (PC and console) passes with the cover image.
 - After the review fixes: the new build checked in game, rows show their own figures. (The line list
   can't be sorted; rows are reused when filtering or scrolling.)
+- Published on mod.io (entry 6564455, revision 1): https://mod.io/g/transportfever3/m/line-manager-stats
 - Not yet run: font sizes other than medium, 100+ lines scrolling, removing the mod from a save.
