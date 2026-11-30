@@ -5,7 +5,7 @@ single line, so each entry from revision 3 on is one sentence to paste there. Ev
 `mod.json` and adds its entry here. The date is the upload date, added once
 the revision is uploaded.
 
-## Revision 2
+## Revision 2 (2026-11-30)
 
 - Mod page in German and Simplified Chinese: translated summary, and the description now has German and Chinese sections after the English text.
 - The translations were made with AI; corrections are welcome as GitHub issues: https://github.com/sebastiankessel/line-manager-expanded/issues
