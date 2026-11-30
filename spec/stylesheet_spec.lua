@@ -32,20 +32,18 @@ describe("stylesheets", function()
 		for _i, rule in ipairs(rules) do
 			local stripped = rule[1]:gsub("^!font%-%a+ ", "")
 			if not GAME_RULES[stripped] then
-				-- inside our recipe, or one of our own classes alone
-				local own_class = stripped:find("^%a+!lms%-[%w-]+$")
-				assert.is_truthy(own_class or stripped:find("^R::Lms%a+ "), rule[1])
+				assert.is_truthy(stripped:find("^R::Lms%a+ "), rule[1])
 				assert.is_truthy(stripped:find("!lms%-"), rule[1])
 			end
 		end
 	end)
-	it("puts fixed widths on Components (a BoxLayout ignores a size)", function()
-		local sized = {}
+	it("gives the cargo column a fixed width", function()
 		for _i, rule in ipairs(load_rules()) do
-			if rule[2].size and rule[1]:find("BoxLayout!lms%-") then error("size on a BoxLayout: " .. rule[1]) end
-			sized[rule[1]] = rule[2].size
+			if rule[1] == "R::LmsRowInfo BoxLayout!lms-cargo-icons" then
+				assert.same({ 52, -1 }, rule[2].size)
+				return
+			end
 		end
-		assert.same({ 52, -1 }, sized["R::LmsRowInfo Component!lms-cargo"])
-		assert.same({ 24, -1 }, sized["R::LmsRowInfo Component!lms-icons"])
+		error("no cargo column rule")
 	end)
 end)

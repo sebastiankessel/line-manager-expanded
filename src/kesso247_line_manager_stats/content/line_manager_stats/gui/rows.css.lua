@@ -18,14 +18,17 @@ function data()
 		return api.gui.genericRep.get(api.gui.genericRep.find("::/gui/main/default_colors.gres")).data
 	end)
 	local row = "R::LmsRowInfo "
-	-- the game's problem icon (one 20-wide button, line_vehicle_mgmt.css.lua) in a slot of fixed
-	-- width, so a row with the icon is as wide as one without (rows.lua `icons`)
-	add(row .. "Component!lms-icons", { size = { 24, -1 }, gravity = { 0, 0.5 } })
+	-- The replacement's own layout: packed to the left at its natural width. Left to the game, it
+	-- filled the rest of the row and centred its content, so a wider cargo column or a problem icon
+	-- moved every column of that row (observed in game).
+	local own = "R::LmsManagerNotificationWidget "
+	add(own .. "BoxLayout!lms-row", { gravity = { 0, 0.5 }, innerSpacing = { 0, 0 } })
+	add(own .. "BoxLayout!lms-icons", { gravity = { 0, 0.5 } })
 	add(row .. "BoxLayout!lms-info", { innerSpacing = { 6, 0 }, margin = { 0, 4, 0, 0 }, gravity = { 0, 0.5 } })
-	-- three 16-wide icons and their spacing: a fixed width, so the columns after it line up (set on
-	-- the Component: a BoxLayout ignores a size from the stylesheet; observed in game)
+	-- three 16-wide icons and their spacing: a fixed width (on the cell and its layout), so the
+	-- columns after it line up
 	add(row .. "Component!lms-cargo", { size = { 52, -1 }, gravity = { 0, 0.5 } })
-	add(row .. "BoxLayout!lms-cargo-icons", { innerSpacing = { 2, 0 }, gravity = { 0, 0.5 } })
+	add(row .. "BoxLayout!lms-cargo-icons", { innerSpacing = { 2, 0 }, gravity = { 0, 0.5 }, size = { 52, -1 } })
 	add(row .. "ImageView!lms-cargo-icon", { size = { 16, 16 }, margin = { 0, 0, 0, 0 },
 		padding = { 0, 0, 0, 0 }, gravity = { 0, 0.5 } })
 	add(row .. "TextView!lms-cargo-more", { minSize = { 16, -1 }, textAlignment = { 0, 0.5 } })
