@@ -19,8 +19,8 @@ local function render(params)
 		if child.name == "LmsRowInfo" then
 			local _instance, rendered = fake.render_node(child)
 			info = rendered.children
-		elseif child.kind == "BoxLayout" then
-			original = child.children[1]
+		elseif child.kind == "Component" then
+			original = child.layout.children[1]
 		end
 	end
 	return node, info, original

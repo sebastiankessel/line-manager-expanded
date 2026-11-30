@@ -26,12 +26,12 @@ function data()
 	-- the game's problem icon (one 20-wide button, line_vehicle_mgmt.css.lua) in a slot of fixed
 	-- width, so a row with the icon is as wide as one without: the row lines its content up from the
 	-- right, and the icon moved that row's columns by its width (observed in game)
-	add(own .. "BoxLayout!lms-icons", { gravity = { 0, 0.5 }, size = { 24, -1 } })
+	add(own .. "Component!lms-icons", { gravity = { 0, 0.5 }, size = { 24, -1 } })
 	add(row .. "BoxLayout!lms-info", { innerSpacing = { 6, 0 }, margin = { 0, 4, 0, 0 }, gravity = { 0, 0.5 } })
-	-- three 16-wide icons and their spacing: a fixed width (on the cell and its layout), so the
-	-- columns after it line up
+	-- three 16-wide icons and their spacing: a fixed width, so the columns after it line up (set on
+	-- the Component: a BoxLayout ignores a size from the stylesheet; observed in game)
 	add(row .. "Component!lms-cargo", { size = { 52, -1 }, gravity = { 0, 0.5 } })
-	add(row .. "BoxLayout!lms-cargo-icons", { innerSpacing = { 2, 0 }, gravity = { 0, 0.5 }, size = { 52, -1 } })
+	add(row .. "BoxLayout!lms-cargo-icons", { innerSpacing = { 2, 0 }, gravity = { 0, 0.5 } })
 	add(row .. "ImageView!lms-cargo-icon", { size = { 16, 16 }, margin = { 0, 0, 0, 0 },
 		padding = { 0, 0, 0, 0 }, gravity = { 0, 0.5 } })
 	add(row .. "TextView!lms-cargo-more", { minSize = { 16, -1 }, textAlignment = { 0, 0.5 } })

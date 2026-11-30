@@ -184,7 +184,10 @@ local Replacement = react.RegisterRecipe("LmsManagerNotificationWidget", functio
 	if not ok then log.once("could not set up a row: " .. tostring(err)) end
 	local node = original(params)
 	if node ~= nil then
-		children[#children + 1] = builtin.BoxLayout{ meta = { class = "lms-icons" }, children = { node } }
+		-- a Component, not a BoxLayout: only a Component takes a fixed size from the stylesheet
+		-- (observed in game: the cargo column's width applied once it was set on its Component)
+		children[#children + 1] = builtin.Component{ meta = { class = "lms-icons" },
+			layout = builtin.BoxLayout{ children = { node } } }
 	end
 	return horizontal(children, "lms-row")
 end)

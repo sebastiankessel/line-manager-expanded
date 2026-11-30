@@ -37,13 +37,13 @@ describe("stylesheets", function()
 			end
 		end
 	end)
-	it("gives the cargo column a fixed width", function()
+	it("puts fixed widths on Components (a BoxLayout ignores a size)", function()
+		local sized = {}
 		for _i, rule in ipairs(load_rules()) do
-			if rule[1] == "R::LmsRowInfo BoxLayout!lms-cargo-icons" then
-				assert.same({ 52, -1 }, rule[2].size)
-				return
-			end
+			if rule[2].size and rule[1]:find("BoxLayout!lms%-") then error("size on a BoxLayout: " .. rule[1]) end
+			sized[rule[1]] = rule[2].size
 		end
-		error("no cargo column rule")
+		assert.same({ 52, -1 }, sized["R::LmsRowInfo Component!lms-cargo"])
+		assert.same({ 24, -1 }, sized["R::LmsManagerNotificationWidget Component!lms-icons"])
 	end)
 end)
