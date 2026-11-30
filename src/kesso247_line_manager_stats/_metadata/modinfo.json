@@ -9,7 +9,8 @@
     "name": "Line Manager Stats",
     "summary": "Line rows show cargo, vehicles and 12-month balance; vehicle rows show load, condition and age.",
     "tags": [
-        "Script Mod"
+        "Script Mod",
+        "Misc"
     ],
     "url": ""
 }
