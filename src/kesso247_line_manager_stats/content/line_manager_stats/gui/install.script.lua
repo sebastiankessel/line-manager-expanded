@@ -1,6 +1,6 @@
 --- The react-replacement-config hooks (install_early.res.lua, install_late.res.lua). The work is in
 -- install.lua; if it fails to load, nothing is installed and the Line Manager stays as it is.
-local INSTALL = "skessel_line_manager_stats::/line_manager_stats/gui/install.lua"
+local INSTALL = "kesso247_line_manager_stats::/line_manager_stats/gui/install.lua"
 
 local stub = {}
 

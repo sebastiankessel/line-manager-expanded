@@ -12,7 +12,7 @@ import re
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-MOD = ROOT / "src" / "skessel_line_manager_stats"
+MOD = ROOT / "src" / "kesso247_line_manager_stats"
 LOCALES = ["en", "de", "fr", "it", "es", "nl", "ja", "ko", "pl", "pt_BR", "ru", "zh_CN", "zh_TW"]
 # The game's own texts: translated by the game in every locale (base/strings/<locale>/LC_MESSAGES/
 # base.mo, checked for build 40444).

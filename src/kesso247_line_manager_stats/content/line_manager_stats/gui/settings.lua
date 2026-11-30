@@ -4,7 +4,7 @@
 -- first question; a column is on unless its param says Off, also when the params cannot be read.
 local settings = {}
 
-settings.MOD_ID = "skessel_line_manager_stats"
+settings.MOD_ID = "kesso247_line_manager_stats"
 
 -- Columns, in the order of mod.json's params.
 settings.COLUMNS = { "cargo", "vehicles", "balance", "load", "condition", "age" }

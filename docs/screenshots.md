@@ -1,7 +1,7 @@
 # Shot list for mod.io (1920x1080, PNG)
 
 Take these in game (F12 or the game's screenshot key), at medium font, with a save that has a mix of
-lines. Name them as below and put them in `src/skessel_line_manager_stats/_metadata/`.
+lines. Name them as below and put them in `src/kesso247_line_manager_stats/_metadata/`.
 
 1. `0.png` (cover): Line Manager with the line list in view, all three line columns visible, at least
    one red balance and one cargo line with several icons. No overlay text (guidelines).

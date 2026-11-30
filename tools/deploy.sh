@@ -16,7 +16,7 @@
 set -euo pipefail
 
 root="$(cd "$(dirname "$0")/.." && pwd)"
-dir="$root/src/skessel_line_manager_stats"
+dir="$root/src/kesso247_line_manager_stats"
 name="$(basename "$dir")"
 
 remove=0

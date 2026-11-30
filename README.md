@@ -64,7 +64,7 @@ Name the window, your mod list in its order, and add the lines starting with
 - `npm install`, then `npm test` runs the Lua specs (Node + fengari, no native Lua needed).
 - `python3 tools/check_strings.py` checks the translations; `python3 tools/content_index.py`
   rewrites `_content.json`.
-- `tools/deploy.sh` copies `src/skessel_line_manager_stats` into the game's staging area
+- `tools/deploy.sh` copies `src/kesso247_line_manager_stats` into the game's staging area
   (`--remove` takes it out again).
 - `docs/testing.md` is the in-game checklist.
 

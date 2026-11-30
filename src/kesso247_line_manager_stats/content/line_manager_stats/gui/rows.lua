@@ -21,11 +21,11 @@ local line_react_util = require("::/gui/line_vehicle_mgmt/line_react_util.tl")
 local vehicle_util = require("::/gui/line_vehicle_mgmt/vehicle_util.tl")
 local lang_util = require("::/scripts/lang_util.tl")
 local cargo_react_util = require("::/gui/main/cargo_react_util.tl")
-local format = require("skessel_line_manager_stats::/line_manager_stats/gui/format.lua")
-local line_data = require("skessel_line_manager_stats::/line_manager_stats/gui/line_data.lua")
-local vehicle_data = require("skessel_line_manager_stats::/line_manager_stats/gui/vehicle_data.lua")
-local settings = require("skessel_line_manager_stats::/line_manager_stats/gui/settings.lua")
-local log = require("skessel_line_manager_stats::/line_manager_stats/gui/log.lua")
+local format = require("kesso247_line_manager_stats::/line_manager_stats/gui/format.lua")
+local line_data = require("kesso247_line_manager_stats::/line_manager_stats/gui/line_data.lua")
+local vehicle_data = require("kesso247_line_manager_stats::/line_manager_stats/gui/vehicle_data.lua")
+local settings = require("kesso247_line_manager_stats::/line_manager_stats/gui/settings.lua")
+local log = require("kesso247_line_manager_stats::/line_manager_stats/gui/log.lua")
 
 local rows = {}
 

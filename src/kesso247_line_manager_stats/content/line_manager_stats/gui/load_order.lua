@@ -13,7 +13,7 @@
 -- ("::/path" for the game's own, "=[C]" for C functions; observed in game, build 40444).
 local load_order = {}
 
-local MOD_ID = "skessel_line_manager_stats"
+local MOD_ID = "kesso247_line_manager_stats"
 
 local positions = {}
 

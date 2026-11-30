@@ -3,7 +3,7 @@
 -- game's own modules ("::/...") to stand-ins.
 package.path = "spec/support/?.lua;" .. package.path
 
-MOD_ID = "skessel_line_manager_stats"
+MOD_ID = "kesso247_line_manager_stats"
 local CONTENT = "src/" .. MOD_ID .. "/content"
 
 local fake_react = require("fake_react")
