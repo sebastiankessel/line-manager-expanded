@@ -46,7 +46,10 @@ function install.early(replacement_api)
 		if type(base) ~= "function" then error("the replacement api has no ReplaceRecipe") end
 		replacement_api.ReplaceRecipe = function(recipe, replacement)
 			pcall(record, recipe)
-			base(recipe, replacement)
+			-- a tail call: this function leaves the stack before `base` runs, so a mod that wrapped
+			-- ReplaceRecipe before this one (UI Overhaul) still finds the real caller on the stack
+			-- (observed in game: with a plain call, UI Overhaul blamed this mod for others' calls)
+			return base(recipe, replacement)
 		end
 	end)
 	if not ok then log.once("could not watch the other mods' changes (" .. tostring(err) .. ")") end

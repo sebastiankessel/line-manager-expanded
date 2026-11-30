@@ -123,6 +123,29 @@ describe("install", function()
 		assert.same({}, install.replacers)
 	end)
 
+	it("stays off the stack, so a mod wrapping ReplaceRecipe before us sees the real caller", function()
+		-- UI Overhaul wraps ReplaceRecipe before us (order -1e9) and names the caller from the first
+		-- frame of another mod on the stack (observed in game: it blamed this mod for other mods' calls)
+		local seen = {}
+		local outer = load([[
+			local seen, base = ...
+			return function(recipe, replacement)
+				for level = 2, 40 do
+					local info = debug.getinfo(level, "S")
+					if not info then break end
+					local mod = info.source:gsub("^@", ""):match("^([%w_]*)::/")
+					if mod and mod ~= "" and mod ~= "ui_overhaul_1" then seen[#seen + 1] = mod break end
+				end
+				base(recipe, replacement)
+			end
+		]], "@ui_overhaul_1::/ui_overhaul/gui/priority.lua")(seen, rapi.ReplaceRecipe)
+		rapi.ReplaceRecipe = outer
+		install.early(rapi)
+		call_as("other_mod", other_recipe, function() end)
+		install.late(rapi)
+		assert.same({ "other_mod" }, seen)
+	end)
+
 	it("installs when rows.install is reached even if the wrapper failed", function()
 		install.early({}) -- no ReplaceRecipe to wrap
 		install.late(rapi)
