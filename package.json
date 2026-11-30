@@ -1,0 +1,11 @@
+{
+  "name": "line-manager-expanded",
+  "private": true,
+  "description": "Dev tooling for the Line Manager Expanded TF3 mod: Lua specs on fengari.",
+  "scripts": {
+    "test": "node tools/lua/run_specs.js"
+  },
+  "devDependencies": {
+    "fengari": "0.1.4"
+  }
+}

@@ -1,0 +1,88 @@
+{
+    "dependencies": null,
+    "incompatibilities": null,
+    "modId": "skessel_line_manager_expanded",
+    "options": null,
+    "params": [
+        {
+            "key": "lme_cargo",
+            "name": "Line Manager: cargo",
+            "tooltip": "Icons of what each line carries, passengers first.",
+            "uiType": "Button",
+            "values": [
+                "On",
+                "Off"
+            ],
+            "defaultIndex": 0
+        },
+        {
+            "key": "lme_vehicles",
+            "name": "Line Manager: vehicles",
+            "tooltip": "The number of vehicles on each line, red when a line has none.",
+            "uiType": "Button",
+            "values": [
+                "On",
+                "Off"
+            ],
+            "defaultIndex": 0
+        },
+        {
+            "key": "lme_balance",
+            "name": "Line Manager: balance",
+            "tooltip": "Each line's profit or loss over the last 12 months, red when negative.",
+            "uiType": "Button",
+            "values": [
+                "On",
+                "Off"
+            ],
+            "defaultIndex": 0
+        },
+        {
+            "key": "lme_load",
+            "name": "Line Manager: vehicle load",
+            "tooltip": "How full each vehicle is now, as a percentage of its capacity.",
+            "uiType": "Button",
+            "values": [
+                "On",
+                "Off"
+            ],
+            "defaultIndex": 0
+        },
+        {
+            "key": "lme_condition",
+            "name": "Line Manager: vehicle condition",
+            "tooltip": "The condition icon of each vehicle, as in the vehicle window.",
+            "uiType": "Button",
+            "values": [
+                "On",
+                "Off"
+            ],
+            "defaultIndex": 0
+        },
+        {
+            "key": "lme_age",
+            "name": "Line Manager: vehicle age",
+            "tooltip": "Each vehicle's age, red once its lifespan is reached.",
+            "uiType": "Button",
+            "values": [
+                "On",
+                "Off"
+            ],
+            "defaultIndex": 0
+        }
+    ],
+    "postRunScript": {
+        "fileName": ""
+    },
+    "preRunScript": {
+        "fileName": ""
+    },
+    "revision": 1,
+    "runScript": {
+        "fileName": ""
+    },
+    "severityAdd": "None",
+    "severityRemove": "None",
+    "cosmetic": true,
+    "visible": true
+}

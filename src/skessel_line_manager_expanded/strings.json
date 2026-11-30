@@ -1,0 +1,16 @@
+{
+    "en": {
+        "Line Manager: cargo": "Line Manager: cargo",
+        "Icons of what each line carries, passengers first.": "Icons of what each line carries, passengers first.",
+        "Line Manager: vehicles": "Line Manager: vehicles",
+        "The number of vehicles on each line, red when a line has none.": "The number of vehicles on each line, red when a line has none.",
+        "Line Manager: balance": "Line Manager: balance",
+        "Each line's profit or loss over the last 12 months, red when negative.": "Each line's profit or loss over the last 12 months, red when negative.",
+        "Line Manager: vehicle load": "Line Manager: vehicle load",
+        "How full each vehicle is now, as a percentage of its capacity.": "How full each vehicle is now, as a percentage of its capacity.",
+        "Line Manager: vehicle condition": "Line Manager: vehicle condition",
+        "The condition icon of each vehicle, as in the vehicle window.": "The condition icon of each vehicle, as in the vehicle window.",
+        "Line Manager: vehicle age": "Line Manager: vehicle age",
+        "Each vehicle's age, red once its lifespan is reached.": "Each vehicle's age, red once its lifespan is reached."
+    }
+}

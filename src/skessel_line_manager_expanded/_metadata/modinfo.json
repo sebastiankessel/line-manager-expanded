@@ -1,0 +1,15 @@
+{
+    "authors": [
+        {
+            "name": "Sebastian Kessel",
+            "role": "CREATOR"
+        }
+    ],
+    "description": "Placeholder, written in Task 8.",
+    "name": "Line Manager Expanded",
+    "summary": "Line rows show cargo, vehicles and 12-month balance; vehicle rows show load, condition and age.",
+    "tags": [
+        "Script Mod"
+    ],
+    "url": ""
+}
