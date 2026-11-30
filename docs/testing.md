@@ -52,4 +52,5 @@ each run, look for lines starting with `[kesso247_line_manager_stats]` in
 - UI Overhaul above this mod: UI Overhaul's rows win (its own check); below: our columns, and UI
   Overhaul logs that it steps back for this mod.
 - Mod Hub validation (PC and console) passes with the cover image.
+- After the review fixes: rows keep their own figures while the line list is sorted and filtered.
 - Not yet run: font sizes other than medium, 100+ lines scrolling, removing the mod from a save.
