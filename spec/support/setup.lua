@@ -15,8 +15,11 @@ local function searcher(name)
 	local own = name:match("^" .. MOD_ID .. "::(/.*)$")
 	if own then
 		local path = CONTENT .. own
-		local chunk, err = loadfile(path)
-		if not chunk then return "\n\tno file '" .. path .. "' (" .. tostring(err) .. ")" end
+		local read_ok, code = pcall(read_file, path)
+		if not read_ok then return "\n\tno file '" .. path .. "'" end
+		-- named as the game names it (observed in game: debug.getinfo gives "<mod id>::/path")
+		local chunk, err = load(code, "@" .. name)
+		if not chunk then error(err) end
 		return chunk, path
 	end
 	-- a load-time path ("/x.lua") is this mod's file: load it under its qualified name, so both forms
