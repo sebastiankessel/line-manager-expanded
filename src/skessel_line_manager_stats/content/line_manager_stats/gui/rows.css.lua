@@ -23,7 +23,10 @@ function data()
 	-- moved every column of that row (observed in game).
 	local own = "R::LmsManagerNotificationWidget "
 	add(own .. "BoxLayout!lms-row", { gravity = { 0, 0.5 }, innerSpacing = { 0, 0 } })
-	add(own .. "BoxLayout!lms-icons", { gravity = { 0, 0.5 } })
+	-- the game's problem icon (one 20-wide button, line_vehicle_mgmt.css.lua) in a slot of fixed
+	-- width, so a row with the icon is as wide as one without: the row lines its content up from the
+	-- right, and the icon moved that row's columns by its width (observed in game)
+	add(own .. "BoxLayout!lms-icons", { gravity = { 0, 0.5 }, size = { 24, -1 } })
 	add(row .. "BoxLayout!lms-info", { innerSpacing = { 6, 0 }, margin = { 0, 4, 0, 0 }, gravity = { 0, 0.5 } })
 	-- three 16-wide icons and their spacing: a fixed width (on the cell and its layout), so the
 	-- columns after it line up
