@@ -24,7 +24,16 @@ The game's own problem icons stay where they are, after the new columns.
 ## Settings
 
 Each column has its own On/Off switch: the gear next to the mod in the mod list, also when loading a
-savegame. All are on by default.
+savegame. All are on by default. Hover over a setting's name for what it shows.
+
+- **Cargo Icons**, **Vehicle Count**, **12-Month Balance**: the line-row columns
+- **Vehicle Load**, **Vehicle Condition**, **Vehicle Age**: the vehicle-row columns
+
+## Layout
+
+So the columns line up, line names in the Line Manager get a fixed width and long names are cut
+short. In the vehicle list, the vehicle picture gets a fixed width and a long train scrolls inside
+it. These layout changes stay even with every column switched off.
 
 ## Install
 

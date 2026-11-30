@@ -4,9 +4,11 @@
 -- Copyright (c) 2026 maxblan. MIT License: see LICENSE_THIRD_PARTY.txt in this mod's folder. The
 -- copyright notice and the permission notice there apply to this file.
 --
---- The row columns: fixed widths so the figures line up across rows. Every rule selects this mod's
--- own recipe (R::LmsRowInfo); none touches the game's own elements. Stylesheets run in a state
--- without api.engine (observed in game, build 40444), so nothing here can depend on the settings.
+--- The row columns: fixed widths so the figures line up across rows.
+-- Most rules select this mod's own recipe (R::LmsRowInfo). A few size the game's own elements in the
+-- Line Manager window (#menu.management), so the columns line up and fit (GAME_RULES below). Those
+-- apply even with every column switched off: stylesheets run in a state without api.engine
+-- (observed in game, build 40444), so nothing here can read the settings.
 local ssu = require("::/gui/main/stylesheetutil.lua")
 
 function data()
@@ -17,7 +19,8 @@ function data()
 	end)
 	local row = "R::LmsRowInfo "
 	add(row .. "BoxLayout!lms-info", { innerSpacing = { 10, 0 }, margin = { 0, 8, 0, 0 } })
-	add(row .. "BoxLayout!lms-cargo-icons", { innerSpacing = { 2, 0 }, gravity = { 0, 0.5 } })
+	-- three 16-wide icons and their spacing: a fixed width, so the columns after it line up
+	add(row .. "BoxLayout!lms-cargo-icons", { innerSpacing = { 2, 0 }, gravity = { 0, 0.5 }, size = { 52, -1 } })
 	add(row .. "ImageView!lms-cargo-icon", { size = { 16, 16 }, margin = { 0, 0, 0, 0 },
 		padding = { 0, 0, 0, 0 }, gravity = { 0, 0.5 } })
 	add(row .. "TextView!lms-cargo-more", { minSize = { 16, -1 }, textAlignment = { 0, 0.5 } })
@@ -36,5 +39,22 @@ function data()
 		add("!font-" .. font .. " " .. row .. "TextView!lms-money", { size = { widths[2], -1 } })
 		add("!font-" .. font .. " " .. row .. "TextView!lms-load", { size = { widths[3], -1 } })
 	end
+	-- The game's own elements, in the Line Manager window only.
+	local lm = "#menu.management "
+	-- Line rows are 490 wide (line_vehicle_mgmt.css.lua) and the name takes its natural width, so
+	-- our columns started wherever the name ended, and long names pushed them under the row's hover
+	-- buttons (observed in game). A fixed name width puts the columns at the same place in every row;
+	-- a longer name is cut short, as the game already does when a row is full.
+	add(lm .. "R::LineAndDepotListEntry Button!name", { size = { 130, -1 } })
+	add("!font-medium " .. lm .. "R::LineAndDepotListEntry Button!name", { size = { 116, -1 } })
+	add("!font-large " .. lm .. "R::LineAndDepotListEntry Button!name", { size = { 96, -1 } })
+	-- Vehicle rows: the list's table gives every column its natural width, so a long train's picture
+	-- pushed the figures past the edge (observed in game). As UI Overhaul does: caps on the check
+	-- box, line and name columns, and a fixed strip for the picture, in which a long train scrolls.
+	local vm = lm .. "R::VehicleManager "
+	add(vm .. "R::ToggleSelectVehicle", { maxSize = { 32, -1 } })
+	add(vm .. "R::VehicleLineSmall", { maxSize = { 32, -1 } })
+	add(vm .. "R::VehicleName", { maxSize = { 130, -1 } })
+	add(vm .. "R::VehicleIcon R::VehicleWidget ScrollArea!vehicle-list", { size = { 80, -1 } })
 	return result
 end
