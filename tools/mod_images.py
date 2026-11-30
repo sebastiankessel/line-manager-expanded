@@ -8,6 +8,7 @@ a hovered young line's balance tooltip, and a selected line with its vehicle lis
 (from the game's base/content/locale.zip, Lato2OFL). Crop coordinates are those of the 2026-11-29 shots;
 new screenshots need new coordinates (see docs/screenshots.md).
 """
+import sys, os
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 S = sys.argv[1]
