@@ -202,7 +202,8 @@ local Replacement = react.RegisterRecipe("LmsManagerNotificationWidget", functio
 		return entity ~= nil and row_kind(entity) or nil
 	end)
 	if not ok then log.once("could not set up a row: " .. tostring(kind)) end
-	if ok and kind then return RowInfo(params) end
+	-- a recipe must return a layout, not another recipe's node ("Recipe child must be a layout")
+	if ok and kind then return horizontal({ RowInfo(params) }) end
 	-- depot rows, rows without columns: the game's own widget as it is
 	local node = original(params)
 	return horizontal(node and { node } or {})

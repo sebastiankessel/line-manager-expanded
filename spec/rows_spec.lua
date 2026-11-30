@@ -14,8 +14,12 @@ local function classes(node) return (node.meta and node.meta.class) or "" end
 -- none) and the game's original widget.
 local function render(params)
 	local node = fake.mount(replacement).render(params)
-	if node.name == "LmsRowInfo" then
-		local _instance, rendered = fake.render_node(node)
+	-- as in the game: a recipe must return a layout ("Recipe child must be a layout", observed in game)
+	assert(node.kind == "BoxLayout", "the replacement must return a layout, got " .. tostring(node.kind or node.name))
+	local inner = node.children[1]
+	if inner and inner.name == "LmsRowInfo" then
+		local _instance, rendered = fake.render_node(inner)
+		assert(rendered.kind == "BoxLayout", "LmsRowInfo must return a layout")
 		local kids = rendered.children
 		local slot = kids[#kids]
 		assert(slot.meta.class == "lms-icons", "the game's icons come last, in their slot")
@@ -89,7 +93,7 @@ describe("rows", function()
 	it("(b) renders cargo, vehicles and balance before the original", function()
 		line(10, { vehicles = 2, balance = 5, cargo = { 0, 1 }, oldest = 0 })
 		local node, info = render({ entity = 10 })
-		assert.equals("LmsRowInfo", node.name)
+		assert.equals("LmsRowInfo", node.children[1].name)
 		assert.equals(3, #info)
 		assert.equals("lms-cargo", info[1].meta.class)
 		assert.equals("2", info[2].text)
@@ -189,7 +193,7 @@ describe("rows", function()
 
 	it("declares the same hooks on every render, also when the data goes away", function()
 		line(10, { vehicles = 2, balance = 5, cargo = {}, oldest = 0 })
-		local made = fake.mount(replacement).render({ entity = 10 })
+		local made = fake.mount(replacement).render({ entity = 10 }).children[1]
 		local instance = fake.mount(made.recipe)
 		instance.render({ entity = 10 })
 		local first = table.concat(instance.hooks, ",")
