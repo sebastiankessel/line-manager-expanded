@@ -1,0 +1,88 @@
+{
+    "dependencies": null,
+    "incompatibilities": null,
+    "modId": "kesso247_line_manager_stats",
+    "options": null,
+    "params": [
+        {
+            "key": "lms_cargo",
+            "name": "Cargo Icons",
+            "tooltip": "Line rows: icons of what the line carries, passengers first. With more than three cargo types, two icons and \"+N\"; hover over an icon or \"+N\" for the cargo names.",
+            "uiType": "Button",
+            "values": [
+                "On",
+                "Off"
+            ],
+            "defaultIndex": 0
+        },
+        {
+            "key": "lms_vehicles",
+            "name": "Vehicle Count",
+            "tooltip": "Line rows: the number of vehicles on the line. A line without vehicles shows a red 0.",
+            "uiType": "Button",
+            "values": [
+                "On",
+                "Off"
+            ],
+            "defaultIndex": 0
+        },
+        {
+            "key": "lms_balance",
+            "name": "12-Month Balance",
+            "tooltip": "Line rows: the line's profit or loss over the last 12 months, red when negative. Grey for a line younger than a year, whose figure covers only part of the period; hover for the exact amount and the line's age.",
+            "uiType": "Button",
+            "values": [
+                "On",
+                "Off"
+            ],
+            "defaultIndex": 0
+        },
+        {
+            "key": "lms_load",
+            "name": "Vehicle Load",
+            "tooltip": "Vehicle rows: how full the vehicle is right now, in percent of its capacity. Blank for a vehicle without capacity.",
+            "uiType": "Button",
+            "values": [
+                "On",
+                "Off"
+            ],
+            "defaultIndex": 0
+        },
+        {
+            "key": "lms_condition",
+            "name": "Vehicle Condition",
+            "tooltip": "Vehicle rows: the condition icon from the vehicle window. For a train, the average over its parts.",
+            "uiType": "Button",
+            "values": [
+                "On",
+                "Off"
+            ],
+            "defaultIndex": 0
+        },
+        {
+            "key": "lms_age",
+            "name": "Vehicle Age",
+            "tooltip": "Vehicle rows: the vehicle's age, red once its lifespan is reached. Hover to see how much of the lifespan is used.",
+            "uiType": "Button",
+            "values": [
+                "On",
+                "Off"
+            ],
+            "defaultIndex": 0
+        }
+    ],
+    "postRunScript": {
+        "fileName": ""
+    },
+    "preRunScript": {
+        "fileName": ""
+    },
+    "revision": 1,
+    "runScript": {
+        "fileName": ""
+    },
+    "severityAdd": "None",
+    "severityRemove": "None",
+    "cosmetic": true,
+    "visible": true
+}
