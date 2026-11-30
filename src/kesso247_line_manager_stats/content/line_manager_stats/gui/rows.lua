@@ -105,7 +105,7 @@ local function render_line(r)
 		children[#children + 1] = text(api.util.getAppConfig().moneyPrefix .. api.util.formatKMB(d.balance),
 			class, tooltip)
 	end
-	return horizontal(children, "lms-info")
+	return children
 end
 
 local function render_vehicle(r)
@@ -134,30 +134,58 @@ local function render_vehicle(r)
 		children[#children + 1] = text(api.engine.util.formatAge(d.purchase, r.now),
 			reached and "font-scale-body, negative, lms-age" or "font-scale-body, lms-age", tooltip)
 	end
+	return children
+end
+
+local function original(params)
+	local ok, node = pcall(react.CallOriginalRecipe, widget, params)
+	if ok then return node end
+	log.once("the game's row icons failed: " .. tostring(node))
+	return nil
+end
+
+--- The game's own icons in a slot of fixed width, so a row with a problem icon is as wide as one
+-- without: the row lines its content up from the right, and the icon moved that row's columns by
+-- its width (observed in game). A Component, as only a Component takes a size from the stylesheet.
+local function icons(params)
+	local node = original(params)
+	return builtin.Component{ meta = { class = "lms-icons" },
+		layout = builtin.BoxLayout{ children = { node } } }
+end
+
+local function with_icons(columns, params)
+	local children = {}
+	for _i, child in ipairs(columns) do children[#children + 1] = child end
+	children[#children + 1] = icons(params)
 	return horizontal(children, "lms-info")
 end
 
--- The row's columns. The hook comes first and is declared on every render; its callback catches
--- every error, so the hook is never left half declared. Rendering is guarded on its own.
-local RowInfo = react.RegisterRecipe("LmsRowInfo", function(entity)
+-- The row's columns, then the game's icons. Rules for both live under R::LmsRowInfo: rules under
+-- the replacement recipe's name had no effect in game. The hook comes first and is declared on
+-- every render; its callback catches every error, so the hook is never left half declared.
+-- Rendering is guarded on its own; whatever fails, the game's icons are still shown.
+local RowInfo = react.RegisterRecipe("LmsRowInfo", function(params)
+	local entity = params.entity
 	local state = engine_react_util.useStepStateTimer(function()
 		local ok, r = pcall(read, entity)
 		if ok then return r end
 		return { kind = "error", message = tostring(r) }
 	end, REFRESH)
-	local ok, node = pcall(function()
+	local ok, columns = pcall(function()
 		local r = state:old()
-		if r == nil then return horizontal({}, "lms-info") end
+		if r == nil then return {} end
 		if r.kind == "error" then
 			log.once("could not read a row: " .. r.message)
-			return horizontal({}, "lms-info")
+			return {}
 		end
 		if r.kind == "line" then return render_line(r) end
 		return render_vehicle(r)
 	end)
-	if ok then return node end
-	log.once("could not render a row: " .. tostring(node))
-	return horizontal({}, "lms-info")
+	if not ok then
+		log.once("could not render a row: " .. tostring(columns))
+		columns = {}
+	end
+	return with_icons(columns, params)
 end)
 
 --- Which columns a row gets: "line", "vehicle", or nil (depot rows, entities that are gone, rows
@@ -168,28 +196,16 @@ local function row_kind(entity)
 	return nil
 end
 
-local function original(params)
-	local ok, node = pcall(react.CallOriginalRecipe, widget, params)
-	if ok then return node end
-	log.once("the game's row icons failed: " .. tostring(node))
-	return nil
-end
-
 local Replacement = react.RegisterRecipe("LmsManagerNotificationWidget", function(params)
-	local children = {}
-	local ok, err = pcall(function()
-		local entity = type(params) == "table" and params.entity or params
-		if row_kind(entity) then children[#children + 1] = RowInfo(entity) end
+	local ok, kind = pcall(function()
+		local entity = type(params) == "table" and params.entity or nil
+		return entity ~= nil and row_kind(entity) or nil
 	end)
-	if not ok then log.once("could not set up a row: " .. tostring(err)) end
+	if not ok then log.once("could not set up a row: " .. tostring(kind)) end
+	if ok and kind then return RowInfo(params) end
+	-- depot rows, rows without columns: the game's own widget as it is
 	local node = original(params)
-	if node ~= nil then
-		-- a Component, not a BoxLayout: only a Component takes a fixed size from the stylesheet
-		-- (observed in game: the cargo column's width applied once it was set on its Component)
-		children[#children + 1] = builtin.Component{ meta = { class = "lms-icons" },
-			layout = builtin.BoxLayout{ children = { node } } }
-	end
-	return horizontal(children, "lms-row")
+	return horizontal(node and { node } or {})
 end)
 
 --- Called by install.lua before the UI starts.

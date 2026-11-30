@@ -10,20 +10,20 @@ end
 
 local function classes(node) return (node.meta and node.meta.class) or "" end
 
---- Renders the replacement for `params`; returns its node, the row info's columns (or nil) and the
--- original's node.
+--- Renders the replacement for `params`; returns its node, our columns (nil when the row gets
+-- none) and the game's original widget.
 local function render(params)
 	local node = fake.mount(replacement).render(params)
-	local info, original
-	for _i, child in ipairs(node.children) do
-		if child.name == "LmsRowInfo" then
-			local _instance, rendered = fake.render_node(child)
-			info = rendered.children
-		elseif child.kind == "Component" then
-			original = child.layout.children[1]
-		end
+	if node.name == "LmsRowInfo" then
+		local _instance, rendered = fake.render_node(node)
+		local kids = rendered.children
+		local slot = kids[#kids]
+		assert(slot.meta.class == "lms-icons", "the game's icons come last, in their slot")
+		local info = {}
+		for k = 1, #kids - 1 do info[k] = kids[k] end
+		return node, info, slot.layout.children[1]
 	end
-	return node, info, original
+	return node, nil, node.children[1]
 end
 
 describe("rows", function()
@@ -86,17 +86,10 @@ describe("rows", function()
 		assert.equals(1, original.args.n)
 	end)
 
-	it("marks its own layout and the original's wrapper, for the stylesheet", function()
-		line(10, { vehicles = 2, balance = 5, cargo = {}, oldest = 0 })
-		local node = render({ entity = 10 })
-		assert.equals("lms-row", node.meta.class)
-		assert.equals("lms-icons", node.children[2].meta.class)
-	end)
-
 	it("(b) renders cargo, vehicles and balance before the original", function()
 		line(10, { vehicles = 2, balance = 5, cargo = { 0, 1 }, oldest = 0 })
 		local node, info = render({ entity = 10 })
-		assert.equals("LmsRowInfo", node.children[1].name)
+		assert.equals("LmsRowInfo", node.name)
 		assert.equals(3, #info)
 		assert.equals("lms-cargo", info[1].meta.class)
 		assert.equals("2", info[2].text)
@@ -196,14 +189,13 @@ describe("rows", function()
 
 	it("declares the same hooks on every render, also when the data goes away", function()
 		line(10, { vehicles = 2, balance = 5, cargo = {}, oldest = 0 })
-		local _n, _r = render({ entity = 10 })
-		local made = fake.mount(replacement).render({ entity = 10 }).children[1]
+		local made = fake.mount(replacement).render({ entity = 10 })
 		local instance = fake.mount(made.recipe)
-		instance.render(10)
+		instance.render({ entity = 10 })
 		local first = table.concat(instance.hooks, ",")
 		line_reads[10] = nil
 		instance.step()
-		instance.render(10)
+		instance.render({ entity = 10 })
 		assert.equals(first, table.concat(instance.hooks, ","))
 	end)
 

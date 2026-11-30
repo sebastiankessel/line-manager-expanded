@@ -46,6 +46,6 @@ describe("stylesheets", function()
 			sized[rule[1]] = rule[2].size
 		end
 		assert.same({ 52, -1 }, sized["R::LmsRowInfo Component!lms-cargo"])
-		assert.same({ 24, -1 }, sized["Component!lms-icons"])
+		assert.same({ 24, -1 }, sized["R::LmsRowInfo Component!lms-icons"])
 	end)
 end)
