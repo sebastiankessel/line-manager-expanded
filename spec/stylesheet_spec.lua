@@ -32,7 +32,9 @@ describe("stylesheets", function()
 		for _i, rule in ipairs(rules) do
 			local stripped = rule[1]:gsub("^!font%-%a+ ", "")
 			if not GAME_RULES[stripped] then
-				assert.is_truthy(stripped:find("^R::Lms%a+ "), rule[1])
+				-- inside our recipe, or one of our own classes alone
+				local own_class = stripped:find("^%a+!lms%-[%w-]+$")
+				assert.is_truthy(own_class or stripped:find("^R::Lms%a+ "), rule[1])
 				assert.is_truthy(stripped:find("!lms%-"), rule[1])
 			end
 		end
@@ -44,6 +46,6 @@ describe("stylesheets", function()
 			sized[rule[1]] = rule[2].size
 		end
 		assert.same({ 52, -1 }, sized["R::LmsRowInfo Component!lms-cargo"])
-		assert.same({ 24, -1 }, sized["R::LmsManagerNotificationWidget Component!lms-icons"])
+		assert.same({ 24, -1 }, sized["Component!lms-icons"])
 	end)
 end)

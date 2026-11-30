@@ -21,7 +21,10 @@ function data()
 	-- The replacement's own layout: packed to the left at its natural width. Left to the game, it
 	-- filled the rest of the row and centred its content, so a wider cargo column or a problem icon
 	-- moved every column of that row (observed in game).
-	local own = "R::LmsManagerNotificationWidget "
+	-- Selected by class alone: rules under R::LmsManagerNotificationWidget had no effect in game
+	-- (the replacement seems to keep the replaced recipe's name), and the lms- classes are this
+	-- mod's own.
+	local own = ""
 	add(own .. "BoxLayout!lms-row", { gravity = { 0, 0.5 }, innerSpacing = { 0, 0 } })
 	-- the game's problem icon (one 20-wide button, line_vehicle_mgmt.css.lua) in a slot of fixed
 	-- width, so a row with the icon is as wide as one without: the row lines its content up from the
