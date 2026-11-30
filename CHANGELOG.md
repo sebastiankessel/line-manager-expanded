@@ -1,8 +1,7 @@
 # Changelog
 
-One entry per mod.io upload, newest first. Paste the entry's bullets into the
-changelog message in Mod Hub's upload dialog; each bullet is one line so it
-pastes cleanly. Every PR to main that changes the mod bumps `revision` in
+One entry per mod.io upload, newest first. Mod Hub's changelog message is a
+single line, so each entry from revision 3 on is one sentence to paste there. Every PR to main that changes the mod bumps `revision` in
 `mod.json` and adds its entry here. The date is the upload date, added once
 the revision is uploaded.
 
