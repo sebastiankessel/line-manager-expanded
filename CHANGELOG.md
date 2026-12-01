@@ -5,6 +5,10 @@ single line, so each entry from revision 3 on is one sentence to paste there. Ev
 `mod.json` and adds its entry here. The date is the upload date, added once
 the revision is uploaded.
 
+## Version 1.1 (revision 4, not yet uploaded)
+
+- Line names in the Line Manager now take the space the window has, and the vehicle name column fits its content (up to 206 px), so the locate and statistics buttons no longer sit over the length column.
+
 ## Revision 3 (2026-11-30)
 
 - Mod page in Spanish (summary and a Spanish section before the German one), and a request in every language to upvote, or to leave a message with a downvote so the problem can be fixed.

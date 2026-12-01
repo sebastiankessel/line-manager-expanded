@@ -56,17 +56,19 @@ function data()
 	-- our columns started wherever the name ended, and long names pushed them under the row's hover
 	-- buttons (observed in game). A fixed name width puts the columns at the same place in every row;
 	-- a longer name is cut short, as the game already does when a row is full.
-	add(lm .. "R::LineAndDepotListEntry Button!name", { size = { 130, -1 } })
-	add("!font-medium " .. lm .. "R::LineAndDepotListEntry Button!name", { size = { 116, -1 } })
-	add("!font-large " .. lm .. "R::LineAndDepotListEntry Button!name", { size = { 96, -1 } })
+	add(lm .. "R::LineAndDepotListEntry Button!name", { minSize = { 130, -1 } })
+	add("!font-medium " .. lm .. "R::LineAndDepotListEntry Button!name", { minSize = { 116, -1 } })
+	add("!font-large " .. lm .. "R::LineAndDepotListEntry Button!name", { minSize = { 96, -1 } })
 	-- Vehicle rows: the list's table gives every column its natural width, so a long train's picture
 	-- pushed the figures past the edge (observed in game). As UI Overhaul does: caps on the check
 	-- box, line and name columns, and a fixed strip for the picture, in which a long train scrolls.
 	local vm = lm .. "R::VehicleManager "
 	add(vm .. "R::ToggleSelectVehicle", { maxSize = { 32, -1 } })
 	add(vm .. "R::VehicleLineSmall", { maxSize = { 32, -1 } })
-	-- 100 leaves room for the age (130, UI Overhaul's width, cut it off; observed in game)
-	add(vm .. "R::VehicleName", { maxSize = { 100, -1 } })
+	-- As wide as its content, up to 206 (the width ScramJet's SJ Line Manager UI uses, read from its
+	-- alv_row.css.lua). The cell also holds the row's hover buttons (locate pin, statistics); a cap at
+	-- 100 let them spill over the length column (observed in game).
+	add(vm .. "R::VehicleName", { size = { -1, -1 }, maxSize = { 206, -1 } })
 	add(vm .. "R::VehicleIcon R::VehicleWidget ScrollArea!vehicle-list", { size = { 80, -1 } })
 	return result
 end
