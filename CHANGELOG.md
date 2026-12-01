@@ -5,7 +5,11 @@ single line, so each entry from revision 3 on is one sentence to paste there. Ev
 `mod.json` and adds its entry here. The date is the upload date, added once
 the revision is uploaded.
 
-## Version 1.1 (revision 4, not yet uploaded)
+## Version 1.1 (revision 5, not yet uploaded)
+
+- Mod description: line names no longer described as fixed width; the vehicle name column fits its content, and the layout text matches the game.
+
+## Version 1.1 (revision 4)
 
 - Line names in the Line Manager now take the space the window has, and the vehicle name column fits its content (up to 206 px), so the locate and statistics buttons no longer sit over the length column.
 
