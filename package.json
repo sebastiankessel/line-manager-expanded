@@ -8,6 +8,6 @@
     "content": "python3 tools/content_index.py"
   },
   "devDependencies": {
-    "fengari": "0.1.4"
+    "fengari": "0.1.5"
   }
 }
