@@ -5,6 +5,10 @@ single line, so each entry from revision 3 on is one sentence to paste there. Ev
 `mod.json` and adds its entry here. The date is the upload date, added once
 the revision is uploaded.
 
+## Version 1.1 (revision 6, not yet uploaded)
+
+- Labels and tooltips use shorter, plainer English, and all translations match.
+
 ## Version 1.1 (revision 5, not yet uploaded)
 
 - Mod description: line names no longer described as fixed width; the vehicle name column fits its content, and the layout text matches the game. The title image now carries the Kesso247 logo.
