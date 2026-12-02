@@ -4,6 +4,7 @@ card, 2.png line rows, 3.png vehicle rows.
 Dev only, not shipped. Needs Pillow.
 
 Usage: python3 tools/mod_images.py <assets dir> <output dir>
+The cover gets the Kesso247 logo from ~/Development/kesso247-brand/logo/ (bottom-left, 24 px in).
 <assets dir> holds src/lines.png and src/vehicles.png (⌘⇧3 screenshots, 5120x2880, of the Line Manager:
 a hovered young line's balance tooltip, and a selected line with its vehicle list) and fonts/Lato-*.ttf
 (from the game's base/content/locale.zip, Lato2OFL). Crop coordinates are those of the 2026-11-29 shots;
@@ -134,7 +135,14 @@ def title_card():
     note = "Six switchable columns  ·  all the game's languages  ·  safe to remove"
     nf = font("Regular", 30)
     d.text((940 + (920 - d.textlength(note, font=nf)) / 2, 860), note, font=nf, fill=SUB)
+    add_logo(bg)
     return bg
+
+def add_logo(bg):
+    """Kesso247 lion chip, bottom-left, 24 px from the edges (kesso247-brand README)."""
+    logo = Image.open(os.path.expanduser("~/Development/kesso247-brand/logo/kesso247-logo@2x.png")).convert("RGBA")
+    logo = logo.resize((220, 84), Image.LANCZOS)
+    bg.paste(logo, (24, H - 24 - 84), logo)
 
 def feature_card(kicker, title, body, panel, tiles):
     bg = background()

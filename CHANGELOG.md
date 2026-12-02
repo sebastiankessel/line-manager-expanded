@@ -7,7 +7,7 @@ the revision is uploaded.
 
 ## Version 1.1 (revision 5, not yet uploaded)
 
-- Mod description: line names no longer described as fixed width; the vehicle name column fits its content, and the layout text matches the game.
+- Mod description: line names no longer described as fixed width; the vehicle name column fits its content, and the layout text matches the game. The title image now carries the Kesso247 logo.
 
 ## Version 1.1 (revision 4)
 
