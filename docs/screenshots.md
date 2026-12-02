@@ -5,7 +5,8 @@ screenshots taken 2026-11-29 (vanilla test game, build 40444, medium font, âŒ˜â‡
 in the game's own font (Lato, from `base/content/locale.zip`):
 
 1. `0.png` (cover in the mod grid) and `1.png` (first gallery image), title card: "Line Manager Stats", a one-line description, the line list, and three tiles
-   (line stats, 12-month balance, vehicle stats).
+   (line stats, 12-month balance, vehicle stats), with the Kesso247 logo bottom-left (24 px in,
+   from `~/Development/kesso247-brand/logo/`).
 2. `2.png`, Line Rows: description, the line list with a young line's balance tooltip, and tiles for
    cargo, vehicles and 12-month balance (each column picked out, the rest dimmed).
 3. `3.png`, Vehicle Rows: description, a selected line with its vehicle list, and tiles for load,
