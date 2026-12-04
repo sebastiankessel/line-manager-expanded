@@ -5,7 +5,7 @@ also the "(vX.Y.Z)" at the end of the mod name in `modinfo.json`, and the newest
 description's changelog). Revisions in between leave the changelog alone. The date is the upload
 date, added once the version is uploaded.
 
-## Version 1.0.1 (revision 6, not yet uploaded)
+## Version 1.0.1 (revision 6, 2026-12-04)
 
 - Labels and tooltips use shorter, plainer English. All translations match.
 - New title image with the Kesso247 logo.
