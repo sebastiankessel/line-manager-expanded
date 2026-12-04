@@ -72,7 +72,7 @@ Name the window, your mod list in its order, and add the lines starting with
 ## Credits
 
 Based on UI Overhaul by maxblan (https://github.com/maxblan/ui-overhaul), MIT License. See
-`THIRD_PARTY_NOTICES.md`; the shipped mod carries the notice in `LICENSE_THIRD_PARTY.txt`.
+`THIRD_PARTY_NOTICES.md`; the shipped mod carries the notice in `license_third_party.txt`.
 
 ## License
 

@@ -1,7 +1,7 @@
 -- cargo_types is adapted from UI Overhaul by maxblan (https://github.com/maxblan/ui-overhaul),
 -- src/ui_overhaul/content/ui_overhaul/gui/line_cargo.lua and lvm_rows.lua (`read`), commit
 -- fad37645c118ca1289fc86528469d81781d929df.
--- Copyright (c) 2026 maxblan. MIT License: see LICENSE_THIRD_PARTY.txt in this mod's folder. The
+-- Copyright (c) 2026 maxblan. MIT License: see license_third_party.txt in this mod's folder. The
 -- copyright notice and the permission notice there apply to this file.
 --
 --- The figures of a Line Manager line row, read from the engine. Engine reads only: this runs in a

@@ -15,6 +15,6 @@ describe("shipped mod", function()
 			local text = read_file(MOD .. "/content/line_manager_stats/gui/" .. file)
 			assert.is_truthy(text:find("Copyright (c) 2026 maxblan", 1, true), file)
 		end
-		assert.is_truthy(read_file(MOD .. "/LICENSE_THIRD_PARTY.txt"):find("Permission is hereby granted", 1, true))
+		assert.is_truthy(read_file(MOD .. "/license_third_party.txt"):find("Permission is hereby granted", 1, true))
 	end)
 end)

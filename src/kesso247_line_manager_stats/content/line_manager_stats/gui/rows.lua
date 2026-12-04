@@ -2,7 +2,7 @@
 -- src/ui_overhaul/content/ui_overhaul/gui/lvm_rows.lua, commit
 -- fad37645c118ca1289fc86528469d81781d929df. Changed: the build-40444 params of the widget, one
 -- setting per column, young and empty lines, no status tooltip on vehicle rows.
--- Copyright (c) 2026 maxblan. MIT License: see LICENSE_THIRD_PARTY.txt in this mod's folder. The
+-- Copyright (c) 2026 maxblan. MIT License: see license_third_party.txt in this mod's folder. The
 -- copyright notice and the permission notice there apply to this file.
 --
 --- The columns in the Line Manager's rows:
