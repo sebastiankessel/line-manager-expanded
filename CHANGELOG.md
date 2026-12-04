@@ -7,7 +7,7 @@ the revision is uploaded.
 
 ## Version 1.1 (revision 6, not yet uploaded)
 
-- Labels and tooltips use shorter, plainer English, and all translations match.
+- Labels and tooltips use shorter, plainer English, and all translations match; the mod page now lists the changes, each language has its own description, and the Chinese description is removed.
 
 ## Version 1.1 (revision 5, not yet uploaded)
 
