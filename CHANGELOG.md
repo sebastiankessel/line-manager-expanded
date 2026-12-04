@@ -1,19 +1,17 @@
 # Changelog
 
-One entry per mod.io upload, newest first. Mod Hub's changelog message is a
-single line, so each entry from revision 3 on is one sentence to paste there. Every PR to main that changes the mod bumps `revision` in
-`mod.json` and adds its entry here. The date is the upload date, added once
-the revision is uploaded.
+By version, newest first. A new version entry is added only when Seb moves the version (it is
+also the "(vX.Y.Z)" at the end of the mod name in `modinfo.json`, and the newest entry in each
+description's changelog). Revisions in between leave the changelog alone. The date is the upload
+date, added once the version is uploaded.
 
-## Version 1.1 (revision 6, not yet uploaded)
+## Version 1.0.1 (revision 6, not yet uploaded)
 
-- Labels and tooltips use shorter, plainer English, and all translations match; the mod page now lists the changes, each language has its own description, and the Chinese description is removed.
+- Labels and tooltips use shorter, plainer English. All translations match.
+- New title image with the Kesso247 logo.
+- Each language has its own description, and the mod name shows the version.
 
-## Version 1.1 (revision 5, not yet uploaded)
-
-- Mod description: line names no longer described as fixed width; the vehicle name column fits its content, and the layout text matches the game. The title image now carries the Kesso247 logo.
-
-## Version 1.1 (revision 4)
+## Revision 4
 
 - Line names in the Line Manager now take the space the window has, and the vehicle name column fits its content (up to 206 px), so the locate and statistics buttons no longer sit over the length column.
 
