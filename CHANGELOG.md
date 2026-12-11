@@ -7,7 +7,7 @@ date, added once the version is uploaded.
 
 ## Version 1.1.0 (revision 7)
 
-- Works with the Mod Settings mod: switch the columns on and off while you play.
+- Works with the [Mod Settings](https://mod.io/g/transportfever3/m/mod-settings) mod: switch the columns on and off while you play.
 
 ## Version 1.0.1 (revision 6, 2026-12-04)
 
