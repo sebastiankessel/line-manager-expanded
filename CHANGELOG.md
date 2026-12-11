@@ -5,6 +5,10 @@ also the "(vX.Y.Z)" at the end of the mod name in `modinfo.json`, and the newest
 description's changelog). Revisions in between leave the changelog alone. The date is the upload
 date, added once the version is uploaded.
 
+## Version 1.0.2 (revision 7)
+
+- Works with the Mod Settings mod: switch the columns on and off while you play.
+
 ## Version 1.0.1 (revision 6, 2026-12-04)
 
 - Labels and tooltips use shorter, plainer English. All translations match.
