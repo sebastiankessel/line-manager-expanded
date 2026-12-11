@@ -31,7 +31,7 @@ savegame. All are on by default. Hover over a setting's name for what it shows.
 
 ### Switching columns while you play (Mod Settings)
 
-With the Mod Settings mod (`tuatara_mod_settings`, mod.io entry 6584593)
+With the [Mod Settings](https://mod.io/g/transportfever3/m/mod-settings) mod (`tuatara_mod_settings`)
 in the game, its gear button at the top left opens a window where the same six columns can be switched
 on and off while you play. A change shows within two seconds. Switches that differ from the mod's
 settings are kept in the savegame. Without Mod Settings, nothing changes: the columns follow the mod's
