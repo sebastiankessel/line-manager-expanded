@@ -29,6 +29,16 @@ savegame. All are on by default. Hover over a setting's name for what it shows.
 - **Cargo Icons**, **Vehicle Count**, **12-Month Balance**: the line-row columns
 - **Vehicle Load**, **Vehicle Condition**, **Vehicle Age**: the vehicle-row columns
 
+### Switching columns while you play (Mod Settings)
+
+With the Mod Settings mod (`tuatara_mod_settings`, mod.io entry 6584593)
+in the game, its gear button at the top left opens a window where the same six columns can be switched
+on and off while you play. A change shows within two seconds. Switches that differ from the mod's
+settings are kept in the savegame. Without Mod Settings, nothing changes: the columns follow the mod's
+settings. With Mod Settings, the rows are taken over even when every column is off in the mod's
+settings, so the columns can still be switched on in the window. When another Line Manager mod's rows
+are used (it comes first in the mod list), the window greys the switches out and says why.
+
 ## Layout
 
 So the columns line up, line names in the Line Manager get a fixed width and long names are cut
