@@ -29,7 +29,7 @@ each run, look for lines starting with `[kesso247_line_manager_stats]` in
 ## Settings
 
 - [ ] Each of the six columns switched off on its own: only that column disappears
-- [ ] All six off: rows exactly as without the mod; log says "all columns off"
+- [ ] All six off, without Mod Settings: rows exactly as without the mod; log says "all columns off"
 
 ## Mod Settings (tuatara_mod_settings in the game)
 
@@ -37,7 +37,7 @@ each run, look for lines starting with `[kesso247_line_manager_stats]` in
 - [ ] Switching a column off and on with the Line Manager open: it goes and comes back within about 2 s
 - [ ] Switching all line columns off, then one back on: it shows again in the same rows
 - [ ] Save, load the save again: the switched values hold; another save keeps the mod's settings
-- [ ] All six off in the mod's settings: the rows still take the switches (columns come back when switched on)
+- [ ] All six off in the mod's settings: rows look as without the mod, and the columns come back when switched on
 - [ ] UI Overhaul above this mod: the switches are greyed out with the reason
 - [ ] Without Mod Settings: no change from before; no `tuataraModSettings` errors in the log
 

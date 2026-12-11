@@ -221,6 +221,15 @@ describe("install", function()
 			assert.is_truthy(s.unavailableReason():find("game log", 1, true))
 		end)
 
+		it("installs nothing with every column off when the page could not be handed over", function()
+			mock.mod_params({ [MOD_ID] = all_off(), tuatara_mod_settings = {} })
+			GAME_MODULES["::/gui/main/react.lua"].tuataraModSettings = { apiVersion = 2, pages = {} }
+			install.early(rapi)
+			install.late(rapi)
+			assert.equals(0, installs)
+			assert.equals(1, count("all columns off"))
+		end)
+
 		it("hands nothing over without Mod Settings", function()
 			install.early(rapi)
 			install.late(rapi)

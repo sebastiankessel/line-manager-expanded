@@ -161,7 +161,8 @@ local RowInfo = react.RegisterRecipe("LmsRowInfo", function(entity)
 			log.once("could not read a row: " .. r.message)
 			return horizontal({}, "lms-info")
 		end
-		if r.kind == "off" then return horizontal({}, "lms-info") end
+		-- an empty layout without lms-info's margin: the row looks as without the mod
+		if r.kind == "off" then return horizontal({}, "lms-off") end
 		if r.kind == "line" then return render_line(r) end
 		return render_vehicle(r)
 	end)
@@ -171,11 +172,11 @@ local RowInfo = react.RegisterRecipe("LmsRowInfo", function(entity)
 end)
 
 --- Which columns a row gets: "line", "vehicle", or nil (depot rows, entities that are gone, and
--- rows whose columns are all off in the Settings while Mod Settings can't switch them on).
--- With Mod Settings in the game a row keeps its slot even with its columns off, because the switches
--- can turn them on again while the row is shown (`read` then leaves it empty).
+-- rows whose columns are all off while Mod Settings can't switch them on).
+-- When Mod Settings took the switches a row keeps its slot even with its columns off, because they
+-- can be switched on again while the row is shown (`read` then leaves it empty).
 local function row_kind(entity)
-	local switchable = settings.host_present()
+	local switchable = settings.switchable()
 	if line_data.is_line(entity) then
 		return (switchable or settings.any(LINE_COLUMNS)) and "line" or nil
 	end

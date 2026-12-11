@@ -99,12 +99,12 @@ end
 --- After ordinary mods: hands Mod Settings the switches (when it is in the game), then replaces the
 -- widget unless a mod that comes first changed it.
 function install.late(replacement_api)
-	local registered, why = pcall(settings.register)
-	if not registered then log.once("could not hand the switches to Mod Settings (" .. tostring(why) .. ")") end
+	local handed, why = pcall(settings.register)
+	if not handed then log.once("could not hand the switches to Mod Settings (" .. tostring(why) .. ")") end
 	local ok, err = pcall(function()
-		-- with Mod Settings the columns can be switched on while the game runs, so the rows are
-		-- replaced even when every column is off in the Settings
-		if not settings.any_configured(settings.COLUMNS) and not settings.host_present() then
+		-- when Mod Settings took the switches, the columns can be switched on while the game runs, so
+		-- the rows are replaced even when every column is off in the Settings
+		if not settings.any_configured(settings.COLUMNS) and not settings.switchable() then
 			log.once("all columns off; the Line Manager stays as it is")
 			return
 		end

@@ -11,6 +11,8 @@
 -- Mod Settings is reached only through its documented hub (its hub.script.tl, API version 1): a
 -- table on the game's react module, field "tuataraModSettings", that the first mod to need it makes.
 -- This mod requires no file of Mod Settings and hands it a page only when Mod Settings is in the game.
+local log = require("kesso247_line_manager_stats::/line_manager_stats/gui/log.lua")
+
 local settings = {}
 
 settings.MOD_ID = "kesso247_line_manager_stats"
@@ -42,9 +44,11 @@ local ON, OFF = 1, 2
 local HOST = "tuatara_mod_settings"
 local HUB_FIELD = "tuataraModSettings"
 local SAVE_VERSION = "1"
+local API_VERSION = 1
 
 local params -- this mod's params once read; false when they could not be read
 local host -- whether Mod Settings is in the game, once read
+local registered = false -- the page was handed to Mod Settings
 
 local function read_all()
 	local ok, all = pcall(function() return api.engine.config.getModParams() end)
@@ -123,6 +127,12 @@ function settings.host_present()
 	return host
 end
 
+--- Whether the columns can be switched in this game: the page is in Mod Settings' hub and the
+-- columns are in the Line Manager.
+function settings.switchable()
+	return registered and unavailable == nil
+end
+
 --- The columns can't be switched in this game (they aren't in the Line Manager): every column
 -- follows the Settings, and the window shows `reason` (a function) in place of the switches.
 function settings.disable(reason)
@@ -155,6 +165,7 @@ function settings.load()
 	local ok, data = pcall(function() return api.gui.game.getGuiSaveData(settings.MOD_ID) end)
 	if not ok then
 		save_failed = true
+		log.once("could not read the switches kept in the save, nothing is saved this session (" .. tostring(data) .. ")")
 		return
 	end
 	loaded = true
@@ -162,7 +173,12 @@ function settings.load()
 	local any = false
 	for column, n in string.gmatch(data.switches, "([%w_]+)=(%d+)") do
 		local v = tonumber(n)
-		if known(column) and (v == ON or v == OFF) and store(column, v) then any = true end
+		if known(column) and (v == ON or v == OFF) and store(column, v) then
+			any = true
+		else
+			-- dropped (unknown, or now the same as the Settings): the next step writes the save without it
+			dirty = true
+		end
 	end
 	if any then revision = revision + 1 end
 end
@@ -176,19 +192,15 @@ function settings.step()
 		if switched[column] ~= nil then parts[#parts + 1] = column .. "=" .. tostring(switched[column]) end
 	end
 	-- this mod keeps nothing else in its GUI save data, so the table is written whole
-	local ok = pcall(function()
+	local ok, err = pcall(function()
 		api.gui.game.setGuiSaveData(settings.MOD_ID, { switchesVersion = SAVE_VERSION, switches = table.concat(parts, ";") })
 	end)
-	if not ok then save_failed = true end
+	if not ok then
+		save_failed = true
+		log.once("could not keep the switches in the save, nothing is saved this session (" .. tostring(err) .. ")")
+	end
 end
 
--- The game's react module, where the hub lives: the instance the game loaded (as Mod Settings finds it).
-local function react_module()
-	for path, module in pairs(_ug_loadedModules or {}) do
-		if type(path) == "string" and path:match("gui/main/react%.lua$") then return module end
-	end
-	return require("::/gui/main/react.lua")
-end
 
 local function page()
 	local list = {}
@@ -218,22 +230,30 @@ end
 --- Hands Mod Settings this mod's page when Mod Settings is in the game; true when handed.
 function settings.register()
 	if not settings.host_present() then return false end
-	local react = react_module()
+	-- the game's react module, the one this mod's recipes register with (require caches the module,
+	-- so this is the instance the game uses)
+	local react = require("::/gui/main/react.lua")
 	if type(react) ~= "table" then error("the game's react module was not found") end
 	local hub = react[HUB_FIELD]
 	if hub == nil then
-		hub = { apiVersion = 1, pages = {}, revision = 0 }
+		hub = { apiVersion = API_VERSION, pages = {}, revision = 0 }
 		react[HUB_FIELD] = hub
+	end
+	if hub.apiVersion ~= nil and tonumber(hub.apiVersion) ~= API_VERSION then
+		log.once("Mod Settings speaks API version " .. tostring(hub.apiVersion) .. ", not " .. API_VERSION
+			.. "; the columns follow the mod's settings")
+		return false
 	end
 	if type(hub.pages) ~= "table" then hub.pages = {} end
 	hub.pages[settings.MOD_ID] = page()
 	hub.revision = (tonumber(hub.revision) or 0) + 1
+	registered = true
 	return true
 end
 
 --- Forgets everything read and switched, so the next question starts anew (specs).
 function settings.reset()
-	params, host = nil, nil
+	params, host, registered = nil, nil, false
 	switched, dirty, loaded, save_failed, unavailable, revision = {}, false, false, false, nil, 0
 end
 
