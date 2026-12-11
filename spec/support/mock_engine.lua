@@ -23,12 +23,26 @@ function mock.reset()
 		generic = {}, ---@type table<integer, { name: string, data: table }>
 		generic_error = false,
 		cargo_names = {},
+		gui_save = {}, ---@type table<string, table> api.gui.game's save data, by mod id
+		gui_save_error = false,
 	}
 	mock.state = state
 	LOG = {}
 	debugPrint = function(...) LOG[#LOG + 1] = concat(...) end -- luacheck: ignore 121
 
 	api = { -- luacheck: ignore 121
+		gui = {
+			game = {
+				getGuiSaveData = function(mod)
+					if state.gui_save_error then error("getGuiSaveData not available") end
+					return state.gui_save[mod]
+				end,
+				setGuiSaveData = function(mod, data)
+					if state.gui_save_error then error("setGuiSaveData not available") end
+					state.gui_save[mod] = data
+				end,
+			},
+		},
 		type = { ComponentType = { LINE = "LINE", TRANSPORT_VEHICLE = "TRANSPORT_VEHICLE", GAME_TIME = "GAME_TIME" } },
 		engine = {
 			config = {

@@ -15,7 +15,9 @@
         "Vehicle Condition": "Vehicle Condition",
         "Vehicle rows: the condition icon from the vehicle window. For a train, the average over its parts.": "Vehicle rows: the condition icon from the vehicle window. For a train, the average over its parts.",
         "Vehicle Age": "Vehicle Age",
-        "Vehicle rows: the vehicle's age, red once its lifespan is reached. Hover to see how much of the lifespan is used.": "Vehicle rows: the age of the vehicle. Red when the lifespan is reached. Hover to see how much of the lifespan is used."
+        "Vehicle rows: the vehicle's age, red once its lifespan is reached. Hover to see how much of the lifespan is used.": "Vehicle rows: the age of the vehicle. Red when the lifespan is reached. Hover to see how much of the lifespan is used.",
+        "Another mod higher in the mod list changes the Line Manager rows, so this mod's columns are not shown.": "Another mod higher in the mod list changes the Line Manager rows, so this mod's columns are not shown.",
+        "The columns could not be added to the Line Manager in this game: see the game log.": "The columns could not be added to the Line Manager in this game: see the game log."
     },
     "de": {
         "Line is less than a month old": "Linie ist weniger als einen Monat alt",
@@ -33,7 +35,9 @@
         "Vehicle Condition": "Fahrzeugzustand",
         "Vehicle rows: the condition icon from the vehicle window. For a train, the average over its parts.": "Fahrzeugzeilen: das Zustandssymbol aus dem Fahrzeugfenster. Bei einem Zug der Durchschnitt über seine Teile.",
         "Vehicle Age": "Fahrzeugalter",
-        "Vehicle rows: the vehicle's age, red once its lifespan is reached. Hover to see how much of the lifespan is used.": "Fahrzeugzeilen: das Alter des Fahrzeugs. Rot, wenn die Lebensdauer erreicht ist. Zeigen Sie darauf, um zu sehen, wie viel der Lebensdauer verbraucht ist."
+        "Vehicle rows: the vehicle's age, red once its lifespan is reached. Hover to see how much of the lifespan is used.": "Fahrzeugzeilen: das Alter des Fahrzeugs. Rot, wenn die Lebensdauer erreicht ist. Zeigen Sie darauf, um zu sehen, wie viel der Lebensdauer verbraucht ist.",
+        "Another mod higher in the mod list changes the Line Manager rows, so this mod's columns are not shown.": "Ein Mod weiter oben in der Mod-Liste ändert die Zeilen der Linienverwaltung, daher werden die Spalten dieses Mods nicht angezeigt.",
+        "The columns could not be added to the Line Manager in this game: see the game log.": "Die Spalten konnten in diesem Spiel nicht zur Linienverwaltung hinzugefügt werden: siehe Spielprotokoll."
     },
     "fr": {
         "Line is less than a month old": "La ligne a moins d'un mois",
@@ -51,7 +55,9 @@
         "Vehicle Condition": "État du véhicule",
         "Vehicle rows: the condition icon from the vehicle window. For a train, the average over its parts.": "Véhicules : l'icône d'état de la fenêtre du véhicule. Pour un train, la moyenne de ses éléments.",
         "Vehicle Age": "Âge du véhicule",
-        "Vehicle rows: the vehicle's age, red once its lifespan is reached. Hover to see how much of the lifespan is used.": "Lignes de véhicule : l'âge du véhicule. Rouge quand la durée de vie est atteinte. Survolez pour voir la part de la durée de vie déjà utilisée."
+        "Vehicle rows: the vehicle's age, red once its lifespan is reached. Hover to see how much of the lifespan is used.": "Lignes de véhicule : l'âge du véhicule. Rouge quand la durée de vie est atteinte. Survolez pour voir la part de la durée de vie déjà utilisée.",
+        "Another mod higher in the mod list changes the Line Manager rows, so this mod's columns are not shown.": "Un autre mod placé plus haut dans la liste des mods modifie les lignes du gestionnaire de lignes ; les colonnes de ce mod ne sont donc pas affichées.",
+        "The columns could not be added to the Line Manager in this game: see the game log.": "Les colonnes n'ont pas pu être ajoutées au gestionnaire de lignes dans cette partie : voir le journal du jeu."
     },
     "it": {
         "Line is less than a month old": "La linea ha meno di un mese",
@@ -69,7 +75,9 @@
         "Vehicle Condition": "Condizione del veicolo",
         "Vehicle rows: the condition icon from the vehicle window. For a train, the average over its parts.": "Righe dei veicoli: l'icona della condizione dalla finestra del veicolo. Per un treno, la media delle sue parti.",
         "Vehicle Age": "Età del veicolo",
-        "Vehicle rows: the vehicle's age, red once its lifespan is reached. Hover to see how much of the lifespan is used.": "Righe veicolo: l'età del veicolo. Rosso quando è raggiunta la vita utile. Passare il mouse per vedere quanta vita utile è stata usata."
+        "Vehicle rows: the vehicle's age, red once its lifespan is reached. Hover to see how much of the lifespan is used.": "Righe veicolo: l'età del veicolo. Rosso quando è raggiunta la vita utile. Passare il mouse per vedere quanta vita utile è stata usata.",
+        "Another mod higher in the mod list changes the Line Manager rows, so this mod's columns are not shown.": "Un'altra mod più in alto nell'elenco delle mod modifica le righe del gestore linee, quindi le colonne di questa mod non vengono mostrate.",
+        "The columns could not be added to the Line Manager in this game: see the game log.": "Non è stato possibile aggiungere le colonne al gestore linee in questa partita: vedi il registro del gioco."
     },
     "es": {
         "Line is less than a month old": "La línea tiene menos de un mes",
@@ -87,7 +95,9 @@
         "Vehicle Condition": "Condición del vehículo",
         "Vehicle rows: the condition icon from the vehicle window. For a train, the average over its parts.": "Filas de vehículos: el icono de condición de la ventana del vehículo. En un tren, el promedio de sus partes.",
         "Vehicle Age": "Edad del vehículo",
-        "Vehicle rows: the vehicle's age, red once its lifespan is reached. Hover to see how much of the lifespan is used.": "Filas de vehículo: la antigüedad del vehículo. En rojo cuando se alcanza su vida útil. Pase el cursor para ver cuánta vida útil se ha consumido."
+        "Vehicle rows: the vehicle's age, red once its lifespan is reached. Hover to see how much of the lifespan is used.": "Filas de vehículo: la antigüedad del vehículo. En rojo cuando se alcanza su vida útil. Pase el cursor para ver cuánta vida útil se ha consumido.",
+        "Another mod higher in the mod list changes the Line Manager rows, so this mod's columns are not shown.": "Otro mod más arriba en la lista de mods cambia las filas del gestor de líneas, así que las columnas de este mod no se muestran.",
+        "The columns could not be added to the Line Manager in this game: see the game log.": "No se pudieron añadir las columnas al gestor de líneas en esta partida: consulta el registro del juego."
     },
     "nl": {
         "Line is less than a month old": "Lijn is minder dan een maand oud",
@@ -105,7 +115,9 @@
         "Vehicle Condition": "Voertuigstaat",
         "Vehicle rows: the condition icon from the vehicle window. For a train, the average over its parts.": "Voertuigrijen: het staatpictogram uit het voertuigvenster. Bij een trein het gemiddelde van de onderdelen.",
         "Vehicle Age": "Voertuigleeftijd",
-        "Vehicle rows: the vehicle's age, red once its lifespan is reached. Hover to see how much of the lifespan is used.": "Voertuigrijen: de leeftijd van het voertuig. Rood zodra de levensduur is bereikt. Beweeg de muis om te zien hoeveel van de levensduur is gebruikt."
+        "Vehicle rows: the vehicle's age, red once its lifespan is reached. Hover to see how much of the lifespan is used.": "Voertuigrijen: de leeftijd van het voertuig. Rood zodra de levensduur is bereikt. Beweeg de muis om te zien hoeveel van de levensduur is gebruikt.",
+        "Another mod higher in the mod list changes the Line Manager rows, so this mod's columns are not shown.": "Een andere mod hoger in de modlijst wijzigt de rijen van de lijnbeheerder, dus de kolommen van deze mod worden niet getoond.",
+        "The columns could not be added to the Line Manager in this game: see the game log.": "De kolommen konden in dit spel niet aan de lijnbeheerder worden toegevoegd: zie het spellogboek."
     },
     "ja": {
         "Line is less than a month old": "路線は開業から1か月未満です",
@@ -123,7 +135,9 @@
         "Vehicle Condition": "車両状態",
         "Vehicle rows: the condition icon from the vehicle window. For a train, the average over its parts.": "車両の行: 車両ウィンドウと同じ状態アイコン。列車の場合は各部分の平均です。",
         "Vehicle Age": "車両の年数",
-        "Vehicle rows: the vehicle's age, red once its lifespan is reached. Hover to see how much of the lifespan is used.": "車両の行: 車両の経過年数。耐用年数に達すると赤。カーソルを合わせると、耐用年数のうち何%が使われたかを表示します。"
+        "Vehicle rows: the vehicle's age, red once its lifespan is reached. Hover to see how much of the lifespan is used.": "車両の行: 車両の経過年数。耐用年数に達すると赤。カーソルを合わせると、耐用年数のうち何%が使われたかを表示します。",
+        "Another mod higher in the mod list changes the Line Manager rows, so this mod's columns are not shown.": "MODリストで上位にある別のMODが路線管理の行を変更しているため、このMODの列は表示されません。",
+        "The columns could not be added to the Line Manager in this game: see the game log.": "このゲームでは列を路線管理に追加できませんでした。ゲームログを確認してください。"
     },
     "ko": {
         "Line is less than a month old": "노선이 생긴 지 한 달이 안 됨",
@@ -141,7 +155,9 @@
         "Vehicle Condition": "운송 수단 상태",
         "Vehicle rows: the condition icon from the vehicle window. For a train, the average over its parts.": "운송 수단 행: 운송 수단 창과 같은 상태 아이콘. 열차는 각 부분의 평균입니다.",
         "Vehicle Age": "운송 수단 연식",
-        "Vehicle rows: the vehicle's age, red once its lifespan is reached. Hover to see how much of the lifespan is used.": "차량 행: 차량의 나이. 수명에 도달하면 빨간색. 마우스를 올리면 수명의 몇 %가 사용되었는지 보입니다."
+        "Vehicle rows: the vehicle's age, red once its lifespan is reached. Hover to see how much of the lifespan is used.": "차량 행: 차량의 나이. 수명에 도달하면 빨간색. 마우스를 올리면 수명의 몇 %가 사용되었는지 보입니다.",
+        "Another mod higher in the mod list changes the Line Manager rows, so this mod's columns are not shown.": "모드 목록에서 더 위에 있는 다른 모드가 노선 관리자의 행을 변경하므로 이 모드의 열은 표시되지 않습니다.",
+        "The columns could not be added to the Line Manager in this game: see the game log.": "이 게임에서 노선 관리자에 열을 추가할 수 없었습니다. 게임 로그를 확인하세요."
     },
     "pl": {
         "Line is less than a month old": "Linia ma mniej niż miesiąc",
@@ -159,7 +175,9 @@
         "Vehicle Condition": "Stan pojazdu",
         "Vehicle rows: the condition icon from the vehicle window. For a train, the average over its parts.": "Wiersze pojazdów: ikona stanu technicznego z okna pojazdu. W przypadku pociągu średnia ze wszystkich jego części.",
         "Vehicle Age": "Wiek pojazdu",
-        "Vehicle rows: the vehicle's age, red once its lifespan is reached. Hover to see how much of the lifespan is used.": "Wiersze pojazdów: wiek pojazdu. Czerwony po osiągnięciu żywotności. Najedź, aby zobaczyć, jaka część żywotności jest zużyta."
+        "Vehicle rows: the vehicle's age, red once its lifespan is reached. Hover to see how much of the lifespan is used.": "Wiersze pojazdów: wiek pojazdu. Czerwony po osiągnięciu żywotności. Najedź, aby zobaczyć, jaka część żywotności jest zużyta.",
+        "Another mod higher in the mod list changes the Line Manager rows, so this mod's columns are not shown.": "Inny mod wyżej na liście modów zmienia wiersze menedżera linii, więc kolumny tego moda nie są wyświetlane.",
+        "The columns could not be added to the Line Manager in this game: see the game log.": "Nie udało się dodać kolumn do menedżera linii w tej grze: zobacz dziennik gry."
     },
     "pt_BR": {
         "Line is less than a month old": "A linha tem menos de um mês",
@@ -177,7 +195,9 @@
         "Vehicle Condition": "Condição do veículo",
         "Vehicle rows: the condition icon from the vehicle window. For a train, the average over its parts.": "Lista de veículos: o ícone de condição da janela do veículo. Para um trem, a média de suas partes.",
         "Vehicle Age": "Idade do veículo",
-        "Vehicle rows: the vehicle's age, red once its lifespan is reached. Hover to see how much of the lifespan is used.": "Linhas de veículo: a idade do veículo. Vermelho quando a vida útil é atingida. Passe o cursor para ver quanto da vida útil já foi usada."
+        "Vehicle rows: the vehicle's age, red once its lifespan is reached. Hover to see how much of the lifespan is used.": "Linhas de veículo: a idade do veículo. Vermelho quando a vida útil é atingida. Passe o cursor para ver quanto da vida útil já foi usada.",
+        "Another mod higher in the mod list changes the Line Manager rows, so this mod's columns are not shown.": "Outro mod mais acima na lista de mods altera as linhas do gerenciador de linhas, então as colunas deste mod não são exibidas.",
+        "The columns could not be added to the Line Manager in this game: see the game log.": "Não foi possível adicionar as colunas ao gerenciador de linhas neste jogo: veja o log do jogo."
     },
     "ru": {
         "Line is less than a month old": "Возраст маршрута: меньше месяца",
@@ -195,7 +215,9 @@
         "Vehicle Condition": "Состояние транспорта",
         "Vehicle rows: the condition icon from the vehicle window. For a train, the average over its parts.": "Строки транспорта: значок состояния из окна транспортного средства. Для поезда среднее значение по его частям.",
         "Vehicle Age": "Возраст транспорта",
-        "Vehicle rows: the vehicle's age, red once its lifespan is reached. Hover to see how much of the lifespan is used.": "Строки транспорта: возраст транспорта. Красный, когда достигнут срок службы. Наведите курсор, чтобы увидеть, какая часть срока службы уже использована."
+        "Vehicle rows: the vehicle's age, red once its lifespan is reached. Hover to see how much of the lifespan is used.": "Строки транспорта: возраст транспорта. Красный, когда достигнут срок службы. Наведите курсор, чтобы увидеть, какая часть срока службы уже использована.",
+        "Another mod higher in the mod list changes the Line Manager rows, so this mod's columns are not shown.": "Другой мод выше в списке модов изменяет строки менеджера линий, поэтому столбцы этого мода не отображаются.",
+        "The columns could not be added to the Line Manager in this game: see the game log.": "Не удалось добавить столбцы в менеджер линий в этой игре: см. журнал игры."
     },
     "zh_CN": {
         "Line is less than a month old": "线路开通不足一个月",
@@ -213,7 +235,9 @@
         "Vehicle Condition": "载具状况",
         "Vehicle rows: the condition icon from the vehicle window. For a train, the average over its parts.": "载具行：载具窗口中的状况图标。列车显示其各部分的平均值。",
         "Vehicle Age": "载具年龄",
-        "Vehicle rows: the vehicle's age, red once its lifespan is reached. Hover to see how much of the lifespan is used.": "载具行：载具的年龄。达到使用寿命后显示红色。将鼠标悬停可查看已用掉的寿命比例。"
+        "Vehicle rows: the vehicle's age, red once its lifespan is reached. Hover to see how much of the lifespan is used.": "载具行：载具的年龄。达到使用寿命后显示红色。将鼠标悬停可查看已用掉的寿命比例。",
+        "Another mod higher in the mod list changes the Line Manager rows, so this mod's columns are not shown.": "模组列表中排在更前面的另一个模组修改了线路管理器的行，因此不显示本模组的列。",
+        "The columns could not be added to the Line Manager in this game: see the game log.": "在本局游戏中无法将这些列添加到线路管理器：请查看游戏日志。"
     },
     "zh_TW": {
         "Line is less than a month old": "路線開通未滿一個月",
@@ -231,6 +255,8 @@
         "Vehicle Condition": "車輛狀態",
         "Vehicle rows: the condition icon from the vehicle window. For a train, the average over its parts.": "車輛列：車輛視窗中的狀態圖示。列車顯示其各部分的平均值。",
         "Vehicle Age": "車齡",
-        "Vehicle rows: the vehicle's age, red once its lifespan is reached. Hover to see how much of the lifespan is used.": "載具列：載具的年齡。達到使用壽命後顯示紅色。將滑鼠移上去可查看已用掉的壽命比例。"
+        "Vehicle rows: the vehicle's age, red once its lifespan is reached. Hover to see how much of the lifespan is used.": "載具列：載具的年齡。達到使用壽命後顯示紅色。將滑鼠移上去可查看已用掉的壽命比例。",
+        "Another mod higher in the mod list changes the Line Manager rows, so this mod's columns are not shown.": "模組列表中排在更前面的另一個模組修改了路線管理器的列，因此不顯示本模組的欄位。",
+        "The columns could not be added to the Line Manager in this game: see the game log.": "在本局遊戲中無法將這些欄位加入路線管理器：請查看遊戲記錄。"
     }
 }

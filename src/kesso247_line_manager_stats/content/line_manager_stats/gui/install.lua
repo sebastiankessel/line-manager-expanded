@@ -88,10 +88,23 @@ local function decide()
 	return true, note
 end
 
---- After ordinary mods: replaces the widget unless a mod that comes first changed it.
+local function other_mod_reason()
+	return _("Another mod higher in the mod list changes the Line Manager rows, so this mod's columns are not shown.")
+end
+
+local function failed_reason()
+	return _("The columns could not be added to the Line Manager in this game: see the game log.")
+end
+
+--- After ordinary mods: hands Mod Settings the switches (when it is in the game), then replaces the
+-- widget unless a mod that comes first changed it.
 function install.late(replacement_api)
+	local registered, why = pcall(settings.register)
+	if not registered then log.once("could not hand the switches to Mod Settings (" .. tostring(why) .. ")") end
 	local ok, err = pcall(function()
-		if not settings.any(settings.COLUMNS) then
+		-- with Mod Settings the columns can be switched on while the game runs, so the rows are
+		-- replaced even when every column is off in the Settings
+		if not settings.any_configured(settings.COLUMNS) and not settings.host_present() then
 			log.once("all columns off; the Line Manager stays as it is")
 			return
 		end
@@ -107,6 +120,7 @@ function install.late(replacement_api)
 			installing = false
 			if not put_back then log.once("could not put back the version of " .. detail) end
 			log.once(detail .. " comes first in the mod list and changes the same rows; its version is used")
+			settings.disable(other_mod_reason)
 			return
 		end
 		if detail then log.once(detail) end
@@ -115,7 +129,10 @@ function install.late(replacement_api)
 		installing = false
 		if not done then error(failure, 0) end
 	end)
-	if not ok then log.once("install failed: " .. tostring(err)) end
+	if not ok then
+		log.once("install failed: " .. tostring(err))
+		settings.disable(failed_reason)
+	end
 end
 
 return install
