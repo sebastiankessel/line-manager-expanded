@@ -5,7 +5,7 @@ also the "(vX.Y.Z)" at the end of the mod name in `modinfo.json`, and the newest
 description's changelog). Revisions in between leave the changelog alone. The date is the upload
 date, added once the version is uploaded.
 
-## Version 1.1.0 (revision 7)
+## Version 1.1.0 (revision 7, 2026-12-11)
 
 - Works with the [Mod Settings](https://mod.io/g/transportfever3/m/mod-settings) mod: switch the columns on and off while you play.
 
