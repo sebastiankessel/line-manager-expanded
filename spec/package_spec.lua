@@ -26,4 +26,15 @@ describe("mod page links", function()
 			assert.is_falsy(read_file(file):find("#description", 1, true), file)
 		end
 	end)
+	-- Seb's rule (2026-12-11): a URL in parentheses has a space on each side, "( https://... )", so
+	-- Urban Games' mod page makes it a link. Covers the full-width （ ） of the Chinese text too.
+	it("no URL touches its parentheses", function()
+		local text = read_file(MOD .. "/_metadata/modinfo.json")
+		for _i, open in ipairs({ "(http", "（http" }) do
+			assert.is_falsy(text:find(open, 1, true), open)
+		end
+		for url in text:gmatch("https?://[^%s\\\"]+") do
+			assert.is_falsy(url:find(")", 1, true) or url:find("）", 1, true), url)
+		end
+	end)
 end)
