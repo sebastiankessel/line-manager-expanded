@@ -26,15 +26,35 @@ describe("mod page links", function()
 			assert.is_falsy(read_file(file):find("#description", 1, true), file)
 		end
 	end)
-	-- Seb's rule (2026-12-11): a URL in parentheses has a space on each side, "( https://... )", so
-	-- Urban Games' mod page makes it a link. Covers the full-width （ ） of the Chinese text too.
-	it("no URL touches its parentheses", function()
+	-- Seb's rule (2026-12-12, revision 10): every description is HTML for mod.io (<p>, <ul><li>, <h4>),
+	-- so plain line breaks are gone, every URL sits inside <a href="...">, and & < > in text are escaped.
+	it("descriptions are HTML with linked URLs", function()
 		local text = read_file(MOD .. "/_metadata/modinfo.json")
-		for _i, open in ipairs({ "(http", "（http" }) do
-			assert.is_falsy(text:find(open, 1, true), open)
+		local count = 0
+		for raw in text:gmatch('"description": "(.-[^\\])"') do
+			local desc = raw:gsub('\\"', '"')
+			count = count + 1
+			assert.is_truthy(desc:find("^<p>"), "starts with <p>")
+			assert.is_truthy(desc:find("<p>%-%-%-%-%-%-%-%-%-%-</p>$"), "ends with the divider in its own <p>")
+			assert.is_falsy(raw:find("\\n"), "no plain line breaks")
+			assert.is_truthy(desc:find("<h4>", 1, true), "headings are <h4>")
+			assert.is_truthy(desc:find("<ul><li>", 1, true), "lists are <ul><li>")
+			assert.is_truthy(desc:find('<a href="https://mod.io/g/transportfever3/m/easy-platform-choices">Easy Platform Choices</a>', 1, true))
+			-- "&" only as an entity, "<" only opening a known tag
+			for amp in desc:gmatch("&[^;]*;?") do
+				assert.is_truthy(amp == "&amp;" or amp == "&lt;" or amp == "&gt;", amp)
+			end
+			for tag in desc:gmatch("<(/?%a*%d?)") do
+				local name = tag:gsub("^/", "")
+				assert.is_truthy(({ p = 1, ul = 1, li = 1, h4 = 1, a = 1, strong = 1 })[name], tag)
+			end
+			-- every URL is an href followed by its anchor, never bare text or in parentheses
+			local stripped = desc:gsub('<a href="https?://[^"]+">', "")
+			for url in stripped:gmatch("https?://[^%s<\"]+") do
+				assert.is_truthy(desc:find('">' .. url .. "</a>", 1, true), url)
+			end
+			assert.is_falsy(desc:find("( http", 1, true) or desc:find("（ http", 1, true), "no URL in parentheses")
 		end
-		for url in text:gmatch("https?://[^%s\\\"]+") do
-			assert.is_falsy(url:find(")", 1, true) or url:find("）", 1, true), url)
-		end
+		assert.are.equal(4, count)
 	end)
 end)
