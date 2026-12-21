@@ -39,7 +39,7 @@ describe("mod page links", function()
 			assert.is_falsy(raw:find("\\n"), "no plain line breaks")
 			assert.is_truthy(desc:find("<h4>", 1, true), "headings are <h4>")
 			assert.is_truthy(desc:find("<ul><li>", 1, true), "lists are <ul><li>")
-			assert.is_truthy(desc:find('<a href="https://mod.io/g/transportfever3/m/easy-platform-choices">Easy Platform Choices</a>', 1, true))
+			assert.is_truthy(desc:find('<a href="https://mod.io/g/transportfever3/c/kesso247s-mods">Kesso247\'s Mods</a>', 1, true))
 			-- "&" only as an entity, "<" only opening a known tag
 			for amp in desc:gmatch("&[^;]*;?") do
 				assert.is_truthy(amp == "&amp;" or amp == "&lt;" or amp == "&gt;", amp)
