@@ -1,8 +1,8 @@
 # Changelog
 
 By version, newest first. A new version entry is added only when Seb moves the version (it is
-also the "(vX.Y.Z)" at the end of the mod name in `modinfo.json`, and the newest entry in each
-description's changelog). Revisions in between leave the changelog alone. The date is the upload
+the newest entry in each description's changelog; the mod name in `modinfo.json` shows only
+"(vX.Y)"). Revisions in between leave the changelog alone. The date is the upload
 date, added once the version is uploaded.
 
 ## Version 1.1.0 (revision 7, 2026-12-11)
