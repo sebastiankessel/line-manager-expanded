@@ -58,3 +58,18 @@ describe("mod page links", function()
 		assert.are.equal(4, count)
 	end)
 end)
+
+describe("version", function()
+	-- Seb's rule (2026-12-21): the mod name shows only vX.Y; the full vX.Y.Z is only in the changelogs.
+	it("shows vX.Y in every name, matching the newest changelog entry", function()
+		local version = read_file("CHANGELOG.md"):match("\n## Version (%d+%.%d+%.%d+)")
+		assert.is_truthy(version, "CHANGELOG.md lacks X.Y.Z")
+		local text = read_file(MOD .. "/_metadata/modinfo.json")
+		local count = 0
+		for shown in text:gmatch('"name": "Line Manager Stats %(v([%d%.]+)%)"') do
+			count = count + 1
+			assert.are.equal(version:match("^%d+%.%d+"), shown)
+		end
+		assert.are.equal(4, count)
+	end)
+end)
