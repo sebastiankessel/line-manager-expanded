@@ -5,7 +5,7 @@ the newest entry in each description's changelog; the mod name in `modinfo.json`
 "(vX.Y)"). Revisions in between leave the changelog alone. The date is the upload
 date, added once the version is uploaded.
 
-## Version 1.2.0 (revision 14)
+## Version 1.2.0 (revision 14, 2026-12-22)
 
 - New Line Load column: how full all the vehicles of a line are now.
 - The vehicle count turns orange when vehicles are past their lifespan. The tooltip shows how many.
