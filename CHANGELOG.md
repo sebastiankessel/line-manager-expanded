@@ -5,6 +5,11 @@ the newest entry in each description's changelog; the mod name in `modinfo.json`
 "(vX.Y)"). Revisions in between leave the changelog alone. The date is the upload
 date, added once the version is uploaded.
 
+## Version 1.2.0 (revision 14)
+
+- New Line Load column: how full all the vehicles of a line are now.
+- The vehicle count turns orange when vehicles are past their lifespan. The tooltip shows how many.
+
 ## Version 1.1.0 (revision 7, 2026-12-11)
 
 - Works with the [Mod Settings](https://mod.io/g/transportfever3/m/mod-settings) mod: switch the columns on and off while you play.
