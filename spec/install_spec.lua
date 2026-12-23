@@ -69,7 +69,7 @@ describe("install", function()
 
 	it("(e) installs nothing when all columns are off", function()
 		local p = {}
-		for _i, c in ipairs({ "cargo", "vehicles", "balance", "load", "condition", "age" }) do p["lms_" .. c] = 2 end
+		for _i, c in ipairs({ "cargo", "vehicles", "aging", "balance", "line_load", "load", "condition", "age" }) do p["lms_" .. c] = 2 end
 		mock.mod_params({ [MOD_ID] = p })
 		install.early(rapi)
 		install.late(rapi)
@@ -175,7 +175,7 @@ describe("install", function()
 	describe("with Mod Settings", function()
 		local function all_off()
 			local p = {}
-			for _i, c in ipairs({ "cargo", "vehicles", "balance", "load", "condition", "age" }) do p["lms_" .. c] = 2 end
+			for _i, c in ipairs({ "cargo", "vehicles", "aging", "balance", "line_load", "load", "condition", "age" }) do p["lms_" .. c] = 2 end
 			return p
 		end
 

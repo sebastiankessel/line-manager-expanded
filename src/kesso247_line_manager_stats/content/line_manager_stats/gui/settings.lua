@@ -18,13 +18,15 @@ local settings = {}
 settings.MOD_ID = "kesso247_line_manager_stats"
 
 -- Columns, in the order of mod.json's params.
-settings.COLUMNS = { "cargo", "vehicles", "balance", "load", "condition", "age" }
+settings.COLUMNS = { "cargo", "vehicles", "aging", "balance", "line_load", "load", "condition", "age" }
 
 -- The names of the columns, as the params in mod.json (strings.json translates them).
 local NAMES = {
 	cargo = function() return _("Cargo Icons") end,
 	vehicles = function() return _("Vehicle Count") end,
+	aging = function() return _("Aging Vehicles") end,
 	balance = function() return _("12-Month Balance") end,
+	line_load = function() return _("Line Load") end,
 	load = function() return _("Vehicle Load") end,
 	condition = function() return _("Vehicle Condition") end,
 	age = function() return _("Vehicle Age") end,
@@ -34,7 +36,9 @@ local NAMES = {
 local DESCRIPTIONS = {
 	cargo = function() return _('Line rows: icons of what the line carries, passengers first. With more than three cargo types, two icons and "+N"; hover over an icon or "+N" for the cargo names.') end,
 	vehicles = function() return _("Line rows: the number of vehicles on the line. A line without vehicles shows a red 0.") end,
+	aging = function() return _("Line rows: turns the vehicle count orange when vehicles are past their lifespan. Hover to see how many. Needs Vehicle Count.") end,
 	balance = function() return _("Line rows: the line's profit or loss over the last 12 months, red when negative. Grey for a line younger than a year, whose figure covers only part of the period; hover for the exact amount and the line's age.") end,
+	line_load = function() return _("Line rows: how full all the vehicles of the line are right now, in percent of their capacity. Blank for a line without capacity.") end,
 	load = function() return _("Vehicle rows: how full the vehicle is right now, in percent of its capacity. Blank for a vehicle without capacity.") end,
 	condition = function() return _("Vehicle rows: the condition icon from the vehicle window. For a train, the average over its parts.") end,
 	age = function() return _("Vehicle rows: the vehicle's age, red once its lifespan is reached. Hover to see how much of the lifespan is used.") end,

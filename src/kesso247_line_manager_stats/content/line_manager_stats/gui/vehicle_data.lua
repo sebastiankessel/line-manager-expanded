@@ -21,33 +21,39 @@ function vehicle_data.is_vehicle(entity)
 	return transport_vehicle(entity) ~= nil
 end
 
+--- What `vehicle` has on board now, and its capacity.
+function vehicle_data.load(vehicle)
+	local load, capacity = 0, 0
+	-- { cargo type, fill, capacity } per cargo type: the exported function that counts the fill
+	for _i, cargo in ipairs(cargo_util.calculateSortedVehicleCargoInfoCompareValue(vehicle) or {}) do
+		load = load + (cargo[2] or 0)
+		capacity = capacity + (cargo[3] or 0)
+	end
+	-- compartments for several cargo types not set to one yet: the game counts them in the vehicle's
+	-- capacity too (statistic_vehicles.tl, extraCapacity)
+	local unset = cargo_util.getVehicleUnsetCapacities(vehicle)
+	for _cargo_type, extra in pairs(unset and unset.singleCapacities or {}) do
+		capacity = capacity + extra
+	end
+	for _i, multi in ipairs(unset and unset.multiTypes or {}) do
+		capacity = capacity + (multi.capacity or 0)
+	end
+	return load, capacity
+end
+
 --- The figures of `vehicle`, or nil when it is not a vehicle (any more).
 function vehicle_data.read(vehicle)
 	local tv = transport_vehicle(vehicle)
 	if not tv then return nil end
 	local purchase_and_lifespan = vehicle_util.getMinPurchaseTimeAndLifespan(tv)
-	local result = {
-		load = 0,
-		capacity = 0,
+	local load, capacity = vehicle_data.load(vehicle)
+	return {
+		load = load,
+		capacity = capacity,
 		condition = (vehicle_util.getAvgMaintenanceState(vehicle)),
 		purchase = purchase_and_lifespan[1],
 		lifespan = purchase_and_lifespan[2],
 	}
-	-- { cargo type, fill, capacity } per cargo type: the exported function that counts the fill
-	for _i, cargo in ipairs(cargo_util.calculateSortedVehicleCargoInfoCompareValue(vehicle) or {}) do
-		result.load = result.load + (cargo[2] or 0)
-		result.capacity = result.capacity + (cargo[3] or 0)
-	end
-	-- compartments for several cargo types not set to one yet: the game counts them in the vehicle's
-	-- capacity too (statistic_vehicles.tl, extraCapacity)
-	local unset = cargo_util.getVehicleUnsetCapacities(vehicle)
-	for _cargo_type, capacity in pairs(unset and unset.singleCapacities or {}) do
-		result.capacity = result.capacity + capacity
-	end
-	for _i, multi in ipairs(unset and unset.multiTypes or {}) do
-		result.capacity = result.capacity + (multi.capacity or 0)
-	end
-	return result
 end
 
 return vehicle_data

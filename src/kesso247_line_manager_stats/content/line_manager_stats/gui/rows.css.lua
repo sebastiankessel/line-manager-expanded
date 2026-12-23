@@ -42,6 +42,8 @@ function data()
 	if ok and type(colors) == "table" and colors.NeutralMedium then
 		add(row .. "TextView!lms-young", { color = colors.NeutralMedium })
 	end
+	-- an orange between the normal colour and the game's red ("negative"). Only a colour: it needs no room.
+	add(row .. "TextView!lms-aging", { color = { 1, 0.62, 0.2, 1 } })
 	-- wider figures at medium and large text, where "$-199 K" lost its last letter (observed by
 	-- UI Overhaul in game)
 	for font, widths in pairs({ medium = { 30, 72, 40, 64 }, large = { 34, 84, 46, 74 } }) do
