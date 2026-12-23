@@ -12,6 +12,6 @@ in the game's own font (Lato, from `base/content/locale.zip`):
 3. `3.png`, Vehicle Rows: description, a selected line with its vehicle list, and tiles for load,
    condition and age.
 
-To rebuild: take the same two views (a hovered grey balance; a selected line with its vehicles), put them
+To rebuild: take the same two views (a hovered gray balance; a selected line with its vehicles), put them
 in `<assets>/src/lines.png` and `vehicles.png` with the Lato fonts in `<assets>/fonts/`, adjust the crop
 coordinates in `tools/mod_images.py`, and run it.
