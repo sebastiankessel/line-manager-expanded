@@ -129,13 +129,10 @@ def title_card():
     d.text((118, 190), "Line Manager", font=big, fill=(255, 255, 255))
     d.text((118, 330), "Stats", font=big, fill=(255, 255, 255))
     d.rectangle((122, 512, 252, 520), fill=YELLOW)
-    text_block(d, 120, 570, "Cargo, vehicles and the 12-month balance for every line; load, condition "
-               "and age for every vehicle. Right in the Line Manager.", font("Light", 44), SUB, 700)
+    text_block(d, 120, 570, "Cargo, vehicles and the 12-month balance for every line, and load, condition "
+               "and age for every vehicle, all in the Line Manager.", font("Light", 44), SUB, 700)
     paste_card(bg, line_list, 940, 110, w=920)
     tiles_row(bg, d, [(line_tile, "Line Stats"), (money_tile, "12-Month Balance"), (vehicle_tile, "Vehicle Stats")], 520)
-    note = "Six switchable columns  ·  all the game's languages  ·  safe to remove"
-    nf = font("Regular", 30)
-    d.text((940 + (920 - d.textlength(note, font=nf)) / 2, 860), note, font=nf, fill=SUB)
     add_logo(bg)
     return bg
 
@@ -170,7 +167,7 @@ title.save(OUT + "/0.png", optimize=True)  # cover (mod grid)
 title.save(OUT + "/1.png", optimize=True)  # first gallery image
 feature_card("LINE MANAGER STATS", "Line Rows",
              "What every line carries, how many vehicles it runs and what it earned over the last 12 months. "
-             "Red when a line loses money or has no vehicles; grey while it is younger than a year.",
+             "Losses and lines with no vehicles are red. The balance is gray while a line is younger than a year.",
              line_list_tip, [(cargo_tile, "Cargo"), (count_tile, "Vehicles"), (money_tile, "12-Month Balance")]
              ).save(OUT + "/2.png", optimize=True)
 feature_card("LINE MANAGER STATS", "Vehicle Rows",
