@@ -1,16 +1,19 @@
 # Line Manager Stats
 
-A Transport Fever 3 mod that adds six columns to the game's own Line Manager, so weak, empty or old
+A Transport Fever 3 mod that adds seven columns to the game's own Line Manager, so weak, empty or old
 lines and vehicles stand out without opening each one.
 
 **Line rows**
 
 - **Cargo:** icons of what the line carries, passengers first. With more than three cargo types,
   two icons and "+N" (its tooltip names the others).
-- **Vehicles:** the number of vehicles on the line, red when it has none.
+- **Vehicles:** the number of vehicles on the line, red when it has none, orange when
+  some are past their lifespan (the tooltip says how many).
 - **Balance:** the line's profit or loss over the last 12 months, red when negative. The tooltip
   gives the exact amount. For a line younger than a year the figure is grey, and the tooltip says
   how old the line is, so a partial year isn't compared with full ones.
+- **Line load:** how full all the line's vehicles are now, as a percentage of their capacity. The
+  tooltip gives the numbers.
 
 **Vehicle rows**
 
@@ -26,13 +29,14 @@ The game's own problem icons stay where they are, after the new columns.
 Each column has its own On/Off switch: the gear next to the mod in the mod list, also when loading a
 savegame. All are on by default. Hover over a setting's name for what it shows.
 
-- **Cargo Icons**, **Vehicle Count**, **12-Month Balance**: the line-row columns
+- **Cargo Icons**, **Vehicle Count**, **12-Month Balance**, **Line Load**: the line-row columns
+- **Aging Vehicles**: the orange vehicle count (needs Vehicle Count)
 - **Vehicle Load**, **Vehicle Condition**, **Vehicle Age**: the vehicle-row columns
 
 ### Switching columns while you play (Mod Settings)
 
 With the [Mod Settings](https://mod.io/g/transportfever3/m/mod-settings) mod (`tuatara_mod_settings`)
-in the game, its gear button at the top left opens a window where the same six columns can be switched
+in the game, its gear button at the top left opens a window where the same settings can be switched
 on and off while you play. A change shows within two seconds. Switches that differ from the mod's
 settings are kept in the savegame. Without Mod Settings, nothing changes: the columns follow the mod's
 settings. With Mod Settings, the rows are taken over even when every column is off in the mod's
@@ -58,7 +62,7 @@ it at any time: your savegames keep loading as before.
 
 If you use other mods that change the Line Manager, this mod only works when it loads before them in the mod list.
 
-- With **UI Overhaul**: if Line Manager Stats is above it, the six columns show and UI Overhaul's
+- With **UI Overhaul**: if Line Manager Stats is above it, the seven columns show and UI Overhaul's
   "Line Manager" part switches itself off (its other features stay). If UI Overhaul is above, its
   version of the rows is used instead.
 - The mod relies on internals of the game's user interface, which game updates can change. If a

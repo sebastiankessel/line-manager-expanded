@@ -8,6 +8,8 @@
 -- timer callback, where GUI-thread functions such as _() must not be called.
 local cargo_util = require("::/gui/main/cargo_util.tl")
 local vehicle_util = require("::/gui/line_vehicle_mgmt/vehicle_util.tl")
+local format = require("kesso247_line_manager_stats::/line_manager_stats/gui/format.lua")
+local vehicle_data = require("kesso247_line_manager_stats::/line_manager_stats/gui/vehicle_data.lua")
 
 local line_data = {}
 
@@ -49,32 +51,41 @@ function line_data.cargo_types(line)
 	return result
 end
 
---- The oldest purchase time among the line's vehicles (the game records no creation date for a
--- line); nil for a line without vehicles.
-local function oldest_purchase(vehicles)
-	local oldest = nil
+--- What the line's vehicles tell: `oldest`, the oldest purchase time (the game records no creation
+-- date for a line; nil for a line without vehicles), and `aging`, how many are past their lifespan
+-- (by the rule that turns a vehicle row's age red). With `with_load` also `load` and `capacity`,
+-- summed over the vehicles.
+local function read_vehicles(vehicles, now, with_load)
+	local result = { aging = 0 }
+	if with_load then result.load, result.capacity = 0, 0 end
 	for _i, vehicle in ipairs(vehicles) do
 		local tv = api.engine.entityExists(vehicle)
 			and api.engine.getComponent(vehicle, api.type.ComponentType.TRANSPORT_VEHICLE) or nil
 		if tv then
-			local purchase = vehicle_util.getMinPurchaseTimeAndLifespan(tv)[1]
-			if purchase and (oldest == nil or purchase < oldest) then oldest = purchase end
+			local purchase_and_lifespan = vehicle_util.getMinPurchaseTimeAndLifespan(tv)
+			local purchase, lifespan = purchase_and_lifespan[1], purchase_and_lifespan[2]
+			if purchase and (result.oldest == nil or purchase < result.oldest) then result.oldest = purchase end
+			if purchase and lifespan and format.lifetime(purchase, lifespan, now) then result.aging = result.aging + 1 end
+			if with_load then
+				local load, capacity = vehicle_data.load(vehicle)
+				result.load, result.capacity = result.load + load, result.capacity + capacity
+			end
 		end
 	end
-	return oldest
+	return result
 end
 
 --- The figures of line `line` at game time `now` (ms), or nil when it is not a line (any more).
-function line_data.read(line, now)
+-- `with_load`: also read what its vehicles have on board, which asks the game about every vehicle.
+function line_data.read(line, now, with_load)
 	if not line_data.is_line(line) then return nil end
 	local vehicles = api.engine.system.transportVehicleSystem.getLineVehicles(line) or {}
 	local from = math.max(now - api.util.getDefaultYearDuration(), 0)
-	return {
-		vehicles = #vehicles,
-		balance = api.engine.util.finance.calculateBalance({ line }, from, now, true),
-		cargo = line_data.cargo_types(line),
-		oldest = oldest_purchase(vehicles),
-	}
+	local result = read_vehicles(vehicles, now, with_load)
+	result.vehicles = #vehicles
+	result.balance = api.engine.util.finance.calculateBalance({ line }, from, now, true)
+	result.cargo = line_data.cargo_types(line)
+	return result
 end
 
 return line_data

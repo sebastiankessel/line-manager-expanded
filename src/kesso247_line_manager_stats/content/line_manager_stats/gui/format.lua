@@ -44,13 +44,15 @@ function format.balance_style(balance, young)
 	return "normal"
 end
 
---- How the vehicle count is shown: a line without vehicles stands out in red.
-function format.count_style(count)
+--- How the vehicle count is shown: a line without vehicles stands out in red, one with `aging`
+-- vehicles (past their lifespan) in orange.
+function format.count_style(count, aging)
 	if count == 0 then return "negative" end
+	if aging and aging > 0 then return "aging" end
 	return "normal"
 end
 
---- How full a vehicle is (0..1); nil for a vehicle without capacity.
+--- How full a vehicle or a line is (0..1); nil without capacity.
 function format.load_fraction(load, capacity)
 	if capacity <= 0 then return nil end
 	return load / capacity

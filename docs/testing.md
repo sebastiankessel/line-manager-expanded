@@ -15,6 +15,11 @@ each run, look for lines starting with `[kesso247_line_manager_stats]` in
 - [x] Negative balance in red; tooltip "Profit or loss in the last 12 months: $..." matches the line window's figure
 - [x] Line younger than 12 months: balance grey, tooltip says how old it is
 - [x] Depot rows unchanged
+- [ ] Line load: matches the vehicles' own loads; the tooltip gives on board and capacity
+- [ ] Line load: blank for a line without vehicles; "100%" is not cut off at any font size
+- [ ] Line load: long line names and the row's hover buttons still fit beside the fourth column
+- [ ] Vehicle count orange when vehicles are past their lifespan; the tooltip count matches the red ages in the vehicle rows
+- [ ] Line Manager as smooth as before with many vehicles per line (Line load reads every vehicle)
 
 ## Vehicle rows
 
@@ -28,16 +33,17 @@ each run, look for lines starting with `[kesso247_line_manager_stats]` in
 
 ## Settings
 
-- [ ] Each of the six columns switched off on its own: only that column disappears
-- [ ] All six off, without Mod Settings: rows exactly as without the mod; log says "all columns off"
+- [ ] Each of the seven columns switched off on its own: only that column disappears
+- [ ] Aging Vehicles off: the count is never orange
+- [ ] All eight off, without Mod Settings: rows exactly as without the mod; log says "all columns off"
 
 ## Mod Settings (tuatara_mod_settings in the game)
 
-- [ ] The Mod Settings window lists "Line Manager Stats" with six On/Off switches, in mod.json order, each with its description
+- [ ] The Mod Settings window lists "Line Manager Stats" with eight On/Off switches, in mod.json order, each with its description
 - [ ] Switching a column off and on with the Line Manager open: it goes and comes back within about 2 s
 - [ ] Switching all line columns off, then one back on: it shows again in the same rows
 - [ ] Save, load the save again: the switched values hold; another save keeps the mod's settings
-- [ ] All six off in the mod's settings: rows look as without the mod, and the columns come back when switched on
+- [ ] All eight off in the mod's settings: rows look as without the mod, and the columns come back when switched on
 - [ ] UI Overhaul above this mod: the switches are greyed out with the reason
 - [ ] Without Mod Settings: no change from before; no `tuataraModSettings` errors in the log
 

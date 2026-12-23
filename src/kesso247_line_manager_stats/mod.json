@@ -27,9 +27,31 @@
             "defaultIndex": 0
         },
         {
+            "key": "lms_aging",
+            "name": "Aging Vehicles",
+            "tooltip": "Line rows: turns the vehicle count orange when vehicles are past their lifespan. Hover to see how many. Needs Vehicle Count.",
+            "uiType": "Button",
+            "values": [
+                "On",
+                "Off"
+            ],
+            "defaultIndex": 0
+        },
+        {
             "key": "lms_balance",
             "name": "12-Month Balance",
             "tooltip": "Line rows: the line's profit or loss over the last 12 months, red when negative. Grey for a line younger than a year, whose figure covers only part of the period; hover for the exact amount and the line's age.",
+            "uiType": "Button",
+            "values": [
+                "On",
+                "Off"
+            ],
+            "defaultIndex": 0
+        },
+        {
+            "key": "lms_line_load",
+            "name": "Line Load",
+            "tooltip": "Line rows: how full all the vehicles of the line are right now, in percent of their capacity. Blank for a line without capacity.",
             "uiType": "Button",
             "values": [
                 "On",
@@ -77,7 +99,7 @@
     "preRunScript": {
         "fileName": ""
     },
-    "revision": 13,
+    "revision": 14,
     "runScript": {
         "fileName": ""
     },

@@ -99,7 +99,7 @@ describe("settings with Mod Settings", function()
 		assert.equals(1, hub.apiVersion)
 		assert.equals(1, hub.revision)
 		assert.equals(MOD_ID, page().modId)
-		assert.equals(6, #page().settings)
+		assert.equals(8, #page().settings)
 		for i, c in ipairs(settings.COLUMNS) do
 			local s = page().settings[i]
 			assert.equals("lms_" .. c, s.key)

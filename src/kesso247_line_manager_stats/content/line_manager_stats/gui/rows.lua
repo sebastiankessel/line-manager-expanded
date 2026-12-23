@@ -6,8 +6,9 @@
 -- copyright notice and the permission notice there apply to this file.
 --
 --- The columns in the Line Manager's rows:
---   line rows:    cargo icons, vehicle count (red at 0) and the 12-month balance (red when negative,
---                 grey for a line younger than a year)
+--   line rows:    cargo icons, vehicle count (red at 0, orange with vehicles past their lifespan),
+--                 the 12-month balance (red when negative, grey for a line younger than a year) and
+--                 the load of all its vehicles (in % of their capacity)
 --   vehicle rows: load (in % of the capacity), the condition icon and the age (red once the lifespan
 --                 is reached)
 -- Replaces the exported base recipe line_react_util.ManagerNotificationWidget, which the game renders
@@ -31,7 +32,8 @@ local rows = {}
 
 local REFRESH = 2.0 -- seconds; the Line Manager can show many rows
 local CARGO_SLOTS = 3 -- icons that fit the cargo column; with more cargo, 2 icons and "+N"
-local LINE_COLUMNS = { "cargo", "vehicles", "balance" }
+-- "aging" is no column of its own: it colours the vehicle count
+local LINE_COLUMNS = { "cargo", "vehicles", "balance", "line_load" }
 local VEHICLE_COLUMNS = { "load", "condition", "age" }
 
 -- the base recipe as the module holds it while this mod loads (before any replacement)
@@ -60,7 +62,7 @@ local function read(entity)
 	if line_data.is_line(entity) then
 		if not settings.any(LINE_COLUMNS) then return { entity = entity, kind = "off", rev = rev } end
 		local t = now()
-		local d = line_data.read(entity, t)
+		local d = line_data.read(entity, t, settings.enabled("line_load"))
 		return d and { entity = entity, kind = "line", data = d, now = t, year = api.util.getDefaultYearDuration(),
 			rev = rev } or nil
 	end
@@ -98,9 +100,15 @@ local function render_line(r)
 	local children = {}
 	if settings.enabled("cargo") then children[#children + 1] = cargo_column(d.cargo) end
 	if settings.enabled("vehicles") then
-		local class = format.count_style(d.vehicles) == "negative" and "font-scale-body, negative, lms-count"
-			or "font-scale-body, lms-count"
-		children[#children + 1] = text(tostring(d.vehicles), class, _("Vehicles"))
+		local style = format.count_style(d.vehicles, settings.enabled("aging") and d.aging or 0)
+		local class, tooltip = "font-scale-body, lms-count", _("Vehicles")
+		if style == "negative" then class = "font-scale-body, negative, lms-count" end
+		if style == "aging" then
+			class = "font-scale-body, lms-aging, lms-count"
+			tooltip = tooltip .. "\n" .. lang_util.format(_("Past their lifespan: {old} of {total}"),
+				{ old = tostring(d.aging), total = tostring(d.vehicles) })
+		end
+		children[#children + 1] = text(tostring(d.vehicles), class, tooltip)
 	end
 	if settings.enabled("balance") then
 		local young = format.is_young(d.oldest, r.now, r.year)
@@ -112,6 +120,13 @@ local function render_line(r)
 		if young then tooltip = tooltip .. "\n" .. age_text(format.months_old(d.oldest, r.now, r.year)) end
 		children[#children + 1] = text(api.util.getAppConfig().moneyPrefix .. api.util.formatKMB(d.balance),
 			class, tooltip)
+	end
+	if settings.enabled("line_load") then
+		-- blank without capacity, and until the first read after the column is switched on
+		local fraction = d.capacity and format.load_fraction(d.load, d.capacity)
+		children[#children + 1] = text(fraction and api.util.toStringPercentPrecision(fraction, 0) or "",
+			"font-scale-body, lms-load", fraction and lang_util.format(_("On board now: {load} of {capacity}"),
+				{ load = string.format("%.0f", d.load), capacity = string.format("%.0f", d.capacity) }) or nil)
 	end
 	return horizontal(children, "lms-info")
 end
