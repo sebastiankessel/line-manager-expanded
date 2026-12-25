@@ -180,4 +180,14 @@ describe("with K247 Control Panel", function()
 		instance.step()
 		assert.equals(1, #find(instance.render(), "Button"))
 	end)
+
+	it("the button opens the panel's page when the panel shows the icons", function()
+		start({ [MOD_ID] = {}, kesso247_control_panel = {} })
+		local asked
+		fake.react.k247ControlPanel.panel = { api = 1, ready = true, hide_icons = function() return false end,
+			open = function(id) asked = id return true end }
+		instance.step()
+		find(instance.render(), "Button")[1].onClick()
+		assert.equals(MOD_ID, asked)
+	end)
 end)

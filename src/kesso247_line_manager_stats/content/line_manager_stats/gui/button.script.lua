@@ -41,7 +41,9 @@ local function icon()
 	return builtin.TextView{ text = "LMS" }
 end
 
+-- with the panel running (and icons shown there), one window has the switches: the panel's
 local function open()
+	if client.open() then return end
 	local ok, err = pcall(function() require(GUI .. "settings_window.lua").open() end)
 	if not ok then log.once("could not open the settings window: " .. tostring(err)) end
 end
