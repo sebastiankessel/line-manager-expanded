@@ -64,13 +64,13 @@ describe("mod page links", function()
 end)
 
 describe("version", function()
-	-- Seb's rule (2026-12-21): the mod name shows only vX.Y; the full vX.Y.Z is only in the changelogs.
+	-- Seb's rule (2026-12-21): the mod name shows only X.Y (2026-12-25: no "v", no parentheses); the full vX.Y.Z is only in the changelogs.
 	it("shows vX.Y in every name, matching the newest changelog entry", function()
 		local version = read_file("CHANGELOG.md"):match("\n## Version (%d+%.%d+%.%d+)")
 		assert.is_truthy(version, "CHANGELOG.md lacks X.Y.Z")
 		local text = read_file(MOD .. "/_metadata/modinfo.json")
 		local count = 0
-		for shown in text:gmatch('"name": "K247: Line Insights %(v([%d%.]+)%)"') do
+		for shown in text:gmatch('"name": "K247: Line Insights ([%d%.]+)"') do
 			count = count + 1
 			assert.are.equal(version:match("^%d+%.%d+"), shown)
 		end
