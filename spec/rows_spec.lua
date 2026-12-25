@@ -11,7 +11,7 @@ end
 local function classes(node) return (node.meta and node.meta.class) or "" end
 
 -- the columns of version 2.0, which `render` returns by name, apart from the others
-local NAMED = { ["lms-health"] = "health", ["lms-trend"] = "trend", ["lms-queue"] = "queue", ["font-scale-body, lms-waiting"] = "waiting" }
+local NAMED = { ["lms-health"] = "health", ["lms-trend"] = "trend", ["font-scale-body, lms-waiting"] = "waiting" }
 
 --- Renders the replacement for `params`; returns its node, the row info's columns (or nil), the
 -- original's node and the health, trend and waiting columns by name.
@@ -27,7 +27,9 @@ local function render(params)
 			info = {}
 			for _j, column in ipairs(rendered.children) do
 				local name = NAMED[classes(column)]
-				if name then named[name] = column else info[#info + 1] = column end
+				if classes(column) == "lms-queued" then
+					named.queue, named.waiting = column.children[1], column.children[2]
+				elseif name then named[name] = column else info[#info + 1] = column end
 			end
 		elseif child.kind == "BoxLayout" then
 			original = child.children[1]
@@ -361,7 +363,7 @@ describe("rows", function()
 		line(10, { vehicles = 2, balance = 5, cargo = {}, oldest = 0 })
 		local _i, rendered = fake.render_node(render({ entity = 10 }).children[1])
 		assert.equals("lms-health", classes(rendered.children[1]))
-		assert.equals(8, #rendered.children)
+		assert.equals(7, #rendered.children)
 	end)
 
 	it("reads the costly figures only for the columns that need them", function()

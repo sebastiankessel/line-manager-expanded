@@ -35,7 +35,9 @@ function data()
 	add(row .. "TextView!lms-count", { size = { 28, -1 }, textAlignment = { 1, 0.5 } })
 	add(row .. "TextView!lms-money", { size = { 64, -1 }, textAlignment = { 1, 0.5 } })
 	add(row .. "TextView!lms-load", { size = { 36, -1 }, textAlignment = { 1, 0.5 } })
-	add(row .. "TextView!lms-waiting", { size = { 36, -1 }, textAlignment = { 1, 0.5 } })
+	-- the number starts right after its icon; without the margin of the game's table texts (4 on each side)
+	add(row .. "BoxLayout!lms-queued", { innerSpacing = { 3, 0 }, gravity = { 0, 0.5 } })
+	add(row .. "TextView!lms-waiting", { size = { 36, -1 }, textAlignment = { 0, 0.5 }, margin = { 4, 4, 4, 0 } })
 	-- the health marker, the trend arrow and the icon before the waiting passengers: white shapes, coloured here
 	for name, width in pairs({ health = 16, trend = 12, queue = 16 }) do
 		add(row .. "Component!lms-" .. name, { size = { width, 16 }, minSize = { width, 16 }, gravity = { 0, 0.5 } })

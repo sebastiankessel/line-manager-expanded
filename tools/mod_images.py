@@ -18,8 +18,8 @@ OUT = sys.argv[2]
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SHOTS = os.path.join(ROOT, "assets/screenshots")
 W, H = 1920, 1080
-LINES, TOOLTIP, VEHICLES = (Image.open(os.path.join(SHOTS, n + ".png")).convert("RGB")
-                            for n in ("lines", "tooltip", "vehicles"))
+LINES, TOOLTIP, VEHICLES, PASSENGERS = (Image.open(os.path.join(SHOTS, n + ".png")).convert("RGB")
+                            for n in ("lines", "tooltip", "vehicles", "passengers"))
 UI_BG = (33, 38, 46)
 YELLOW = (240, 184, 64)
 SUB = (214, 226, 242)
@@ -104,8 +104,9 @@ def spotlight(img, region, keep):
 # the last three lines: health, cargo and vehicles | balance, trend and load
 LEFT, RIGHT = (1035, 306, 1285, 522), (1300, 306, 1655, 522)
 health_tile = spotlight(LINES, LEFT, [(1035, 1105)])
-money_tile = spotlight(LINES, RIGHT, [(1300, 1470)])
 trend_tile = spotlight(LINES, RIGHT, [(1470, 1535)])
+# three passenger lines: load, and the passengers waiting
+waiting_tile = spotlight(PASSENGERS, (1469, 144, 1794, 360), [(1642, 1794)])
 # the two vehicle rows, load | condition | age
 VEHICLE_ROWS = (1345, 656, 1728, 792)
 load_tile = spotlight(VEHICLES, VEHICLE_ROWS, [(1345, 1435)])
@@ -168,7 +169,7 @@ title.save(OUT + "/1.png", optimize=True)  # first gallery image
 feature_card("LINE INSIGHTS", "Line Rows",
              "A triangle marks a line that needs attention, and its tooltip says why. Beside it: cargo, vehicles, "
              "12-month balance, trend, load and the number of passengers waiting.",
-             line_list_tip, [(health_tile, "Line Health"), (money_tile, "12-Month Balance"), (trend_tile, "Balance Trend")]
+             line_list_tip, [(health_tile, "Line Health"), (trend_tile, "Balance Trend"), (waiting_tile, "Passengers Waiting")]
              ).save(OUT + "/2.png", optimize=True)
 feature_card("LINE INSIGHTS", "Vehicle Rows",
              "How full each vehicle is right now, its condition and its age. The age turns red once the "
