@@ -5,7 +5,7 @@
 //
 // Runs spec/**/*_spec.lua with a Busted-compatible API on fengari (Lua 5.3 in JavaScript), for
 // machines without a native Lua. Each spec file gets a fresh Lua state.
-// Changed for Line Manager Stats: adds the list_files global.
+// Changed for Line Insights: adds the list_files global.
 // Usage (from anywhere): node tools/lua/run_specs.js [filter]
 const fs = require("fs");
 const path = require("path");

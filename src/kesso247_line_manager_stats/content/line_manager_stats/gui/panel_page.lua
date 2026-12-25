@@ -21,7 +21,7 @@ end
 
 panel_page.PAGE = {
 	modId = settings.MOD_ID,
-	name = "Line Manager Stats",
+	name = "Line Insights",
 	intro = function() return _("Hover over a column for more details.") end,
 	problem = settings.reason,
 	groups = function()

@@ -1,4 +1,6 @@
-# Line Manager Stats
+# Line Insights
+
+Called Line Manager Stats before version 2.0.
 
 A Transport Fever 3 mod that adds seven columns to the game's own Line Manager, so weak, empty or old
 lines and vehicles stand out without opening each one.
@@ -26,7 +28,7 @@ The game's own problem icons stay where they are, after the new columns.
 
 ## Settings
 
-The Line Manager Stats button at the top of the screen (three rows) opens a window with Off and On
+The Line Insights button at the top of the screen (three rows) opens a window with Off and On
 per column, so you can switch columns on and off while you play. A change shows within two seconds and
 is kept in the savegame. All are on by default. Hover over a setting's name for what it shows.
 
@@ -57,7 +59,7 @@ it at any time: your savegames keep loading as before.
 
 If you use other mods that change the Line Manager, this mod only works when it loads before them in the mod list.
 
-- With **UI Overhaul**: if Line Manager Stats is above it, the seven columns show and UI Overhaul's
+- With **UI Overhaul**: if Line Insights is above it, the seven columns show and UI Overhaul's
   "Line Manager" part switches itself off (its other features stay). If UI Overhaul is above, its
   version of the rows is used instead.
 - The mod relies on internals of the game's user interface, which game updates can change. If a

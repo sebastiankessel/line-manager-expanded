@@ -57,7 +57,7 @@ local function button()
 			orientation = builtin.type.Orientation.Horizontal,
 			children = {
 				builtin.Button{
-					meta = { class = "lms-toolbar", tooltip = _("Line Manager Stats: choose the columns.") },
+					meta = { class = "lms-toolbar", tooltip = _("Line Insights: choose the columns.") },
 					content = icon(),
 					onClick = open,
 				},

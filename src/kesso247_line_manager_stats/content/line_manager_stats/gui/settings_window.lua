@@ -1,9 +1,9 @@
 --- The settings window, opened with the button at the top of the screen (button.script.lua): the
--- columns in two groups, a row for each with Off and On buttons, as in Easy Platform Choices. A click
+-- columns in two groups, a row for each with Off and On buttons, as in Platform Picker. A click
 -- applies at once; settings.lua keeps it in the save. What a column shows is under its name, with more
 -- in the row's tooltip.
 --
--- What the game does with sizes and alignment (learned in Line Name Studio): a layout ignores a size
+-- What the game does with sizes and alignment (learned in Line Names): a layout ignores a size
 -- and a padding, a Component keeps them; an inline style has no gravity, so layouts carry classes
 -- (settings.css.lua).
 local MOD = "kesso247_line_manager_stats"
@@ -196,7 +196,7 @@ end
 Window = react.RegisterWrapperRecipe("LmsSettingsWindow", builtin.Window, function()
 	return builtin.Window{
 		id = window.ID,
-		title = "Line Manager Stats",
+		title = "Line Insights",
 		closable = true,
 		movable = true,
 		pinnable = true,

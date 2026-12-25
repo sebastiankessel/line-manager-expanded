@@ -70,7 +70,7 @@ describe("version", function()
 		assert.is_truthy(version, "CHANGELOG.md lacks X.Y.Z")
 		local text = read_file(MOD .. "/_metadata/modinfo.json")
 		local count = 0
-		for shown in text:gmatch('"name": "Line Manager Stats %(v([%d%.]+)%)"') do
+		for shown in text:gmatch('"name": "K247: Line Insights %(v([%d%.]+)%)"') do
 			count = count + 1
 			assert.are.equal(version:match("^%d+%.%d+"), shown)
 		end

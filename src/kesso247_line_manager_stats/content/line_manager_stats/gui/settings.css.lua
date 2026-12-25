@@ -8,7 +8,7 @@ function data()
 	add("BoxLayout!lms-set-col, BoxLayout!lms-set-row", { gravity = { 0, 0 } })
 	add("!lms-set-col > *", { gravity = { 0, 0 } }) -- stacked: from the top, at the left
 	add("!lms-set-row > *", { gravity = { 0, 0.5 } }) -- side by side: middles in line
-	-- the value not chosen is quiet, so the chosen one stands out (as in Easy Platform Choices)
+	-- the value not chosen is quiet, so the chosen one stands out (as in Platform Picker)
 	add("Button!lms-set", { backgroundColor1 = { 0.114, 0.129, 0.153, 1 }, borderColor = { 0.263, 0.306, 0.349, 1 } })
 	add("Button!lms-set:hover", { backgroundColor1 = { 0.322, 0.376, 0.431, 1 }, borderColor = { 0.616, 0.765, 0.918, 1 } })
 	add("Button!lms-set-on", { backgroundColor1 = { 0.227, 0.388, 0.565, 1 }, borderColor = { 0.498, 0.698, 0.902, 1 } })
