@@ -66,7 +66,7 @@ each run, look for lines starting with `[kesso247_line_manager_stats]` in
 - [ ] Line Manager with 100+ lines: scrolling as fast as without the mod
 - [x] UI Overhaul below this mod: our columns show; UI Overhaul's Line Manager part off, its other features on
 - [x] UI Overhaul above this mod: UI Overhaul's rows; no errors
-- [ ] With SJ Line Manager UI: line names show in full, no doubled cargo, count or balance, the columns line up, the New Line button is inside the window
+- [x] With SJ Line Manager UI: line names show in full, no doubled cargo, count or balance, the columns line up, the New Line button is inside the window
 - [ ] With SJ Line Manager UI: "Short Balance" off in SJ Options brings this mod's balance back
 - [ ] UI Overhaul's "Line Manager" setting off: our columns show
 - [x] Mod added to an existing save, and removed again: the save loads, no errors
