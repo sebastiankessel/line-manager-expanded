@@ -124,3 +124,60 @@ describe("settings button and window", function()
 		assert.equals("why", find(node, "TextView")[2].text)
 	end)
 end)
+
+describe("with K247 Control Panel", function()
+	local instance
+	local function start(params)
+		mock.reset()
+		mock.mod_params(params)
+		fake = fake_react.new()
+		fake.react.RegisterPluginRecipe = function(_point, name, body) return fake.react.RegisterRecipe(name, body) end
+		builtin = { type = { Orientation = {}, ImageViewScaling = {} } }
+		for _i, kind in ipairs({ "BoxLayout", "Button", "ImageView", "TextView" }) do
+			builtin[kind] = function(props) props.kind = kind return props end
+		end
+		GAME_MODULES = {
+			["::/gui/main/react.lua"] = fake.react,
+			["::/gui/main/builtin.lua"] = builtin,
+			["::/gui/main/styleutil.tl"] = { makeStyle = function(s) return s end },
+			["::/gui/main/main_mod_button_area.tl"] = { MainModButtonAreaExtension = {} },
+		}
+		unload_mod()
+		settings = load_mod("settings")
+		load_mod("button.script")
+		instance = fake.mount(fake.recipe("LmsSettingsButton"))
+		return instance.render()
+	end
+
+	it("hands over every column, and a change there is the mod's own", function()
+		start({ [MOD_ID] = {} })
+		local page, count = fake.react.k247ControlPanel.pages[MOD_ID], 0
+		assert.is_nil(page.problem())
+		for _i, group in ipairs(page.groups()) do
+			for _j, setting in ipairs(group.settings) do
+				count = count + 1
+				assert.is_true(setting.get())
+				setting.set(false)
+				assert.is_false(settings.enabled(setting.key))
+			end
+		end
+		assert.equals(#settings.COLUMNS, count)
+		settings.disable(function() return "why" end)
+		assert.equals("why", page.problem())
+	end)
+
+	it("hides the button while the panel runs, and still keeps the switches", function()
+		local node = start({ [MOD_ID] = {}, kesso247_control_panel = {} })
+		assert.equals(0, #find(node, "Button"))
+		local hub = fake.react.k247ControlPanel
+		hub.panel = { api = 1, ready = true, hide_icons = function() return true end }
+		instance.step()
+		settings.set("cargo", false)
+		instance.step()
+		assert.equals("cargo=2", mock.state.gui_save[MOD_ID].switches)
+		assert.equals(0, #find(instance.render(), "Button"))
+		hub.panel.ready, hub.panel.failed = false, true
+		instance.step()
+		assert.equals(1, #find(instance.render(), "Button"))
+	end)
+end)

@@ -1,0 +1,34 @@
+--- This mod's page in K247 Control Panel (k247_client.lua says what a page is): the same switches as in the mod's own
+-- window, which stays for players without the Control Panel.
+local GUI = "kesso247_line_manager_stats::/line_manager_stats/gui/"
+local client = require(GUI .. "k247_client.lua")
+local settings = require(GUI .. "settings.lua")
+
+local panel_page = {}
+
+local function group(name, columns)
+	local rows = {}
+	for i, column in ipairs(columns) do
+		rows[i] = {
+			key = column, name = settings.name(column), help = settings.help(column), description = settings.description(column),
+			options = { { value = false, label = _("Off") }, { value = true, label = _("On") } },
+			get = function() return settings.enabled(column) end,
+			set = function(on) settings.set(column, on) end,
+		}
+	end
+	return { name = name, settings = rows }
+end
+
+panel_page.PAGE = {
+	modId = settings.MOD_ID,
+	name = "Line Manager Stats",
+	intro = function() return _("Hover over a column for more details.") end,
+	problem = settings.reason,
+	groups = function()
+		return { group(_("Line rows"), settings.LINE_COLUMNS), group(_("Vehicle rows"), settings.VEHICLE_COLUMNS) }
+	end,
+}
+
+function panel_page.register() client.register(panel_page.PAGE) end
+
+return panel_page

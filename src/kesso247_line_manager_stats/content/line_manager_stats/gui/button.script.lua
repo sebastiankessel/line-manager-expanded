@@ -1,4 +1,5 @@
---- The settings button in the mod button area at the top of the screen. It also reads the switches
+--- The settings button in the mod button area at the top of the screen. With K247 Control Panel it draws
+-- nothing: the switches are on the panel's page for this mod (panel_page.lua). It also reads the switches
 -- kept in the save and writes changes back, on the game step. It loads while the game UI starts, so
 -- the window loads on the first click, inside pcall: an error is logged and never stops the game UI.
 local MOD = "kesso247_line_manager_stats"
@@ -9,6 +10,10 @@ local react = req("::/gui/main/react.lua")
 local builtin = req("::/gui/main/builtin.lua")
 local styleutil = req("::/gui/main/styleutil.tl")
 local log = require(GUI .. "log.lua")
+local client = require(GUI .. "k247_client.lua")
+
+local page_ok, page_err = pcall(function() require(GUI .. "panel_page.lua").register() end)
+if not page_ok then log.once("no page in K247 Control Panel: " .. tostring(page_err)) end
 
 local area_ok, area = pcall(req, "::/gui/main/main_mod_button_area.tl")
 local extension = area_ok and type(area) == "table" and area.MainModButtonAreaExtension or nil
@@ -42,8 +47,10 @@ local function open()
 end
 
 local function button()
-	react.onStep(step)
+	react.onStep(step) -- also while the button is hidden
+	local hidden = client.useHidden()
 	local ok, node = pcall(function()
+		if hidden then return builtin.BoxLayout{ orientation = builtin.type.Orientation.Horizontal, children = {} } end
 		return builtin.BoxLayout{
 			orientation = builtin.type.Orientation.Horizontal,
 			children = {
