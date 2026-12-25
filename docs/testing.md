@@ -21,6 +21,15 @@ each run, look for lines starting with `[kesso247_line_manager_stats]` in
 - [ ] Vehicle count orange when vehicles are past their lifespan; the tooltip count matches the red ages in the vehicle rows
 - [ ] Line Manager as smooth as before with many vehicles per line (Line load reads every vehicle)
 
+- [ ] The Line Manager is 100 wider: line list, vehicle list and line details all fill it, nothing is cut off or doubled, at small, medium and large font
+- [ ] All seven columns, a problem icon and the four hover buttons fit in one line row
+- [ ] Line health: no triangle on a good line; red on a line without vehicles and on one with a loss; the tooltip gives the reasons
+- [ ] Line health: orange when half of the vehicles are past their lifespan
+- [ ] Line health: no triangle for the loss of a line younger than a year
+- [ ] Trend: arrow up, down or dash on a line older than two years, blank on a younger one; the tooltip gives the earlier amount
+- [ ] Waiting: matches the sum of the line's stops in the game; blank for a cargo line
+- [ ] Waiting: bulldoze a station of a line: the figure goes blank, no crash
+
 ## Vehicle rows
 
 - [x] Load, condition and age show after the vehicle picture, before the problem icons
@@ -33,15 +42,15 @@ each run, look for lines starting with `[kesso247_line_manager_stats]` in
 
 ## Settings
 
-- [ ] Each of the seven columns switched off on its own: only that column disappears
+- [ ] Each of the ten columns switched off on its own: only that column disappears
 - [ ] Aging Vehicles off: the count is never orange
-- [ ] All eight off in the mod list: rows look as without the mod, and the columns come back when switched on in the window
+- [ ] All eleven off in the mod list: rows look as without the mod, and the columns come back when switched on in the window
 
 ## Settings button and window
 
 - [ ] The button shows at the top of the screen with the three-row icon, next to the other mods' buttons, same size and fill
 - [ ] Its tooltip and the window's texts show in the game's language
-- [ ] The window has eight rows in two groups, each with a help text under its name, Off and On, and its tooltip; nothing is cut off at any font size
+- [ ] The window has eleven rows in two groups, each with a help text under its name, Off and On, and its tooltip; nothing is cut off at any font size
 - [ ] Switching a column off and on with the Line Manager open: it goes and comes back within about 2 s
 - [ ] Switching all line columns off, then one back on: it shows again in the same rows
 - [ ] Close and reopen the window: the buttons show the switched values

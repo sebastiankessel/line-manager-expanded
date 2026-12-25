@@ -14,17 +14,20 @@ local settings = {}
 settings.MOD_ID = "kesso247_line_manager_stats"
 
 -- Columns, in the order of mod.json's params.
-settings.COLUMNS = { "cargo", "vehicles", "aging", "balance", "line_load", "load", "condition", "age" }
-settings.LINE_COLUMNS = { "cargo", "vehicles", "aging", "balance", "line_load" }
+settings.COLUMNS = { "health", "cargo", "vehicles", "aging", "balance", "trend", "line_load", "waiting", "load", "condition", "age" }
+settings.LINE_COLUMNS = { "health", "cargo", "vehicles", "aging", "balance", "trend", "line_load", "waiting" }
 settings.VEHICLE_COLUMNS = { "load", "condition", "age" }
 
 -- The names of the columns, as the params in mod.json (strings.json translates them).
 local NAMES = {
+	health = function() return _("Line Health") end,
 	cargo = function() return _("Cargo Icons") end,
 	vehicles = function() return _("Vehicle Count") end,
 	aging = function() return _("Aging Vehicles") end,
 	balance = function() return _("12-Month Balance") end,
+	trend = function() return _("Balance Trend") end,
 	line_load = function() return _("Line Load") end,
+	waiting = function() return _("Passengers Waiting") end,
 	load = function() return _("Vehicle Load") end,
 	condition = function() return _("Vehicle Condition") end,
 	age = function() return _("Vehicle Age") end,
@@ -32,11 +35,14 @@ local NAMES = {
 
 -- What each column does: the params' tooltips in mod.json.
 local DESCRIPTIONS = {
+	health = function() return _("Line rows: a warning triangle on a line that needs attention; hover over it for the reasons. Red: the line has no vehicles, or it lost money over the last 12 months. Orange: half of its vehicles are past their lifespan, or it is full and more passengers wait than its vehicles can hold.") end,
 	cargo = function() return _('Line rows: icons of what the line carries, passengers first. With more than three cargo types, two icons and "+N"; hover over an icon or "+N" for the cargo names.') end,
 	vehicles = function() return _("Line rows: the number of vehicles on the line. A line without vehicles shows a red 0.") end,
 	aging = function() return _("Line rows: turns the vehicle count orange when vehicles are past their lifespan. Hover to see how many. Needs Vehicle Count.") end,
 	balance = function() return _("Line rows: the line's profit or loss over the last 12 months, red when negative. Grey for a line younger than a year, whose figure covers only part of the period; hover for the exact amount and the line's age.") end,
+	trend = function() return _("Line rows: an arrow that compares the last 12 months with the 12 months before. A dash means a change of less than 10%. Blank until the line has run for two years.") end,
 	line_load = function() return _("Line rows: how full all the vehicles of the line are right now, in percent of their capacity. Blank for a line without capacity.") end,
+	waiting = function() return _("Line rows: how many passengers wait for this line now, at all of its stops together. Blank for a line without passengers.") end,
 	load = function() return _("Vehicle rows: how full the vehicle is right now, in percent of its capacity. Blank for a vehicle without capacity.") end,
 	condition = function() return _("Vehicle rows: the condition icon from the vehicle window. For a train, the average over its parts.") end,
 	age = function() return _("Vehicle rows: the vehicle's age, red once its lifespan is reached. Hover to see how much of the lifespan is used.") end,
@@ -44,11 +50,14 @@ local DESCRIPTIONS = {
 
 -- The short help under each name in the settings window.
 local HELP = {
+	health = function() return _("A triangle on a line that needs attention. Hover over it for the reasons.") end,
 	cargo = function() return _("Icons of the cargo the line carries. Passengers come first.") end,
 	vehicles = function() return _("The number of vehicles on the line. A line without vehicles shows a red 0.") end,
 	aging = function() return _("Turns the vehicle count orange when vehicles are past their lifespan. Needs Vehicle Count.") end,
 	balance = function() return _("The profit or loss of the line in the last 12 months. Red when negative.") end,
+	trend = function() return _("An arrow that compares the last 12 months with the 12 months before.") end,
 	line_load = function() return _("The load of all vehicles on the line now, in percent of their capacity.") end,
+	waiting = function() return _("The number of passengers who wait for the line now, at all stops.") end,
 	load = function() return _("The load of the vehicle now, in percent of its capacity.") end,
 	condition = function() return _("The condition icon from the vehicle window.") end,
 	age = function() return _("The age of the vehicle. Red when the lifespan is reached.") end,

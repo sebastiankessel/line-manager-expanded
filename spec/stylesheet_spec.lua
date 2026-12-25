@@ -1,6 +1,8 @@
 -- The stylesheet selects this mod's own recipe and classes, plus a fixed list of the game's own
 -- elements in the Line Manager window (agreed exception, 2026-11-29).
 local GAME_RULES = {
+	["#menu.management R::ManagerWindowContent"] = true,
+	["#menu.management R::LineAndDepotListEntry Button!row"] = true,
 	["#menu.management R::LineAndDepotListEntry Button!name"] = true,
 	["#menu.management R::VehicleManager R::ToggleSelectVehicle"] = true,
 	["#menu.management R::VehicleManager R::VehicleLineSmall"] = true,

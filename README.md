@@ -2,11 +2,15 @@
 
 Called Line Manager Stats before version 2.0.
 
-A Transport Fever 3 mod that adds seven columns to the game's own Line Manager, so weak, empty or old
+A Transport Fever 3 mod that adds ten columns to the game's own Line Manager, so weak, empty or old
 lines and vehicles stand out without opening each one.
 
 **Line rows**
 
+- **Line health:** a warning triangle right after the name, only on a line that needs attention; the
+  tooltip gives the reasons. Red: no vehicles, or a loss over the last 12 months (not for a line younger
+  than a year). Orange: half of its vehicles are past their lifespan, or it is at least 90% full and more
+  passengers wait than all its vehicles can hold.
 - **Cargo:** icons of what the line carries, passengers first. With more than three cargo types,
   two icons and "+N" (its tooltip names the others).
 - **Vehicles:** the number of vehicles on the line, red when it has none, orange when
@@ -14,8 +18,12 @@ lines and vehicles stand out without opening each one.
 - **Balance:** the line's profit or loss over the last 12 months, red when negative. The tooltip
   gives the exact amount. For a line younger than a year the figure is grey, and the tooltip says
   how old the line is, so a partial year isn't compared with full ones.
+- **Trend:** an arrow that compares the balance with the 12 months before, a dash for a change of 10% or
+  less. The tooltip gives the earlier amount. Blank until the line has run for two years.
 - **Line load:** how full all the line's vehicles are now, as a percentage of their capacity. The
   tooltip gives the numbers.
+- **Waiting:** how many passengers wait for the line now, at all its stops together. Blank for a line
+  without passengers, or with a stop whose station is gone.
 
 **Vehicle rows**
 
@@ -32,7 +40,8 @@ The Line Insights button at the top of the screen (three rows) opens a window wi
 per column, so you can switch columns on and off while you play. A change shows within two seconds and
 is kept in the savegame. All are on by default. Hover over a setting's name for what it shows.
 
-- **Cargo Icons**, **Vehicle Count**, **12-Month Balance**, **Line Load**: the line-row columns
+- **Line Health**, **Cargo Icons**, **Vehicle Count**, **12-Month Balance**, **Balance Trend**, **Line Load**,
+  **Passengers Waiting**: the line-row columns
 - **Aging Vehicles**: the orange vehicle count (needs Vehicle Count)
 - **Vehicle Load**, **Vehicle Condition**, **Vehicle Age**: the vehicle-row columns
 
@@ -42,6 +51,7 @@ the window greys the buttons out and says why.
 
 ## Layout
 
+The Line Manager is 100 wider than the game's, to make room for the columns.
 So the columns line up, line names in the Line Manager get a fixed width and long names are cut
 short. In the vehicle list, the vehicle picture gets a fixed width and a long train scrolls inside
 it. These layout changes stay even with every column switched off, and when another Line
@@ -59,7 +69,7 @@ it at any time: your savegames keep loading as before.
 
 If you use other mods that change the Line Manager, this mod only works when it loads before them in the mod list.
 
-- With **UI Overhaul**: if Line Insights is above it, the seven columns show and UI Overhaul's
+- With **UI Overhaul**: if Line Insights is above it, the ten columns show and UI Overhaul's
   "Line Manager" part switches itself off (its other features stay). If UI Overhaul is above, its
   version of the rows is used instead.
 - The mod relies on internals of the game's user interface, which game updates can change. If a

@@ -1,6 +1,6 @@
 local fake_react = require("fake_react")
 
-local fake, rows, widget, replacement, line_reads, vehicle_reads, kinds
+local fake, rows, widget, replacement, line_reads, vehicle_reads, kinds, wanted
 
 local DATA = MOD_ID .. "::/line_manager_stats/gui/"
 
@@ -10,22 +10,30 @@ end
 
 local function classes(node) return (node.meta and node.meta.class) or "" end
 
---- Renders the replacement for `params`; returns its node, the row info's columns (or nil) and the
--- original's node.
+-- the columns of version 2.0, which `render` returns by name, apart from the others
+local NAMED = { ["lms-health"] = "health", ["lms-trend"] = "trend", ["font-scale-body, lms-waiting"] = "waiting" }
+
+--- Renders the replacement for `params`; returns its node, the row info's columns (or nil), the
+-- original's node and the health, trend and waiting columns by name.
 local function render(params)
 	local node = fake.mount(replacement).render(params)
 	-- as in the game: a recipe must return a layout ("Recipe child must be a layout", observed in game)
 	assert(node.kind == "BoxLayout", "the replacement must return a layout, got " .. tostring(node.kind or node.name))
 	local info, original
+	local named = {}
 	for _i, child in ipairs(node.children) do
 		if child.name == "LmsRowInfo" then
 			local _instance, rendered = fake.render_node(child)
-			info = rendered.children
+			info = {}
+			for _j, column in ipairs(rendered.children) do
+				local name = NAMED[classes(column)]
+				if name then named[name] = column else info[#info + 1] = column end
+			end
 		elseif child.kind == "BoxLayout" then
 			original = child.children[1]
 		end
 	end
-	return node, info, original
+	return node, info, original, named
 end
 
 describe("rows", function()
@@ -62,7 +70,8 @@ describe("rows", function()
 		line_reads, vehicle_reads, kinds = {}, {}, {}
 		package.loaded[DATA .. "line_data.lua"] = {
 			is_line = function(e) return kinds[e] == "line" end,
-			read = function(e, now)
+			read = function(e, now, want)
+				wanted = want
 				local r = line_reads[e]
 				if type(r) == "function" then return r(now) end
 				return r
@@ -76,7 +85,10 @@ describe("rows", function()
 		rows.install({ ReplaceRecipe = function(original, fn) assert(original == widget); replacement = fn end })
 	end)
 
-	local function line(e, d) kinds[e] = "line"; line_reads[e] = d end
+	local function line(e, d)
+		if type(d) == "table" then d.aging = d.aging or 0 end
+		kinds[e] = "line"; line_reads[e] = d
+	end
 	local function vehicle(e, d) kinds[e] = "vehicle"; vehicle_reads[e] = d end
 
 	it("(a) passes the exact params to the original widget", function()
@@ -237,6 +249,7 @@ describe("rows", function()
 	end)
 
 	it("shows nothing for a reused row until its own data is read", function()
+		mock.mod_params({ [MOD_ID] = { lms_health = 2 } })
 		line(10, { vehicles = 2, balance = 5, cargo = {}, oldest = 0 })
 		line(11, { vehicles = 7, balance = 9, cargo = {}, oldest = 0 })
 		local made = fake.mount(replacement).render({ entity = 10 }).children[1]
@@ -260,6 +273,65 @@ describe("rows", function()
 		assert.equals("Coal, Grain", icons[3].meta.tooltip)
 	end)
 
+	it("marks a line that needs attention, with the reasons in the tooltip", function()
+		line(10, { vehicles = 8, balance = -240000, cargo = {}, oldest = 0, aging = 3, load = 11, capacity = 100, waiting = 5 })
+		local _n, _i, _o, named = render({ entity = 10 })
+		local icon = named.health.layout.children[1]
+		assert.is_truthy(classes(icon):find("lms-problem", 1, true))
+		assert.is_truthy(icon.path:find("/health.tga", 1, true))
+		assert.equals("Losing money: $-240000 in the last 12 months\nVehicles past their lifespan: 3 of 8\nOnly 11% full now",
+			icon.meta.tooltip)
+	end)
+
+	it("marks a crowded line in orange, and one without vehicles in red", function()
+		line(10, { vehicles = 4, balance = 5, cargo = {}, oldest = 0, load = 97, capacity = 100, waiting = 420 })
+		local _n, _i, _o, named = render({ entity = 10 })
+		local icon = named.health.layout.children[1]
+		assert.is_truthy(classes(icon):find("lms-warning", 1, true))
+		assert.equals("Too full: 420 passengers waiting, room for 100 in all vehicles", icon.meta.tooltip)
+		line(11, { vehicles = 0, balance = 0, cargo = {}, load = 0, capacity = 0 })
+		_n, _i, _o, named = render({ entity = 11 })
+		assert.equals("No vehicles on this line", named.health.layout.children[1].meta.tooltip)
+	end)
+
+	it("keeps the empty cells of a healthy line without history, so the columns line up", function()
+		line(10, { vehicles = 2, balance = 5, cargo = {}, oldest = 0 })
+		local _n, _i, _o, named = render({ entity = 10 })
+		assert.same({}, named.health.layout.children)
+		assert.same({}, named.trend.layout.children)
+		assert.equals("", named.waiting.text)
+		assert.is_nil(named.waiting.meta.tooltip)
+	end)
+
+	it("shows the trend arrow and the passengers waiting", function()
+		line(10, { vehicles = 2, balance = 50, cargo = { 0 }, oldest = 0, previous = 100, waiting = 38 })
+		local _n, _i, _o, named = render({ entity = 10 })
+		local arrow = named.trend.layout.children[1]
+		assert.is_truthy(arrow.path:find("/trend_down.tga", 1, true))
+		assert.is_truthy(classes(arrow):find("lms-down", 1, true))
+		assert.equals("Profit or loss in the 12 months before: $100", arrow.meta.tooltip)
+		assert.equals("38", named.waiting.text)
+	end)
+
+	it("puts the health marker first", function()
+		line(10, { vehicles = 2, balance = 5, cargo = {}, oldest = 0 })
+		local _i, rendered = fake.render_node(render({ entity = 10 }).children[1])
+		assert.equals("lms-health", classes(rendered.children[1]))
+		assert.equals(7, #rendered.children)
+	end)
+
+	it("reads the costly figures only for the columns that need them", function()
+		mock.mod_params({ [MOD_ID] = { lms_health = 2, lms_waiting = 2, lms_trend = 2, lms_line_load = 2 } })
+		line(10, { vehicles = 2, balance = 5, cargo = {}, oldest = 0 })
+		local _n, _i, _o, named = render({ entity = 10 })
+		assert.same({ load = false, waiting = false, previous = false }, wanted)
+		assert.same({}, named)
+		load_mod("settings").reset()
+		mock.mod_params({ [MOD_ID] = { lms_waiting = 2, lms_trend = 2, lms_line_load = 2 } })
+		render({ entity = 10 })
+		assert.same({ load = true, waiting = true, previous = false }, wanted)
+	end)
+
 	describe("with the settings window", function()
 		local settings
 
@@ -268,7 +340,7 @@ describe("rows", function()
 		end)
 
 		it("shows a column switched on in the window at the next read", function()
-			mock.mod_params({ [MOD_ID] = { lms_balance = 2 } })
+			mock.mod_params({ [MOD_ID] = { lms_balance = 2, lms_health = 2, lms_trend = 2, lms_waiting = 2 } })
 			line(10, { vehicles = 2, balance = 5, cargo = {}, oldest = 0 })
 			local node = render({ entity = 10 })
 			local instance = fake.mount(node.children[1].recipe)

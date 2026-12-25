@@ -5,6 +5,17 @@
     "options": null,
     "params": [
         {
+            "key": "lms_health",
+            "name": "Line Health",
+            "tooltip": "Line rows: a warning triangle on a line that needs attention; hover over it for the reasons. Red: the line has no vehicles, or it lost money over the last 12 months. Orange: half of its vehicles are past their lifespan, or it is full and more passengers wait than its vehicles can hold.",
+            "uiType": "Button",
+            "values": [
+                "On",
+                "Off"
+            ],
+            "defaultIndex": 0
+        },
+        {
             "key": "lms_cargo",
             "name": "Cargo Icons",
             "tooltip": "Line rows: icons of what the line carries, passengers first. With more than three cargo types, two icons and \"+N\"; hover over an icon or \"+N\" for the cargo names.",
@@ -49,9 +60,31 @@
             "defaultIndex": 0
         },
         {
+            "key": "lms_trend",
+            "name": "Balance Trend",
+            "tooltip": "Line rows: an arrow that compares the last 12 months with the 12 months before. A dash means a change of less than 10%. Blank until the line has run for two years.",
+            "uiType": "Button",
+            "values": [
+                "On",
+                "Off"
+            ],
+            "defaultIndex": 0
+        },
+        {
             "key": "lms_line_load",
             "name": "Line Load",
             "tooltip": "Line rows: how full all the vehicles of the line are right now, in percent of their capacity. Blank for a line without capacity.",
+            "uiType": "Button",
+            "values": [
+                "On",
+                "Off"
+            ],
+            "defaultIndex": 0
+        },
+        {
+            "key": "lms_waiting",
+            "name": "Passengers Waiting",
+            "tooltip": "Line rows: how many passengers wait for this line now, at all of its stops together. Blank for a line without passengers.",
             "uiType": "Button",
             "values": [
                 "On",

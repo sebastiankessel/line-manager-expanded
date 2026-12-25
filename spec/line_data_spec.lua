@@ -94,7 +94,7 @@ describe("line_data", function()
 		mock.entity(22, { TRANSPORT_VEHICLE = { id = 22 } })
 		loads = { [21] = { { 0, 10, 40 }, { 1, 5, 20 } }, [22] = { { 0, 30, 40 } }, [23] = { { 0, 9, 9 } } }
 		load_with({}, { [21] = Y, [22] = Y })
-		local r = line_data.read(10, Y, true)
+		local r = line_data.read(10, Y, { load = true })
 		assert.equals(45, r.load)
 		assert.equals(100, r.capacity)
 	end)
@@ -103,7 +103,7 @@ describe("line_data", function()
 		mock.line(10, nil, { 21 }, 0)
 		mock.entity(21, { TRANSPORT_VEHICLE = { id = 21 } })
 		load_with({}, { [21] = Y })
-		assert.is_nil(line_data.read(10, Y, false).load)
+		assert.is_nil(line_data.read(10, Y, {}).load)
 		assert.equals(0, load_reads)
 	end)
 
@@ -112,5 +112,93 @@ describe("line_data", function()
 		for id = 21, 23 do mock.entity(id, { TRANSPORT_VEHICLE = { id = id } }) end
 		load_with({}, { [21] = 0, [22] = Y, [23] = Y * 5 }) -- lifespan: 20 years
 		assert.equals(2, line_data.read(10, Y * 21).aging)
+	end)
+
+	describe("passengers waiting", function()
+		local function stop(group, terminal, alternatives)
+			return { stationGroup = group, station = 0, terminal = terminal or 0, alternativeTerminals = alternatives or {} }
+		end
+
+		before_each(function()
+			mock.entity(50, { STATION_GROUP = { stations = { 51 } } })
+			mock.entity(51, { STATION = { terminals = { {}, {} } } })
+			load_with({ [10] = { PASSENGERS }, [11] = { 3 } }, {})
+		end)
+
+		it("sums the passengers over the stops", function()
+			mock.line(10, { stops = { stop(50, 0), stop(50, 1) } })
+			mock.state.waiting[10] = { 30, 12 }
+			assert.equals(42, line_data.read(10, Y, { waiting = true }).waiting)
+			assert.same({ line = 10, stop = 0, cargo = PASSENGERS }, mock.state.waiting_calls[1])
+			assert.equals(1, mock.state.waiting_calls[2].stop)
+		end)
+
+		it("isn't asked for a cargo line, nor when no column needs it", function()
+			mock.line(10, { stops = { stop(50) } })
+			mock.line(11, { stops = { stop(50) } })
+			assert.is_nil(line_data.read(11, Y, { waiting = true }).waiting)
+			assert.is_nil(line_data.read(10, Y).waiting)
+			assert.equals(0, #mock.state.waiting_calls)
+		end)
+
+		it("never asks the game about a line with a broken stop (it can crash)", function()
+			local function broken(s)
+				mock.line(10, { stops = { stop(50), s } })
+				assert.is_nil(line_data.read(10, Y, { waiting = true }).waiting)
+			end
+			broken(stop(99)) -- no such group
+			broken(stop(50, 2)) -- a terminal the station no longer has
+			broken(stop(50, 0, { { station = 1, terminal = 0 } }))
+			mock.entity(60, { STATION_GROUP = { stations = { 61 } } })
+			broken(stop(60)) -- the station was bulldozed
+			mock.entity(62, { STATION_GROUP = { stations = {} } })
+			broken(stop(62))
+			assert.equals(0, #mock.state.waiting_calls)
+		end)
+	end)
+
+	describe("the year before", function()
+		local by_year
+		before_each(function()
+			by_year = {} -- the balance by the year it starts in
+			mock.line(10, nil, { 21 }, function(from) return by_year[from / Y] or 0 end)
+			mock.entity(21, { TRANSPORT_VEHICLE = { id = 21 } })
+		end)
+		local function previous(now) return line_data.read(10, now, { previous = true }).previous end
+
+		it("is read for a line that ran through it", function()
+			by_year = { [3] = 700, [4] = 900 }
+			load_with({}, { [21] = Y })
+			assert.equals(700, previous(Y * 5))
+		end)
+
+		it("is not known when the line started later", function()
+			by_year = { [3] = 700 }
+			load_with({}, { [21] = Y * 3.5 })
+			assert.is_nil(previous(Y * 5))
+			load_with({}, { [21] = 0 })
+			assert.is_nil(previous(Y * 1.5))
+		end)
+
+		it("is known for an old line whose vehicles were all replaced", function()
+			by_year = { [2] = 5, [3] = 700 }
+			load_with({}, { [21] = Y * 4 })
+			assert.equals(700, previous(Y * 5))
+		end)
+
+		it("is not known when the game has no figures", function()
+			load_with({}, { [21] = 0 })
+			assert.is_nil(previous(Y * 5))
+		end)
+
+		it("is read once a month, and anew when time went back", function()
+			by_year = { [3] = 700 }
+			load_with({}, { [21] = 0 })
+			previous(Y * 5)
+			by_year = { [3] = 800, [2] = 600 }
+			assert.equals(700, previous(Y * 5))
+			assert.equals(600, previous(Y * 4))
+			assert.equals(800, previous(Y * 5))
+		end)
 	end)
 end)
