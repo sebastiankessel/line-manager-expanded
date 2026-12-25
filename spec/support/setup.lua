@@ -58,3 +58,6 @@ _ = function(s) return s end -- luacheck: ignore 121
 
 mock = require("mock_engine")
 mock.reset()
+
+-- the game's Lua may lack the utf8 library, so the mod must not need it
+utf8 = nil -- luacheck: ignore 121

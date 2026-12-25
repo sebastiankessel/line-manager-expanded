@@ -44,13 +44,19 @@ local function column_box(column, changed)
 	}
 end
 
+--- The number of characters in a UTF-8 text (the game's Lua may lack the utf8 library).
+local function length(value)
+	local _rest, n = value:gsub("[^\128-\191]", "")
+	return n
+end
+
 --- Splits a text into lines of at most `width` characters (TextViews don't wrap). Breaks at spaces,
 -- so a language without them stays on one line.
 local function wrap(value, width)
 	local lines, line = {}, ""
 	for word in value:gmatch("%S+") do
 		local longer = line == "" and word or line .. " " .. word
-		if line ~= "" and (utf8.len(longer) or #longer) > width then
+		if line ~= "" and length(longer) > width then
 			lines[#lines + 1] = line
 			line = word
 		else
@@ -87,7 +93,10 @@ local Content = react.RegisterRecipe("LmsSettingsContent", function()
 	end)
 	if ok then return node end
 	log.once("the settings window failed: " .. tostring(node))
-	return builtin.BoxLayout{}
+	return builtin.BoxLayout{
+		orientation = builtin.type.Orientation.Vertical,
+		children = { builtin.TextView{ text = "[" .. MOD .. "] error: see stdout.txt" } },
+	}
 end)
 
 local open = false
