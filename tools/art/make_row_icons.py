@@ -1,4 +1,5 @@
-"""Draws the icons of the line rows: health (a triangle with an exclamation mark) and the trend arrows.
+"""Draws the icons of the line rows: health (a triangle with an exclamation mark), the trend arrows and the waiting
+passengers (a person with a clock).
 White masks (L mode, coloured by rows.css.lua), @2x TGA. Dev only (needs Pillow); the TGAs ship, this
 script does not.
 Usage: python3 tools/art/make_row_icons.py <out dir>"""
@@ -28,7 +29,17 @@ def health(d):
     d.ellipse([14.2 * u, 22 * u, 17.8 * u, 25.6 * u], fill=0)
 
 
+def waiting(d):
+    d.ellipse([7 * u, 2 * u, 17 * u, 12 * u], fill=255)
+    d.rounded_rectangle([3 * u, 14 * u, 21 * u, 38 * u], radius=7 * u, fill=255)
+    d.rectangle([0, 29 * u, 32 * u, 32 * u], fill=0)
+    d.ellipse([13 * u, 12 * u, 33 * u, 32 * u], fill=0)  # a gap around the clock
+    d.ellipse([15 * u, 14 * u, 31 * u, 30 * u], fill=255)
+    d.line([(23 * u, 17.5 * u), (23 * u, 22.5 * u), (27 * u, 22.5 * u)], fill=0, width=int(2.4 * u), joint="curve")
+
+
 draw("health", 32, health)
 draw("trend_up", 24, lambda d: polygon(d, [(12, 10), (19, 21), (5, 21)]))
 draw("trend_down", 24, lambda d: polygon(d, [(12, 22), (19, 11), (5, 11)]))
 draw("trend_steady", 24, lambda d: d.rounded_rectangle([4 * u, 14.5 * u, 20 * u, 17.5 * u], radius=u, fill=255))
+draw("waiting", 32, waiting)
