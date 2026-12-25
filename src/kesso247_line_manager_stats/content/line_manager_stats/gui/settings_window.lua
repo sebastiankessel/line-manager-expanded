@@ -1,9 +1,9 @@
 --- The settings window, opened with the button at the top of the screen (button.script.lua): the
--- columns in two groups, a row for each with Off and On buttons, as in Easy Platform Choices. A click
+-- columns in two groups, a row for each with Off and On buttons, as in Platform Picker. A click
 -- applies at once; settings.lua keeps it in the save. What a column shows is under its name, with more
 -- in the row's tooltip.
 --
--- What the game does with sizes and alignment (learned in Line Name Studio): a layout ignores a size
+-- What the game does with sizes and alignment (learned in Line Names): a layout ignores a size
 -- and a padding, a Component keeps them; an inline style has no gravity, so layouts carry classes
 -- (settings.css.lua).
 local MOD = "kesso247_line_manager_stats"
@@ -16,6 +16,9 @@ local styleutil = req("::/gui/main/styleutil.tl")
 local game_globals = req("::/gui/main/game_react_globals.tl")
 local settings = require(GUI .. "settings.lua")
 local log = require(GUI .. "log.lua")
+
+local text_width = require(GUI .. "text_width.lua")
+local width_of = text_width.of
 
 local window = {}
 
@@ -32,28 +35,17 @@ local MIN_BUTTON = 116 -- a button's whole width
 local LABEL_GAP = 24
 local MIN_LABEL = 320 -- room for the help under the name
 
-local function text(value, color, tooltip, width, class)
+local function text(value, color, tooltip, width)
 	local style = { color = color }
 	if width then style.size, style.maxSize = { width, -1 }, { width, -1 } end
 	return builtin.TextView{
 		text = value,
-		meta = { class = class or "font-scale-body", styleSheet = styleutil.makeStyle(style), tooltip = tooltip },
+		meta = { class = "font-scale-body", styleSheet = styleutil.makeStyle(style), tooltip = tooltip },
 	}
 end
 
 local function gap(w, h)
 	return builtin.TextView{ text = "", meta = { styleSheet = styleutil.makeStyle{ size = { w, h }, maxSize = { w, h } } } }
-end
-
---- About how wide a text is, on the safe side (the game can't be asked, and its Lua has no utf8
--- library): by letters, wider ones for Cyrillic and accents (2 bytes) and for CJK (3 bytes).
-local function width_of(value)
-	local width = 0
-	for i = 1, #value do
-		local b = value:byte(i)
-		if b < 128 then width = width + 6.8 elseif b >= 224 then width = width + 14 elseif b >= 192 then width = width + 7.9 end
-	end
-	return math.ceil(width)
 end
 
 -- marks that never start a line
@@ -140,7 +132,7 @@ local function row(column, widths, changed)
 		children = {
 			vertical({
 				text(settings.name(column), WHITE, tooltip, widths.label),
-				text(wrap(settings.help(column), widths.label), MUTED, tooltip, widths.label, "font-scale-small"),
+				text(wrap(settings.help(column), widths.label), MUTED, tooltip, widths.label),
 			}),
 			gap(LABEL_GAP, 1),
 			value_button(column, false, _("Off"), tooltip, width, changed),
@@ -196,7 +188,7 @@ end
 Window = react.RegisterWrapperRecipe("LmsSettingsWindow", builtin.Window, function()
 	return builtin.Window{
 		id = window.ID,
-		title = "Line Manager Stats",
+		title = "Line Insights",
 		closable = true,
 		movable = true,
 		pinnable = true,

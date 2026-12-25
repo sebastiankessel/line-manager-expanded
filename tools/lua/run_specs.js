@@ -5,6 +5,7 @@
 //
 // Runs spec/**/*_spec.lua with a Busted-compatible API on fengari (Lua 5.3 in JavaScript), for
 // machines without a native Lua. Each spec file gets a fresh Lua state.
+// Changed for Line Insights: adds the list_files global.
 // Usage (from anywhere): node tools/lua/run_specs.js [filter]
 const fs = require("fs");
 const path = require("path");
@@ -43,6 +44,17 @@ for (const spec of findSpecs("spec")) {
 		return 1;
 	});
 	lua.lua_setglobal(L, to_luastring("read_file"));
+	// list_files(dir): every file under dir (relative paths from the repo root, "/" separated), sorted
+	lua.lua_pushjsfunction(L, (state) => {
+		const dir = to_jsstring(lauxlib.luaL_checkstring(state, 1));
+		const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) =>
+			e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name).split(path.sep).join("/")]);
+		const files = fs.existsSync(dir) ? walk(dir).sort() : [];
+		lua.lua_createtable(state, files.length, 0);
+		files.forEach((f, i) => { lua.lua_pushstring(state, to_luastring(f)); lua.lua_rawseti(state, -2, i + 1); });
+		return 1;
+	});
+	lua.lua_setglobal(L, to_luastring("list_files"));
 	try {
 		run(L, `BUSTED = dofile("tools/lua/busted.lua"); dofile("spec/support/setup.lua")`);
 		run(L, `dofile("${relative}")`);

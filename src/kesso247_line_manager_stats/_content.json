@@ -8,14 +8,17 @@
         "line_manager_stats/gui/install.script.lua",
         "line_manager_stats/gui/install_early.res.lua",
         "line_manager_stats/gui/install_late.res.lua",
+        "line_manager_stats/gui/k247_client.lua",
         "line_manager_stats/gui/line_data.lua",
         "line_manager_stats/gui/load_order.lua",
         "line_manager_stats/gui/log.lua",
+        "line_manager_stats/gui/panel_page.lua",
         "line_manager_stats/gui/rows.css.lua",
         "line_manager_stats/gui/rows.lua",
         "line_manager_stats/gui/settings.css.lua",
         "line_manager_stats/gui/settings.lua",
         "line_manager_stats/gui/settings_window.lua",
+        "line_manager_stats/gui/text_width.lua",
         "line_manager_stats/gui/toolbar_icon@2x.tga",
         "line_manager_stats/gui/vehicle_data.lua"
     ]

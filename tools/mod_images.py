@@ -126,8 +126,8 @@ def title_card():
     bg = background()
     d = ImageDraw.Draw(bg)
     big = font("Bold", 124)
-    d.text((118, 190), "Line Manager", font=big, fill=(255, 255, 255))
-    d.text((118, 330), "Stats", font=big, fill=(255, 255, 255))
+    d.text((118, 190), "Line", font=big, fill=(255, 255, 255))
+    d.text((118, 330), "Insights", font=big, fill=(255, 255, 255))
     d.rectangle((122, 512, 252, 520), fill=YELLOW)
     text_block(d, 120, 570, "Cargo, vehicles and the 12-month balance for every line, and load, condition "
                "and age for every vehicle, all in the Line Manager.", font("Light", 44), SUB, 700)
@@ -165,12 +165,12 @@ def feature_card(kicker, title, body, panel, tiles):
 title = title_card()
 title.save(OUT + "/0.png", optimize=True)  # cover (mod grid)
 title.save(OUT + "/1.png", optimize=True)  # first gallery image
-feature_card("LINE MANAGER STATS", "Line Rows",
+feature_card("LINE INSIGHTS", "Line Rows",
              "What every line carries, how many vehicles it runs and what it earned over the last 12 months. "
              "Losses and lines with no vehicles are red. The balance is gray while a line is younger than a year.",
              line_list_tip, [(cargo_tile, "Cargo"), (count_tile, "Vehicles"), (money_tile, "12-Month Balance")]
              ).save(OUT + "/2.png", optimize=True)
-feature_card("LINE MANAGER STATS", "Vehicle Rows",
+feature_card("LINE INSIGHTS", "Vehicle Rows",
              "How full each vehicle is right now, its condition and its age. The age turns red once the "
              "vehicle's lifespan is reached.",
              line_and_vehicles, [(load_tile, "Load"), (cond_tile, "Condition"), (age_tile, "Age")]
