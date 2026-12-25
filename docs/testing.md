@@ -41,7 +41,7 @@ each run, look for lines starting with `[kesso247_line_manager_stats]` in
 
 - [ ] The button shows at the top of the screen with the three-row icon, next to the other mods' buttons, same size and fill
 - [ ] Its tooltip and the window's texts show in the game's language
-- [ ] The window has eight rows in two groups, each with Off and On and its tooltip; nothing is cut off at any font size
+- [ ] The window has eight rows in two groups, each with a help text under its name, Off and On, and its tooltip; nothing is cut off at any font size
 - [ ] Switching a column off and on with the Line Manager open: it goes and comes back within about 2 s
 - [ ] Switching all line columns off, then one back on: it shows again in the same rows
 - [ ] Close and reopen the window: the buttons show the switched values

@@ -42,6 +42,18 @@ local DESCRIPTIONS = {
 	age = function() return _("Vehicle rows: the vehicle's age, red once its lifespan is reached. Hover to see how much of the lifespan is used.") end,
 }
 
+-- The short help under each name in the settings window.
+local HELP = {
+	cargo = function() return _("Icons of the cargo the line carries. Passengers come first.") end,
+	vehicles = function() return _("The number of vehicles on the line. A line without vehicles shows a red 0.") end,
+	aging = function() return _("Turns the vehicle count orange when vehicles are past their lifespan. Needs Vehicle Count.") end,
+	balance = function() return _("The profit or loss of the line in the last 12 months. Red when negative.") end,
+	line_load = function() return _("The load of all vehicles on the line now, in percent of their capacity.") end,
+	load = function() return _("The load of the vehicle now, in percent of its capacity.") end,
+	condition = function() return _("The condition icon from the vehicle window.") end,
+	age = function() return _("The age of the vehicle. Red when the lifespan is reached.") end,
+}
+
 local ON, OFF = 1, 2
 local SAVE_VERSION = "1"
 
@@ -101,9 +113,10 @@ function settings.revision()
 	return revision
 end
 
---- The column's name and what it shows, in the game's language.
+--- The column's name, what it shows (in full, and in short), in the game's language.
 function settings.name(column) return NAMES[column]() end
 function settings.description(column) return DESCRIPTIONS[column]() end
+function settings.help(column) return HELP[column]() end
 
 --- Whether the columns can be switched in this game (they are in the Line Manager).
 function settings.available() return unavailable == nil end

@@ -76,9 +76,14 @@ describe("settings button and window", function()
 
 	it("shows Off and On per column, the value now chosen, with the column's help as tooltip", function()
 		mock.mod_params({ [MOD_ID] = { lms_vehicles = 2 } })
-		local list = buttons(content().render())
+		local node = content().render()
+		local list = buttons(node)
+		local shown_text = {}
+		for _i, t in ipairs(find(node, "TextView")) do shown_text[(t.text:gsub("\n", " "))] = true end
 		assert.equals(2 * #settings.COLUMNS, #list)
 		for i, column in ipairs(settings.COLUMNS) do
+			assert.is_true(shown_text[settings.name(column)])
+			assert.is_true(shown_text[settings.help(column)])
 			local off, on = list[2 * i - 1], list[2 * i]
 			assert.equals("Off", off.content.text)
 			assert.equals("On", on.content.text)
@@ -87,6 +92,21 @@ describe("settings button and window", function()
 			assert.equals(settings.description(column), off.meta.tooltip)
 			assert.equals(settings.description(column), on.meta.tooltip)
 		end
+	end)
+
+	it("breaks a help text without spaces into lines, and loses no character", function()
+		local long = ("車両数がオレンジ色になります。"):rep(4)
+		local help = settings.help
+		settings.help = function() return long end
+		local node = content().render()
+		settings.help = help
+		local found = false
+		for _i, t in ipairs(find(node, "TextView")) do
+			if t.text:gsub("\n", "") == long then
+				found = t.text:find("\n", 1, true) ~= nil and not t.text:find("\n。", 1, true)
+			end
+		end
+		assert.is_true(found)
 	end)
 
 	it("a click switches the column and draws the rows anew", function()

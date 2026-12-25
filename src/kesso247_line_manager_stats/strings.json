@@ -27,8 +27,16 @@
         "Line rows": "Line rows",
         "Vehicle rows": "Vehicle rows",
         "Line Manager Stats: choose the columns.": "Line Manager Stats: choose the columns.",
-        "Hover over a setting to see what it does.": "Hover over a setting to see what it does.",
-        "Changes are kept in this savegame.": "Changes are kept in this savegame."
+        "Changes are kept in this savegame.": "Changes are kept in this savegame.",
+        "Hover over a column for more details.": "Hover over a column for more details.",
+        "Icons of the cargo the line carries. Passengers come first.": "Icons of the cargo the line carries. Passengers come first.",
+        "The number of vehicles on the line. A line without vehicles shows a red 0.": "The number of vehicles on the line. A line without vehicles shows a red 0.",
+        "Turns the vehicle count orange when vehicles are past their lifespan. Needs Vehicle Count.": "Turns the vehicle count orange when vehicles are past their lifespan. Needs Vehicle Count.",
+        "The profit or loss of the line in the last 12 months. Red when negative.": "The profit or loss of the line in the last 12 months. Red when negative.",
+        "The load of all vehicles on the line now, in percent of their capacity.": "The load of all vehicles on the line now, in percent of their capacity.",
+        "The load of the vehicle now, in percent of its capacity.": "The load of the vehicle now, in percent of its capacity.",
+        "The condition icon from the vehicle window.": "The condition icon from the vehicle window.",
+        "The age of the vehicle. Red when the lifespan is reached.": "The age of the vehicle. Red when the lifespan is reached."
     },
     "de": {
         "Line is less than a month old": "Linie ist weniger als einen Monat alt",
@@ -58,8 +66,16 @@
         "Line rows": "Linienzeilen",
         "Vehicle rows": "Fahrzeugzeilen",
         "Line Manager Stats: choose the columns.": "Line Manager Stats: Spalten auswählen.",
-        "Hover over a setting to see what it does.": "Zeigen Sie auf eine Einstellung, um zu sehen, was sie bewirkt.",
-        "Changes are kept in this savegame.": "Änderungen bleiben in diesem Spielstand."
+        "Changes are kept in this savegame.": "Änderungen bleiben in diesem Spielstand.",
+        "Hover over a column for more details.": "Zeigen Sie auf eine Spalte, um mehr zu erfahren.",
+        "Icons of the cargo the line carries. Passengers come first.": "Symbole der Güter, die die Linie befördert. Passagiere zuerst.",
+        "The number of vehicles on the line. A line without vehicles shows a red 0.": "Die Anzahl der Fahrzeuge auf der Linie. Eine Linie ohne Fahrzeuge zeigt eine rote 0.",
+        "Turns the vehicle count orange when vehicles are past their lifespan. Needs Vehicle Count.": "Färbt die Fahrzeuganzahl orange, wenn Fahrzeuge ihre Lebensdauer erreicht haben. Benötigt „Fahrzeuganzahl“.",
+        "The profit or loss of the line in the last 12 months. Red when negative.": "Gewinn oder Verlust der Linie in den letzten 12 Monaten. Rot bei Verlust.",
+        "The load of all vehicles on the line now, in percent of their capacity.": "Die Auslastung aller Fahrzeuge der Linie jetzt, in Prozent ihrer Kapazität.",
+        "The load of the vehicle now, in percent of its capacity.": "Die Auslastung des Fahrzeugs jetzt, in Prozent seiner Kapazität.",
+        "The condition icon from the vehicle window.": "Das Zustandssymbol aus dem Fahrzeugfenster.",
+        "The age of the vehicle. Red when the lifespan is reached.": "Das Alter des Fahrzeugs. Rot, wenn die Lebensdauer erreicht ist."
     },
     "fr": {
         "Line is less than a month old": "La ligne a moins d'un mois",
@@ -89,8 +105,16 @@
         "Line rows": "Lignes",
         "Vehicle rows": "Véhicules",
         "Line Manager Stats: choose the columns.": "Line Manager Stats : choisir les colonnes.",
-        "Hover over a setting to see what it does.": "Survolez un réglage pour voir ce qu'il fait.",
-        "Changes are kept in this savegame.": "Les changements restent dans cette sauvegarde."
+        "Changes are kept in this savegame.": "Les changements restent dans cette sauvegarde.",
+        "Hover over a column for more details.": "Survolez une colonne pour plus de détails.",
+        "Icons of the cargo the line carries. Passengers come first.": "Icônes des marchandises transportées par la ligne. Les passagers passent en premier.",
+        "The number of vehicles on the line. A line without vehicles shows a red 0.": "Le nombre de véhicules de la ligne. Une ligne sans véhicule affiche un 0 rouge.",
+        "Turns the vehicle count orange when vehicles are past their lifespan. Needs Vehicle Count.": "Le nombre de véhicules devient orange quand des véhicules ont atteint leur durée de vie. Nécessite « Nombre de véhicules ».",
+        "The profit or loss of the line in the last 12 months. Red when negative.": "Bénéfice ou perte de la ligne sur les 12 derniers mois. Rouge en cas de perte.",
+        "The load of all vehicles on the line now, in percent of their capacity.": "Le chargement de tous les véhicules de la ligne maintenant, en pourcentage de leur capacité.",
+        "The load of the vehicle now, in percent of its capacity.": "Le chargement du véhicule maintenant, en pourcentage de sa capacité.",
+        "The condition icon from the vehicle window.": "L'icône d'état de la fenêtre du véhicule.",
+        "The age of the vehicle. Red when the lifespan is reached.": "L'âge du véhicule. Rouge quand la durée de vie est atteinte."
     },
     "it": {
         "Line is less than a month old": "La linea ha meno di un mese",
@@ -120,8 +144,16 @@
         "Line rows": "Righe delle linee",
         "Vehicle rows": "Righe dei veicoli",
         "Line Manager Stats: choose the columns.": "Line Manager Stats: scegli le colonne.",
-        "Hover over a setting to see what it does.": "Passare il mouse su un'impostazione per vedere cosa fa.",
-        "Changes are kept in this savegame.": "Le modifiche restano in questo salvataggio."
+        "Changes are kept in this savegame.": "Le modifiche restano in questo salvataggio.",
+        "Hover over a column for more details.": "Passare il mouse su una colonna per maggiori dettagli.",
+        "Icons of the cargo the line carries. Passengers come first.": "Icone delle merci trasportate dalla linea. I passeggeri vengono per primi.",
+        "The number of vehicles on the line. A line without vehicles shows a red 0.": "Il numero di veicoli della linea. Una linea senza veicoli mostra uno 0 rosso.",
+        "Turns the vehicle count orange when vehicles are past their lifespan. Needs Vehicle Count.": "Il numero di veicoli diventa arancione quando alcuni veicoli hanno raggiunto la vita utile. Richiede «Numero di veicoli».",
+        "The profit or loss of the line in the last 12 months. Red when negative.": "Utile o perdita della linea negli ultimi 12 mesi. Rosso se negativo.",
+        "The load of all vehicles on the line now, in percent of their capacity.": "Il carico di tutti i veicoli della linea ora, in percentuale della loro capacità.",
+        "The load of the vehicle now, in percent of its capacity.": "Il carico del veicolo ora, in percentuale della sua capacità.",
+        "The condition icon from the vehicle window.": "L'icona della condizione dalla finestra del veicolo.",
+        "The age of the vehicle. Red when the lifespan is reached.": "L'età del veicolo. Rosso quando è raggiunta la vita utile."
     },
     "es": {
         "Line is less than a month old": "La línea tiene menos de un mes",
@@ -151,8 +183,16 @@
         "Line rows": "Filas de líneas",
         "Vehicle rows": "Filas de vehículos",
         "Line Manager Stats: choose the columns.": "Line Manager Stats: elige las columnas.",
-        "Hover over a setting to see what it does.": "Pase el cursor sobre un ajuste para ver qué hace.",
-        "Changes are kept in this savegame.": "Los cambios se guardan en esta partida."
+        "Changes are kept in this savegame.": "Los cambios se guardan en esta partida.",
+        "Hover over a column for more details.": "Pase el cursor sobre una columna para ver más detalles.",
+        "Icons of the cargo the line carries. Passengers come first.": "Iconos de la carga que transporta la línea. Los pasajeros van primero.",
+        "The number of vehicles on the line. A line without vehicles shows a red 0.": "El número de vehículos de la línea. Una línea sin vehículos muestra un 0 rojo.",
+        "Turns the vehicle count orange when vehicles are past their lifespan. Needs Vehicle Count.": "El número de vehículos se muestra en naranja cuando hay vehículos que han alcanzado su vida útil. Necesita «Número de vehículos».",
+        "The profit or loss of the line in the last 12 months. Red when negative.": "Beneficio o pérdida de la línea en los últimos 12 meses. En rojo si es negativo.",
+        "The load of all vehicles on the line now, in percent of their capacity.": "La carga de todos los vehículos de la línea ahora, en porcentaje de su capacidad.",
+        "The load of the vehicle now, in percent of its capacity.": "La carga del vehículo ahora, en porcentaje de su capacidad.",
+        "The condition icon from the vehicle window.": "El icono de condición de la ventana del vehículo.",
+        "The age of the vehicle. Red when the lifespan is reached.": "La antigüedad del vehículo. En rojo cuando se alcanza su vida útil."
     },
     "nl": {
         "Line is less than a month old": "Lijn is minder dan een maand oud",
@@ -182,8 +222,16 @@
         "Line rows": "Lijnrijen",
         "Vehicle rows": "Voertuigrijen",
         "Line Manager Stats: choose the columns.": "Line Manager Stats: kies de kolommen.",
-        "Hover over a setting to see what it does.": "Beweeg de muis over een instelling om te zien wat die doet.",
-        "Changes are kept in this savegame.": "Wijzigingen blijven in dit opgeslagen spel."
+        "Changes are kept in this savegame.": "Wijzigingen blijven in dit opgeslagen spel.",
+        "Hover over a column for more details.": "Beweeg de muis over een kolom voor meer details.",
+        "Icons of the cargo the line carries. Passengers come first.": "Pictogrammen van de vracht die de lijn vervoert. Passagiers staan eerst.",
+        "The number of vehicles on the line. A line without vehicles shows a red 0.": "Het aantal voertuigen op de lijn. Een lijn zonder voertuigen toont een rode 0.",
+        "Turns the vehicle count orange when vehicles are past their lifespan. Needs Vehicle Count.": "Het aantal voertuigen wordt oranje als voertuigen hun levensduur hebben bereikt. Vereist «Aantal voertuigen».",
+        "The profit or loss of the line in the last 12 months. Red when negative.": "Winst of verlies van de lijn in de laatste 12 maanden. Rood bij verlies.",
+        "The load of all vehicles on the line now, in percent of their capacity.": "De lading van alle voertuigen van de lijn nu, in procent van hun capaciteit.",
+        "The load of the vehicle now, in percent of its capacity.": "De lading van het voertuig nu, in procent van de capaciteit.",
+        "The condition icon from the vehicle window.": "Het staatpictogram uit het voertuigvenster.",
+        "The age of the vehicle. Red when the lifespan is reached.": "De leeftijd van het voertuig. Rood zodra de levensduur is bereikt."
     },
     "ja": {
         "Line is less than a month old": "路線は開業から1か月未満です",
@@ -213,8 +261,16 @@
         "Line rows": "路線の行",
         "Vehicle rows": "車両の行",
         "Line Manager Stats: choose the columns.": "Line Manager Stats：表示する列を選びます。",
-        "Hover over a setting to see what it does.": "設定にカーソルを合わせると説明が表示されます。",
-        "Changes are kept in this savegame.": "変更はこのセーブデータに保存されます。"
+        "Changes are kept in this savegame.": "変更はこのセーブデータに保存されます。",
+        "Hover over a column for more details.": "列にカーソルを合わせると詳細が表示されます。",
+        "Icons of the cargo the line carries. Passengers come first.": "路線が運ぶ貨物のアイコン。旅客が先頭。",
+        "The number of vehicles on the line. A line without vehicles shows a red 0.": "路線の車両数。車両のない路線には赤い0が表示されます。",
+        "Turns the vehicle count orange when vehicles are past their lifespan. Needs Vehicle Count.": "耐用年数に達した車両があると、車両数がオレンジ色になります。「車両数」が必要です。",
+        "The profit or loss of the line in the last 12 months. Red when negative.": "直近12か月の路線の損益。マイナスは赤。",
+        "The load of all vehicles on the line now, in percent of their capacity.": "路線の全車両の現在の積載率(定員に対する割合)。",
+        "The load of the vehicle now, in percent of its capacity.": "現在の積載率(定員に対する割合)。",
+        "The condition icon from the vehicle window.": "車両ウィンドウと同じ状態アイコン。",
+        "The age of the vehicle. Red when the lifespan is reached.": "車両の経過年数。耐用年数に達すると赤。"
     },
     "ko": {
         "Line is less than a month old": "노선이 생긴 지 한 달이 안 됨",
@@ -244,8 +300,16 @@
         "Line rows": "노선 행",
         "Vehicle rows": "운송 수단 행",
         "Line Manager Stats: choose the columns.": "Line Manager Stats: 표시할 열을 선택합니다.",
-        "Hover over a setting to see what it does.": "설정에 마우스를 올리면 설명이 보입니다.",
-        "Changes are kept in this savegame.": "변경 사항은 이 저장 게임에 유지됩니다."
+        "Changes are kept in this savegame.": "변경 사항은 이 저장 게임에 유지됩니다.",
+        "Hover over a column for more details.": "열에 마우스를 올리면 자세한 설명이 보입니다.",
+        "Icons of the cargo the line carries. Passengers come first.": "노선이 운송하는 화물의 아이콘. 승객이 맨 앞.",
+        "The number of vehicles on the line. A line without vehicles shows a red 0.": "노선의 운송 수단 수. 운송 수단이 없는 노선에는 빨간색 0이 표시됩니다.",
+        "Turns the vehicle count orange when vehicles are past their lifespan. Needs Vehicle Count.": "수명에 도달한 운송 수단이 있으면 운송 수단 수가 주황색으로 표시됩니다. 「운송 수단 수」가 필요합니다.",
+        "The profit or loss of the line in the last 12 months. Red when negative.": "최근 12개월 노선의 손익. 손실이면 빨간색.",
+        "The load of all vehicles on the line now, in percent of their capacity.": "현재 노선의 모든 운송 수단의 적재율(용량 대비 %).",
+        "The load of the vehicle now, in percent of its capacity.": "현재 차량의 적재율(용량 대비 %).",
+        "The condition icon from the vehicle window.": "운송 수단 창과 같은 상태 아이콘.",
+        "The age of the vehicle. Red when the lifespan is reached.": "차량의 나이. 수명에 도달하면 빨간색."
     },
     "pl": {
         "Line is less than a month old": "Linia ma mniej niż miesiąc",
@@ -275,8 +339,16 @@
         "Line rows": "Wiersze linii",
         "Vehicle rows": "Wiersze pojazdów",
         "Line Manager Stats: choose the columns.": "Line Manager Stats: wybierz kolumny.",
-        "Hover over a setting to see what it does.": "Najedź na ustawienie, aby zobaczyć, co robi.",
-        "Changes are kept in this savegame.": "Zmiany pozostają w tym zapisie gry."
+        "Changes are kept in this savegame.": "Zmiany pozostają w tym zapisie gry.",
+        "Hover over a column for more details.": "Najedź na kolumnę, aby zobaczyć więcej szczegółów.",
+        "Icons of the cargo the line carries. Passengers come first.": "Ikony ładunków przewożonych przez linię. Pasażerowie są pierwsi.",
+        "The number of vehicles on the line. A line without vehicles shows a red 0.": "Liczba pojazdów na linii. Linia bez pojazdów pokazuje czerwone 0.",
+        "Turns the vehicle count orange when vehicles are past their lifespan. Needs Vehicle Count.": "Liczba pojazdów zmienia kolor na pomarańczowy, gdy są pojazdy, które osiągnęły swoją żywotność. Wymaga opcji „Liczba pojazdów”.",
+        "The profit or loss of the line in the last 12 months. Red when negative.": "Zysk lub strata linii w ostatnich 12 miesiącach. Czerwony przy stracie.",
+        "The load of all vehicles on the line now, in percent of their capacity.": "Obciążenie wszystkich pojazdów linii teraz, w procentach ich pojemności.",
+        "The load of the vehicle now, in percent of its capacity.": "Obciążenie pojazdu teraz, w procentach jego pojemności.",
+        "The condition icon from the vehicle window.": "Ikona stanu technicznego z okna pojazdu.",
+        "The age of the vehicle. Red when the lifespan is reached.": "Wiek pojazdu. Czerwony po osiągnięciu żywotności."
     },
     "pt_BR": {
         "Line is less than a month old": "A linha tem menos de um mês",
@@ -306,8 +378,16 @@
         "Line rows": "Lista de linhas",
         "Vehicle rows": "Lista de veículos",
         "Line Manager Stats: choose the columns.": "Line Manager Stats: escolha as colunas.",
-        "Hover over a setting to see what it does.": "Passe o cursor sobre uma opção para ver o que ela faz.",
-        "Changes are kept in this savegame.": "As mudanças ficam neste jogo salvo."
+        "Changes are kept in this savegame.": "As mudanças ficam neste jogo salvo.",
+        "Hover over a column for more details.": "Passe o cursor sobre uma coluna para ver mais detalhes.",
+        "Icons of the cargo the line carries. Passengers come first.": "Ícones da carga que a linha transporta. Passageiros vêm primeiro.",
+        "The number of vehicles on the line. A line without vehicles shows a red 0.": "O número de veículos da linha. Uma linha sem veículos mostra um 0 vermelho.",
+        "Turns the vehicle count orange when vehicles are past their lifespan. Needs Vehicle Count.": "O número de veículos fica laranja quando há veículos que atingiram a vida útil. Requer «Número de veículos».",
+        "The profit or loss of the line in the last 12 months. Red when negative.": "Lucro ou prejuízo da linha nos últimos 12 meses. Vermelho se negativo.",
+        "The load of all vehicles on the line now, in percent of their capacity.": "A carga de todos os veículos da linha agora, em porcentagem da capacidade.",
+        "The load of the vehicle now, in percent of its capacity.": "A carga do veículo agora, em porcentagem da capacidade.",
+        "The condition icon from the vehicle window.": "O ícone de condição da janela do veículo.",
+        "The age of the vehicle. Red when the lifespan is reached.": "A idade do veículo. Vermelho quando a vida útil é atingida."
     },
     "ru": {
         "Line is less than a month old": "Возраст маршрута: меньше месяца",
@@ -337,8 +417,16 @@
         "Line rows": "Строки маршрутов",
         "Vehicle rows": "Строки транспорта",
         "Line Manager Stats: choose the columns.": "Line Manager Stats: выбор столбцов.",
-        "Hover over a setting to see what it does.": "Наведите курсор на настройку, чтобы увидеть, что она делает.",
-        "Changes are kept in this savegame.": "Изменения остаются в этом сохранении."
+        "Changes are kept in this savegame.": "Изменения остаются в этом сохранении.",
+        "Hover over a column for more details.": "Наведите курсор на столбец, чтобы узнать подробности.",
+        "Icons of the cargo the line carries. Passengers come first.": "Значки грузов, которые перевозит линия. Пассажиры идут первыми.",
+        "The number of vehicles on the line. A line without vehicles shows a red 0.": "Количество транспорта на маршруте. У маршрута без транспорта отображается красный 0.",
+        "Turns the vehicle count orange when vehicles are past their lifespan. Needs Vehicle Count.": "Количество транспорта становится оранжевым, когда у части транспорта достигнут срок службы. Требуется «Количество транспорта».",
+        "The profit or loss of the line in the last 12 months. Red when negative.": "Прибыль или убыток линии за последние 12 месяцев. Красный при убытке.",
+        "The load of all vehicles on the line now, in percent of their capacity.": "Текущая загрузка всего транспорта маршрута в процентах от его вместимости.",
+        "The load of the vehicle now, in percent of its capacity.": "Текущая загрузка транспорта в процентах от его вместимости.",
+        "The condition icon from the vehicle window.": "Значок состояния из окна транспортного средства.",
+        "The age of the vehicle. Red when the lifespan is reached.": "Возраст транспорта. Красный, когда достигнут срок службы."
     },
     "zh_CN": {
         "Line is less than a month old": "线路开通不足一个月",
@@ -368,8 +456,16 @@
         "Line rows": "线路行",
         "Vehicle rows": "载具行",
         "Line Manager Stats: choose the columns.": "Line Manager Stats：选择要显示的列。",
-        "Hover over a setting to see what it does.": "将鼠标悬停在设置上，可查看其作用。",
-        "Changes are kept in this savegame.": "更改保存在此存档中。"
+        "Changes are kept in this savegame.": "更改保存在此存档中。",
+        "Hover over a column for more details.": "将鼠标悬停在列名上，可查看更多详情。",
+        "Icons of the cargo the line carries. Passengers come first.": "线路运载的货物图标。乘客排在最前。",
+        "The number of vehicles on the line. A line without vehicles shows a red 0.": "该线路上的载具数量。没有载具的线路显示红色的 0。",
+        "Turns the vehicle count orange when vehicles are past their lifespan. Needs Vehicle Count.": "有载具达到使用寿命时，载具数量显示橙色。需要开启“载具数量”。",
+        "The profit or loss of the line in the last 12 months. Red when negative.": "线路在过去 12 个月的盈亏。亏损时显示红色。",
+        "The load of all vehicles on the line now, in percent of their capacity.": "线路上所有载具当前的装载率，占其总容量的百分比。",
+        "The load of the vehicle now, in percent of its capacity.": "载具当前的装载率，占其容量的百分比。",
+        "The condition icon from the vehicle window.": "载具窗口中的状况图标。",
+        "The age of the vehicle. Red when the lifespan is reached.": "载具的年龄。达到使用寿命后显示红色。"
     },
     "zh_TW": {
         "Line is less than a month old": "路線開通未滿一個月",
@@ -399,7 +495,15 @@
         "Line rows": "路線列",
         "Vehicle rows": "車輛列",
         "Line Manager Stats: choose the columns.": "Line Manager Stats：選擇要顯示的欄位。",
-        "Hover over a setting to see what it does.": "將滑鼠移到設定上，可查看其作用。",
-        "Changes are kept in this savegame.": "變更保存在此存檔中。"
+        "Changes are kept in this savegame.": "變更保存在此存檔中。",
+        "Hover over a column for more details.": "將滑鼠移到欄位名稱上，可查看更多詳情。",
+        "Icons of the cargo the line carries. Passengers come first.": "路線運載的貨物圖示。乘客排在最前。",
+        "The number of vehicles on the line. A line without vehicles shows a red 0.": "該路線上的車輛數量。沒有車輛的路線顯示紅色的 0。",
+        "Turns the vehicle count orange when vehicles are past their lifespan. Needs Vehicle Count.": "有車輛達到使用壽命時，車輛數量顯示橙色。需要開啟「車輛數量」。",
+        "The profit or loss of the line in the last 12 months. Red when negative.": "路線在近 12 個月的損益。虧損時顯示紅色。",
+        "The load of all vehicles on the line now, in percent of their capacity.": "路線上所有車輛目前的裝載率，占其總容量的百分比。",
+        "The load of the vehicle now, in percent of its capacity.": "載具目前的裝載率，占其容量的百分比。",
+        "The condition icon from the vehicle window.": "車輛視窗中的狀態圖示。",
+        "The age of the vehicle. Red when the lifespan is reached.": "載具的年齡。達到使用壽命後顯示紅色。"
     }
 }

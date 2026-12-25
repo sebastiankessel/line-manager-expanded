@@ -1,6 +1,7 @@
 --- The settings window, opened with the button at the top of the screen (button.script.lua): the
 -- columns in two groups, a row for each with Off and On buttons, as in Easy Platform Choices. A click
--- applies at once; settings.lua keeps it in the save. What a column shows is in its row's tooltip.
+-- applies at once; settings.lua keeps it in the save. What a column shows is under its name, with more
+-- in the row's tooltip.
 --
 -- What the game does with sizes and alignment (learned in Line Name Studio): a layout ignores a size
 -- and a padding, a Component keeps them; an inline style has no gravity, so layouts carry classes
@@ -29,13 +30,14 @@ local BUTTON_EXTRA = 16 -- a button is this much wider than the width it is give
 local BUTTON_GAP = 4
 local MIN_BUTTON = 116 -- a button's whole width
 local LABEL_GAP = 24
+local MIN_LABEL = 320 -- room for the help under the name
 
-local function text(value, color, tooltip, width)
+local function text(value, color, tooltip, width, class)
 	local style = { color = color }
 	if width then style.size, style.maxSize = { width, -1 }, { width, -1 } end
 	return builtin.TextView{
 		text = value,
-		meta = { class = "font-scale-body", styleSheet = styleutil.makeStyle(style), tooltip = tooltip },
+		meta = { class = class or "font-scale-body", styleSheet = styleutil.makeStyle(style), tooltip = tooltip },
 	}
 end
 
@@ -54,12 +56,32 @@ local function width_of(value)
 	return math.ceil(width)
 end
 
---- Splits a text into lines about `width` wide (TextViews don't wrap). Breaks at spaces, so a
--- language without them stays on one line.
+-- marks that never start a line
+local CLOSING = { ["。"] = true, ["、"] = true, ["，"] = true, ["」"] = true, ["”"] = true, [")"] = true, ["）"] = true }
+
+--- Splits a text into lines about `width` wide (TextViews don't wrap). Breaks at spaces, and inside
+-- a word that is wider than a line (Chinese and Japanese have no spaces).
 local function wrap(value, width)
-	local lines, line = {}, ""
+	local pieces = {}
 	for word in value:gmatch("%S+") do
-		local longer = line == "" and word or line .. " " .. word
+		if width_of(word) <= width then
+			pieces[#pieces + 1] = { word, " " }
+		else
+			local joint = " "
+			for char in word:gmatch("[^\128-\191][\128-\191]*") do
+				if CLOSING[char] and joint == "" then
+					pieces[#pieces][1] = pieces[#pieces][1] .. char
+				else
+					pieces[#pieces + 1] = { char, joint }
+				end
+				joint = ""
+			end
+		end
+	end
+	local lines, line = {}, ""
+	for _i, piece in ipairs(pieces) do
+		local word = piece[1]
+		local longer = line == "" and word or line .. piece[2] .. word
 		if line ~= "" and width_of(longer) > width then
 			lines[#lines + 1] = line
 			line = word
@@ -73,7 +95,7 @@ end
 
 --- The widths every row uses in the game's language.
 local function measure()
-	local label, button = 0, MIN_BUTTON
+	local label, button = MIN_LABEL, MIN_BUTTON
 	for _i, column in ipairs(settings.COLUMNS) do label = math.max(label, width_of(settings.name(column))) end
 	for _i, value in ipairs({ _("Off"), _("On") }) do button = math.max(button, width_of(value) + 20) end
 	return { label = label, button = button, row = label + LABEL_GAP + 2 * button + BUTTON_GAP }
@@ -116,7 +138,10 @@ local function row(column, widths, changed)
 		orientation = builtin.type.Orientation.Horizontal,
 		meta = { class = "lms-set-row" },
 		children = {
-			text(settings.name(column), WHITE, tooltip, widths.label),
+			vertical({
+				text(settings.name(column), WHITE, tooltip, widths.label),
+				text(wrap(settings.help(column), widths.label), MUTED, tooltip, widths.label, "font-scale-small"),
+			}),
 			gap(LABEL_GAP, 1),
 			value_button(column, false, _("Off"), tooltip, width, changed),
 			gap(BUTTON_GAP, 1),
@@ -130,7 +155,7 @@ local Content = react.RegisterRecipe("LmsSettingsContent", function()
 	local ok, node = pcall(function()
 		local widths = measure()
 		local function changed() drawn:set(drawn:old() + 1) end
-		local rows = { text(wrap(_("Hover over a setting to see what it does."), widths.row), MUTED) }
+		local rows = { text(wrap(_("Hover over a column for more details."), widths.row), MUTED) }
 		if settings.available() then
 			rows[#rows + 1] = text(wrap(_("Changes are kept in this savegame."), widths.row), MUTED)
 		else
