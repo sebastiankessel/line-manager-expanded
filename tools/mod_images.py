@@ -3,32 +3,32 @@
 card, 2.png line rows, 3.png vehicle rows.
 Dev only, not shipped. Needs Pillow.
 
-Usage: python3 tools/mod_images.py <assets dir> <output dir>
-The cover gets the Kesso247 logo (bottom-left, 24 px in) from <assets dir>/logo/kesso247-logo@2x.png,
-else from ~/Development/kesso247-brand/logo/.
-<assets dir> holds src/lines.png and src/vehicles.png (⌘⇧3 screenshots, 5120x2880, of the Line Manager:
-a hovered young line's balance tooltip, and a selected line with its vehicle list) and fonts/Lato-*.ttf
-(from the game's base/content/locale.zip, Lato2OFL). Crop coordinates are those of the 2026-11-29 shots;
-new screenshots need new coordinates (see docs/screenshots.md).
+Usage: python3 tools/mod_images.py <fonts dir> <output dir>
+<fonts dir> holds Lato-Light.ttf, Lato-Regular.ttf and Lato-Bold.ttf (Lato 2, as in the game's
+base/content/locale.zip). The screenshots are in assets/screenshots/ (see docs/screenshots.md); all
+coordinates here are pixels in those files, so new screenshots need new coordinates.
+The cover gets the Kesso247 logo (bottom-left, 24 px in) from ~/Development/kesso247-brand/logo/, or, where
+that is missing, the same pixels from the cover that is in _metadata/ now.
 """
 import sys, os
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
-S = sys.argv[1]
+FONTS = sys.argv[1]
 OUT = sys.argv[2]
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SHOTS = os.path.join(ROOT, "assets/screenshots")
 W, H = 1920, 1080
-K = 3.2  # preview (1600x900) coordinates -> 5120x2880 screenshot
-LINES = Image.open(S + "/src/lines.png").convert("RGB")
-VEHICLES = Image.open(S + "/src/vehicles.png").convert("RGB")
+LINES, TOOLTIP, VEHICLES = (Image.open(os.path.join(SHOTS, n + ".png")).convert("RGB")
+                            for n in ("lines", "tooltip", "vehicles"))
 UI_BG = (33, 38, 46)
 YELLOW = (240, 184, 64)
 SUB = (214, 226, 242)
 
 def font(name, size):
-    return ImageFont.truetype(S + "/fonts/Lato-" + name + ".ttf", size)
+    return ImageFont.truetype(FONTS + "/Lato-" + name + ".ttf", size)
 
 def crop(img, x0, y0, x1, y1):
-    return img.crop((int(x0 * K), int(y0 * K), int(x1 * K), int(y1 * K)))
+    return img.crop((x0, y0, x1, y1))
 
 def background():
     top, bottom = (38, 82, 138), (84, 138, 196)
@@ -85,35 +85,33 @@ def caption(draw, cx, y, text, fnt=None):
     fnt = fnt or font("Regular", 36)
     draw.text((cx - draw.textlength(text, font=fnt) / 2, y), text, font=fnt, fill=(255, 255, 255))
 
-# crops (preview coordinates of the 1600x900 previews)
-line_list = crop(VEHICLES, 66, 132, 480, 266)            # five lines and the depot
-line_list_tip = crop(LINES, 66, 132, 612, 284)           # with Line 5's balance tooltip
-line_and_vehicles = crop(VEHICLES, 66, 176, 480, 384)    # selected line row down to its vehicles
+line_list = crop(LINES, 14, 18, 1720, 522)                # the seven lines, without the empty right end
+line_list_tip = crop(TOOLTIP, 0, 10, 1064, 514)          # the columns, with a triangle's tooltip
+line_and_vehicles = crop(VEHICLES, 0, 222, 2076, 800)    # selected line row down to its vehicles
 
 def spotlight(img, region, keep):
-    """`region` of `img` with every part but the x-ranges in `keep` dimmed (preview coordinates)."""
+    """`region` of `img` with every part but the x-ranges in `keep` dimmed."""
     x0, y0, x1, y1 = region
     base = crop(img, x0, y0, x1, y1).convert("RGBA")
     alpha = Image.new("L", base.size, 170)  # how strongly the rest is dimmed
     ad = ImageDraw.Draw(alpha)
     for (a, b) in keep:
-        ad.rectangle((int((a - x0) * K), 0, int((b - x0) * K), base.height), fill=0)
+        ad.rectangle((a - x0, 0, b - x0 - 1, base.height), fill=0)
     veil = Image.new("RGBA", base.size, UI_BG + (0,))
     veil.putalpha(alpha)
     return Image.alpha_composite(base, veil).convert("RGB")
 
-# Lines 3 to 5 (rows that line up), cargo | vehicles | balance
-LINE_ROWS = (240, 178, 394, 245)
-cargo_tile = spotlight(LINES, LINE_ROWS, [(250, 300)])
-count_tile = spotlight(LINES, LINE_ROWS, [(300, 330)])
-money_tile = spotlight(LINES, LINE_ROWS, [(330, 394)])
-line_tile = spotlight(LINES, LINE_ROWS, [(240, 394)])
+# the last three lines: health, cargo and vehicles | balance, trend and load
+LEFT, RIGHT = (1035, 306, 1285, 522), (1300, 306, 1655, 522)
+health_tile = spotlight(LINES, LEFT, [(1035, 1105)])
+money_tile = spotlight(LINES, RIGHT, [(1300, 1470)])
+trend_tile = spotlight(LINES, RIGHT, [(1470, 1535)])
 # the two vehicle rows, load | condition | age
-VEHICLE_ROWS = (292, 338, 416, 380)
-load_tile = spotlight(VEHICLES, VEHICLE_ROWS, [(292, 346)])
-cond_tile = spotlight(VEHICLES, VEHICLE_ROWS, [(346, 366)])
-age_tile = spotlight(VEHICLES, VEHICLE_ROWS, [(366, 416)])
-vehicle_tile = spotlight(VEHICLES, VEHICLE_ROWS, [(292, 416)])
+VEHICLE_ROWS = (1345, 656, 1728, 792)
+load_tile = spotlight(VEHICLES, VEHICLE_ROWS, [(1345, 1435)])
+cond_tile = spotlight(VEHICLES, VEHICLE_ROWS, [(1435, 1503)])
+age_tile = spotlight(VEHICLES, VEHICLE_ROWS, [(1503, 1728)])
+vehicle_tile = crop(VEHICLES, *VEHICLE_ROWS)
 
 def tiles_row(bg, d, tiles, y):
     tw, th, gap = 290, 190, 25
@@ -129,21 +127,23 @@ def title_card():
     d.text((118, 190), "Line", font=big, fill=(255, 255, 255))
     d.text((118, 330), "Insights", font=big, fill=(255, 255, 255))
     d.rectangle((122, 512, 252, 520), fill=YELLOW)
-    text_block(d, 120, 570, "Cargo, vehicles and the 12-month balance for every line, and load, condition "
-               "and age for every vehicle, all in the Line Manager.", font("Light", 44), SUB, 700)
+    text_block(d, 120, 570, "See which lines lose money, run old vehicles or leave passengers waiting, and how full, worn "
+               "and old every vehicle is, all in the Line Manager.", font("Light", 44), SUB, 700)
     paste_card(bg, line_list, 940, 110, w=920)
-    tiles_row(bg, d, [(line_tile, "Line Stats"), (money_tile, "12-Month Balance"), (vehicle_tile, "Vehicle Stats")], 520)
+    tiles_row(bg, d, [(health_tile, "Line Health"), (trend_tile, "Balance Trend"), (vehicle_tile, "Vehicle Stats")], 520)
     add_logo(bg)
     return bg
 
 def add_logo(bg):
     """Kesso247 lion chip, bottom-left, 24 px from the edges (kesso247-brand README)."""
-    path = S + "/logo/kesso247-logo@2x.png"
-    if not os.path.exists(path):
-        path = os.path.expanduser("~/Development/kesso247-brand/logo/kesso247-logo@2x.png")
-    logo = Image.open(path).convert("RGBA")
-    logo = logo.resize((220, 84), Image.LANCZOS)
-    bg.paste(logo, (24, H - 24 - 84), logo)
+    box = (24, H - 24 - 84, 24 + 220, H - 24)
+    path = os.path.expanduser("~/Development/kesso247-brand/logo/kesso247-logo@2x.png")
+    if os.path.exists(path):
+        logo = Image.open(path).convert("RGBA").resize((220, 84), Image.LANCZOS)
+        bg.paste(logo, box[:2], logo)
+    else:  # the background behind it is the same
+        cover = os.path.join(ROOT, "src/kesso247_line_manager_stats/_metadata/0.png")
+        bg.paste(Image.open(cover).convert("RGB").crop(box), box[:2])
 
 def feature_card(kicker, title, body, panel, tiles):
     bg = background()
@@ -166,9 +166,9 @@ title = title_card()
 title.save(OUT + "/0.png", optimize=True)  # cover (mod grid)
 title.save(OUT + "/1.png", optimize=True)  # first gallery image
 feature_card("LINE INSIGHTS", "Line Rows",
-             "What every line carries, how many vehicles it runs and what it earned over the last 12 months. "
-             "Losses and lines with no vehicles are red. The balance is gray while a line is younger than a year.",
-             line_list_tip, [(cargo_tile, "Cargo"), (count_tile, "Vehicles"), (money_tile, "12-Month Balance")]
+             "A triangle marks a line that needs attention, and its tooltip says why. Beside it: cargo, vehicles, "
+             "12-month balance, trend, load and the number of passengers waiting.",
+             line_list_tip, [(health_tile, "Line Health"), (money_tile, "12-Month Balance"), (trend_tile, "Balance Trend")]
              ).save(OUT + "/2.png", optimize=True)
 feature_card("LINE INSIGHTS", "Vehicle Rows",
              "How full each vehicle is right now, its condition and its age. The age turns red once the "
