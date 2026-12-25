@@ -25,6 +25,7 @@
         "line_manager_stats/gui/trend_down@2x.tga",
         "line_manager_stats/gui/trend_steady@2x.tga",
         "line_manager_stats/gui/trend_up@2x.tga",
-        "line_manager_stats/gui/vehicle_data.lua"
+        "line_manager_stats/gui/vehicle_data.lua",
+        "line_manager_stats/gui/waiting@2x.tga"
     ]
 }

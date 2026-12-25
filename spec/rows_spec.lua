@@ -11,7 +11,7 @@ end
 local function classes(node) return (node.meta and node.meta.class) or "" end
 
 -- the columns of version 2.0, which `render` returns by name, apart from the others
-local NAMED = { ["lms-health"] = "health", ["lms-trend"] = "trend", ["font-scale-body, lms-waiting"] = "waiting" }
+local NAMED = { ["lms-health"] = "health", ["lms-trend"] = "trend", ["lms-queue"] = "queue", ["font-scale-body, lms-waiting"] = "waiting" }
 
 --- Renders the replacement for `params`; returns its node, the row info's columns (or nil), the
 -- original's node and the health, trend and waiting columns by name.
@@ -297,7 +297,7 @@ describe("rows", function()
 	it("keeps the empty cells of a healthy line without history, so the columns line up", function()
 		line(10, { vehicles = 2, balance = 5, cargo = {}, oldest = 0 })
 		local _n, _i, _o, named = render({ entity = 10 })
-		for _j, name in ipairs({ "health", "trend" }) do
+		for _j, name in ipairs({ "health", "trend", "queue" }) do
 			local icon = named[name].layout.children[1]
 			assert.is_truthy(classes(icon):find("lms-none", 1, true))
 			assert.is_nil(icon.meta.tooltip)
@@ -314,6 +314,9 @@ describe("rows", function()
 		assert.is_truthy(classes(arrow):find("lms-down", 1, true))
 		assert.equals("Profit or loss in the last 12 months: $50\nProfit or loss in the 12 months before: $100", arrow.meta.tooltip)
 		assert.equals("38", named.waiting.text)
+		local icon = named.queue.layout.children[1]
+		assert.is_truthy(icon.path:find("/waiting.tga", 1, true))
+		assert.equals(named.waiting.meta.tooltip, icon.meta.tooltip)
 	end)
 
 	describe("beside SJ Line Manager UI", function()
@@ -358,7 +361,7 @@ describe("rows", function()
 		line(10, { vehicles = 2, balance = 5, cargo = {}, oldest = 0 })
 		local _i, rendered = fake.render_node(render({ entity = 10 }).children[1])
 		assert.equals("lms-health", classes(rendered.children[1]))
-		assert.equals(7, #rendered.children)
+		assert.equals(8, #rendered.children)
 	end)
 
 	it("reads the costly figures only for the columns that need them", function()

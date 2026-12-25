@@ -185,8 +185,11 @@ local function render_line(r)
 	end
 	if settings.enabled("waiting") then
 		-- blank for a line without passengers, or with a broken stop
+		local tooltip = d.waiting and _("Passengers waiting for this line now") or nil
+		children[#children + 1] = d.waiting and icon_cell("lms-queue", "waiting.tga", "lms-queue-icon, lms-grey", tooltip)
+			or icon_cell("lms-queue")
 		children[#children + 1] = text(d.waiting and string.format("%.0f", d.waiting) or "",
-			"font-scale-body, lms-waiting", d.waiting and _("Passengers waiting for this line now") or nil)
+			"font-scale-body, lms-waiting", tooltip)
 	end
 	return horizontal(children, "lms-info")
 end

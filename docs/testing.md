@@ -21,7 +21,7 @@ each run, look for lines starting with `[kesso247_line_manager_stats]` in
 - [ ] Vehicle count orange when vehicles are past their lifespan; the tooltip count matches the red ages in the vehicle rows
 - [ ] Line Manager as smooth as before with many vehicles per line (Line load reads every vehicle)
 
-- [ ] Without SJ Line Manager UI, the Line Manager is 280 wider (names of about 50 letters show in full at medium text), also with long line names: line list, vehicle list and line details all fill it, nothing is cut off or doubled, at small, medium and large font
+- [ ] Without SJ Line Manager UI, the Line Manager is 302 wider (names of about 50 letters show in full at medium text), also with long line names: line list, vehicle list and line details all fill it, nothing is cut off or doubled, at small, medium and large font
 - [ ] All seven columns, a problem icon and the four hover buttons fit in one line row
 - [ ] Line health: no triangle on a good line; red on a line without vehicles and on one with a loss; the tooltip gives the reasons
 - [x] Line health: orange when half of the vehicles are past their lifespan

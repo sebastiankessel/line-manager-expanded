@@ -51,7 +51,7 @@ the window greys the buttons out and says why.
 
 ## Layout
 
-The Line Manager is 280 wider than the game's, to make room for the columns and the line names.
+The Line Manager is 302 wider than the game's, to make room for the columns and the line names.
 So the columns line up, line names in the Line Manager get a fixed width and long names are cut
 short. In the vehicle list, the vehicle picture gets a fixed width and a long train scrolls inside
 it. These layout changes stay even with every column switched off, and when another Line
