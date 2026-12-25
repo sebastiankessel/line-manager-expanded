@@ -41,13 +41,13 @@ each run, look for lines starting with `[kesso247_line_manager_stats]` in
 
 - [ ] The button shows at the top of the screen with the three-row icon, next to the other mods' buttons, same size and fill
 - [ ] Its tooltip and the window's texts show in the game's language
-- [ ] The window has eight check boxes in two groups, each with its tooltip; nothing is cut off at any font size
+- [ ] The window has eight rows in two groups, each with Off and On and its tooltip; nothing is cut off at any font size
 - [ ] Switching a column off and on with the Line Manager open: it goes and comes back within about 2 s
 - [ ] Switching all line columns off, then one back on: it shows again in the same rows
-- [ ] Close and reopen the window: the check boxes show the switched values
+- [ ] Close and reopen the window: the buttons show the switched values
 - [ ] Save, load the save again: the switched values hold; another save keeps the mod list's settings
 - [ ] A save with columns switched in Mod Settings (revision 14 or older): the values hold
-- [ ] UI Overhaul above this mod: the check boxes are greyed out with the reason
+- [ ] UI Overhaul above this mod: the buttons are greyed out with the reason
 - [ ] With Mod Settings in the game: its window no longer lists this mod; no errors in the log
 
 ## General

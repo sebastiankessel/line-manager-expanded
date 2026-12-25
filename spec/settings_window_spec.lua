@@ -20,7 +20,7 @@ describe("settings button and window", function()
 		fake.react.RegisterPluginRecipe = function(_point, name, body) return fake.react.RegisterRecipe(name, body) end
 		fake.react.RegisterWrapperRecipe = function(name, _base, body) return fake.react.RegisterRecipe(name, body) end
 		builtin = { type = { Orientation = { Horizontal = 0, Vertical = 1 }, ImageViewScaling = { AutoFit = 0 } } }
-		for _i, kind in ipairs({ "BoxLayout", "Button", "CheckBox", "Component", "ImageView", "TextView", "Window" }) do
+		for _i, kind in ipairs({ "BoxLayout", "Button", "Component", "ImageView", "TextView", "Window" }) do
 			builtin[kind] = function(props) props.kind = kind return props end
 		end
 		api.type.Vec4f = { new = function(...) return { ... } end }
@@ -46,15 +46,16 @@ describe("settings button and window", function()
 		return fake.mount(fake.recipe("LmsSettingsContent"))
 	end
 
-	it("the button has the icon and opens one window", function()
+	it("the button has the icon, opens the window and closes it again", function()
 		load_mod("button.script")
 		local node = fake.mount(fake.recipe("LmsSettingsButton")).render()
 		local button = find(node, "Button")[1]
 		assert.equals("lms-toolbar", button.meta.class)
 		assert.equals(MOD_ID .. "::/line_manager_stats/gui/toolbar_icon.tga", button.content.path)
 		button.onClick()
-		button.onClick()
 		assert.equals(1, #shown)
+		button.onClick()
+		assert.equals(0, #shown)
 		assert.equals(0, #LOG)
 	end)
 
@@ -70,33 +71,36 @@ describe("settings button and window", function()
 		assert.equals("cargo=2;age=2", mock.state.gui_save[MOD_ID].switches)
 	end)
 
-	it("shows a box per column, checked as the column is now", function()
+	--- The rows' buttons: Off and On of each column, in order.
+	local function buttons(node) return find(node, "Button") end
+
+	it("shows Off and On per column, the value now chosen, with the column's help as tooltip", function()
 		mock.mod_params({ [MOD_ID] = { lms_vehicles = 2 } })
-		local node = content().render()
-		local boxes = find(node, "CheckBox")
-		local shown_text = {}
-		for _i, t in ipairs(find(node, "TextView")) do shown_text[(t.text:gsub("\n", " "))] = true end
-		assert.equals(#settings.COLUMNS, #boxes)
+		local list = buttons(content().render())
+		assert.equals(2 * #settings.COLUMNS, #list)
 		for i, column in ipairs(settings.COLUMNS) do
-			assert.equals(settings.name(column), boxes[i].label)
-			assert.is_true(shown_text[settings.help(column)])
-			assert.equals(column == "vehicles" and 0 or 1, boxes[i].value)
+			local off, on = list[2 * i - 1], list[2 * i]
+			assert.equals("Off", off.content.text)
+			assert.equals("On", on.content.text)
+			assert.equals(column == "vehicles" and "lms-set-on" or "lms-set", off.meta.class)
+			assert.equals(column == "vehicles" and "lms-set" or "lms-set-on", on.meta.class)
+			assert.equals(settings.description(column), off.meta.tooltip)
+			assert.equals(settings.description(column), on.meta.tooltip)
 		end
 	end)
 
-	it("a box switches its column and is drawn anew", function()
+	it("a click switches the column and draws the rows anew", function()
 		local instance = content()
-		find(instance.render(), "CheckBox")[1].onValueChange(0)
+		buttons(instance.render())[1].onClick()
 		assert.is_false(settings.enabled("cargo"))
 		assert.is_true(instance.dirty)
-		assert.equals(0, find(instance.render(), "CheckBox")[1].value)
+		assert.equals("lms-set-on", buttons(instance.render())[1].meta.class)
 	end)
 
-	it("greys the boxes out and gives the reason when the columns can't be switched", function()
+	it("greys the buttons out and gives the reason when the columns can't be switched", function()
 		settings.disable(function() return "why" end)
 		local node = content().render()
-		for _i, box in ipairs(find(node, "CheckBox")) do assert.is_false(box.meta.enabled) end
-		local texts = find(node, "TextView")
-		assert.equals("why", texts[#texts].text)
+		for _i, button in ipairs(buttons(node)) do assert.is_false(button.meta.enabled) end
+		assert.equals("why", find(node, "TextView")[2].text)
 	end)
 end)

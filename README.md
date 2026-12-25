@@ -26,7 +26,7 @@ The game's own problem icons stay where they are, after the new columns.
 
 ## Settings
 
-The Line Manager Stats button at the top of the screen (three rows) opens a window with one check box
+The Line Manager Stats button at the top of the screen (three rows) opens a window with Off and On
 per column, so you can switch columns on and off while you play. A change shows within two seconds and
 is kept in the savegame. All are on by default. Hover over a setting's name for what it shows.
 
@@ -36,7 +36,7 @@ is kept in the savegame. All are on by default. Hover over a setting's name for 
 
 The gear next to the mod in the mod list has the same settings. They apply to every column you haven't
 changed in the window. When another Line Manager mod's rows are used (it comes first in the mod list),
-the window greys the check boxes out and says why.
+the window greys the buttons out and says why.
 
 ## Layout
 
