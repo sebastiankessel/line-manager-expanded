@@ -26,22 +26,17 @@ The game's own problem icons stay where they are, after the new columns.
 
 ## Settings
 
-Each column has its own On/Off switch: the gear next to the mod in the mod list, also when loading a
-savegame. All are on by default. Hover over a setting's name for what it shows.
+The Line Manager Stats button at the top of the screen (three rows) opens a window with one check box
+per column, so you can switch columns on and off while you play. A change shows within two seconds and
+is kept in the savegame. All are on by default. Hover over a setting's name for what it shows.
 
 - **Cargo Icons**, **Vehicle Count**, **12-Month Balance**, **Line Load**: the line-row columns
 - **Aging Vehicles**: the orange vehicle count (needs Vehicle Count)
 - **Vehicle Load**, **Vehicle Condition**, **Vehicle Age**: the vehicle-row columns
 
-### Switching columns while you play (Mod Settings)
-
-With the [Mod Settings](https://mod.io/g/transportfever3/m/mod-settings) mod (`tuatara_mod_settings`)
-in the game, its gear button at the top left opens a window where the same settings can be switched
-on and off while you play. A change shows within two seconds. Switches that differ from the mod's
-settings are kept in the savegame. Without Mod Settings, nothing changes: the columns follow the mod's
-settings. With Mod Settings, the rows are taken over even when every column is off in the mod's
-settings, so the columns can still be switched on in the window. When another Line Manager mod's rows
-are used (it comes first in the mod list), the window greys the switches out and says why.
+The gear next to the mod in the mod list has the same settings. They apply to every column you haven't
+changed in the window. When another Line Manager mod's rows are used (it comes first in the mod list),
+the window greys the check boxes out and says why.
 
 ## Layout
 

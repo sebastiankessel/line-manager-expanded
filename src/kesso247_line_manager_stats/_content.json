@@ -1,6 +1,8 @@
 {
     "archives": null,
     "files": [
+        "line_manager_stats/gui/button.res.lua",
+        "line_manager_stats/gui/button.script.lua",
         "line_manager_stats/gui/format.lua",
         "line_manager_stats/gui/install.lua",
         "line_manager_stats/gui/install.script.lua",
@@ -11,7 +13,10 @@
         "line_manager_stats/gui/log.lua",
         "line_manager_stats/gui/rows.css.lua",
         "line_manager_stats/gui/rows.lua",
+        "line_manager_stats/gui/settings.css.lua",
         "line_manager_stats/gui/settings.lua",
+        "line_manager_stats/gui/settings_window.lua",
+        "line_manager_stats/gui/toolbar_icon@2x.tga",
         "line_manager_stats/gui/vehicle_data.lua"
     ]
 }

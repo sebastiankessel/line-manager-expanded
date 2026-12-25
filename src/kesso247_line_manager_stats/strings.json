@@ -23,7 +23,11 @@
         "Aging Vehicles": "Aging Vehicles",
         "Line rows: turns the vehicle count orange when vehicles are past their lifespan. Hover to see how many. Needs Vehicle Count.": "Line rows: turns the vehicle count orange when vehicles are past their lifespan. Hover to see how many. Needs Vehicle Count.",
         "Line Load": "Line Load",
-        "Line rows: how full all the vehicles of the line are right now, in percent of their capacity. Blank for a line without capacity.": "Line rows: the load of all vehicles on the line now, in percent of their capacity. Blank if the line has no capacity."
+        "Line rows: how full all the vehicles of the line are right now, in percent of their capacity. Blank for a line without capacity.": "Line rows: the load of all vehicles on the line now, in percent of their capacity. Blank if the line has no capacity.",
+        "Line rows": "Line rows",
+        "Vehicle rows": "Vehicle rows",
+        "Line Manager Stats: choose the columns.": "Line Manager Stats: choose the columns.",
+        "Changes show after a moment and stay in this savegame.": "Changes show after a moment and stay in this savegame."
     },
     "de": {
         "Line is less than a month old": "Linie ist weniger als einen Monat alt",
@@ -49,7 +53,11 @@
         "Aging Vehicles": "Alternde Fahrzeuge",
         "Line rows: turns the vehicle count orange when vehicles are past their lifespan. Hover to see how many. Needs Vehicle Count.": "Linienzeilen: färbt die Fahrzeuganzahl orange, wenn Fahrzeuge ihre Lebensdauer erreicht haben. Zeigen Sie darauf, um zu sehen, wie viele. Benötigt „Fahrzeuganzahl“.",
         "Line Load": "Linienauslastung",
-        "Line rows: how full all the vehicles of the line are right now, in percent of their capacity. Blank for a line without capacity.": "Linienzeilen: die Auslastung aller Fahrzeuge der Linie jetzt, in Prozent ihrer Kapazität. Leer, wenn die Linie keine Kapazität hat."
+        "Line rows: how full all the vehicles of the line are right now, in percent of their capacity. Blank for a line without capacity.": "Linienzeilen: die Auslastung aller Fahrzeuge der Linie jetzt, in Prozent ihrer Kapazität. Leer, wenn die Linie keine Kapazität hat.",
+        "Line rows": "Linienzeilen",
+        "Vehicle rows": "Fahrzeugzeilen",
+        "Line Manager Stats: choose the columns.": "Line Manager Stats: Spalten auswählen.",
+        "Changes show after a moment and stay in this savegame.": "Änderungen erscheinen nach einem Moment und bleiben in diesem Spielstand."
     },
     "fr": {
         "Line is less than a month old": "La ligne a moins d'un mois",
@@ -75,7 +83,11 @@
         "Aging Vehicles": "Véhicules vieillissants",
         "Line rows: turns the vehicle count orange when vehicles are past their lifespan. Hover to see how many. Needs Vehicle Count.": "Lignes : le nombre de véhicules devient orange quand des véhicules ont atteint leur durée de vie. Survolez pour voir combien. Nécessite « Nombre de véhicules ».",
         "Line Load": "Chargement de la ligne",
-        "Line rows: how full all the vehicles of the line are right now, in percent of their capacity. Blank for a line without capacity.": "Lignes : le chargement de tous les véhicules de la ligne maintenant, en pourcentage de leur capacité. Vide si la ligne n'a pas de capacité."
+        "Line rows: how full all the vehicles of the line are right now, in percent of their capacity. Blank for a line without capacity.": "Lignes : le chargement de tous les véhicules de la ligne maintenant, en pourcentage de leur capacité. Vide si la ligne n'a pas de capacité.",
+        "Line rows": "Lignes",
+        "Vehicle rows": "Véhicules",
+        "Line Manager Stats: choose the columns.": "Line Manager Stats : choisir les colonnes.",
+        "Changes show after a moment and stay in this savegame.": "Les changements s'affichent après un instant et restent dans cette sauvegarde."
     },
     "it": {
         "Line is less than a month old": "La linea ha meno di un mese",
@@ -101,7 +113,11 @@
         "Aging Vehicles": "Veicoli vecchi",
         "Line rows: turns the vehicle count orange when vehicles are past their lifespan. Hover to see how many. Needs Vehicle Count.": "Righe linea: il numero di veicoli diventa arancione quando alcuni veicoli hanno raggiunto la vita utile. Passare il mouse per vedere quanti. Richiede «Numero di veicoli».",
         "Line Load": "Carico della linea",
-        "Line rows: how full all the vehicles of the line are right now, in percent of their capacity. Blank for a line without capacity.": "Righe linea: il carico di tutti i veicoli della linea ora, in percentuale della loro capacità. Vuoto se la linea non ha capacità."
+        "Line rows: how full all the vehicles of the line are right now, in percent of their capacity. Blank for a line without capacity.": "Righe linea: il carico di tutti i veicoli della linea ora, in percentuale della loro capacità. Vuoto se la linea non ha capacità.",
+        "Line rows": "Righe delle linee",
+        "Vehicle rows": "Righe dei veicoli",
+        "Line Manager Stats: choose the columns.": "Line Manager Stats: scegli le colonne.",
+        "Changes show after a moment and stay in this savegame.": "Le modifiche compaiono dopo un momento e restano in questo salvataggio."
     },
     "es": {
         "Line is less than a month old": "La línea tiene menos de un mes",
@@ -127,7 +143,11 @@
         "Aging Vehicles": "Vehículos viejos",
         "Line rows: turns the vehicle count orange when vehicles are past their lifespan. Hover to see how many. Needs Vehicle Count.": "Filas de línea: el número de vehículos se muestra en naranja cuando hay vehículos que han alcanzado su vida útil. Pase el cursor para ver cuántos. Necesita «Número de vehículos».",
         "Line Load": "Carga de la línea",
-        "Line rows: how full all the vehicles of the line are right now, in percent of their capacity. Blank for a line without capacity.": "Filas de línea: la carga de todos los vehículos de la línea ahora, en porcentaje de su capacidad. En blanco si la línea no tiene capacidad."
+        "Line rows: how full all the vehicles of the line are right now, in percent of their capacity. Blank for a line without capacity.": "Filas de línea: la carga de todos los vehículos de la línea ahora, en porcentaje de su capacidad. En blanco si la línea no tiene capacidad.",
+        "Line rows": "Filas de líneas",
+        "Vehicle rows": "Filas de vehículos",
+        "Line Manager Stats: choose the columns.": "Line Manager Stats: elige las columnas.",
+        "Changes show after a moment and stay in this savegame.": "Los cambios se muestran al cabo de un momento y se guardan en esta partida."
     },
     "nl": {
         "Line is less than a month old": "Lijn is minder dan een maand oud",
@@ -153,7 +173,11 @@
         "Aging Vehicles": "Verouderde voertuigen",
         "Line rows: turns the vehicle count orange when vehicles are past their lifespan. Hover to see how many. Needs Vehicle Count.": "Lijnrijen: het aantal voertuigen wordt oranje als voertuigen hun levensduur hebben bereikt. Beweeg de muis om te zien hoeveel. Vereist «Aantal voertuigen».",
         "Line Load": "Lijnbelading",
-        "Line rows: how full all the vehicles of the line are right now, in percent of their capacity. Blank for a line without capacity.": "Lijnrijen: de lading van alle voertuigen van de lijn nu, in procent van hun capaciteit. Leeg als de lijn geen capaciteit heeft."
+        "Line rows: how full all the vehicles of the line are right now, in percent of their capacity. Blank for a line without capacity.": "Lijnrijen: de lading van alle voertuigen van de lijn nu, in procent van hun capaciteit. Leeg als de lijn geen capaciteit heeft.",
+        "Line rows": "Lijnrijen",
+        "Vehicle rows": "Voertuigrijen",
+        "Line Manager Stats: choose the columns.": "Line Manager Stats: kies de kolommen.",
+        "Changes show after a moment and stay in this savegame.": "Wijzigingen verschijnen na een moment en blijven in dit opgeslagen spel."
     },
     "ja": {
         "Line is less than a month old": "路線は開業から1か月未満です",
@@ -179,7 +203,11 @@
         "Aging Vehicles": "老朽化した車両",
         "Line rows: turns the vehicle count orange when vehicles are past their lifespan. Hover to see how many. Needs Vehicle Count.": "路線の行: 耐用年数に達した車両があると、車両数がオレンジ色になります。カーソルを合わせると台数が表示されます。「車両数」が必要です。",
         "Line Load": "路線の積載率",
-        "Line rows: how full all the vehicles of the line are right now, in percent of their capacity. Blank for a line without capacity.": "路線の行: 路線の全車両の現在の積載率(定員に対する割合)。定員がない路線は空欄。"
+        "Line rows: how full all the vehicles of the line are right now, in percent of their capacity. Blank for a line without capacity.": "路線の行: 路線の全車両の現在の積載率(定員に対する割合)。定員がない路線は空欄。",
+        "Line rows": "路線の行",
+        "Vehicle rows": "車両の行",
+        "Line Manager Stats: choose the columns.": "Line Manager Stats：表示する列を選びます。",
+        "Changes show after a moment and stay in this savegame.": "変更は少し後に表示され、このセーブデータに保存されます。"
     },
     "ko": {
         "Line is less than a month old": "노선이 생긴 지 한 달이 안 됨",
@@ -205,7 +233,11 @@
         "Aging Vehicles": "노후 운송 수단",
         "Line rows: turns the vehicle count orange when vehicles are past their lifespan. Hover to see how many. Needs Vehicle Count.": "노선 행: 수명에 도달한 운송 수단이 있으면 운송 수단 수가 주황색으로 표시됩니다. 마우스를 올리면 몇 대인지 보입니다. 「운송 수단 수」가 필요합니다.",
         "Line Load": "노선 적재율",
-        "Line rows: how full all the vehicles of the line are right now, in percent of their capacity. Blank for a line without capacity.": "노선 행: 현재 노선의 모든 운송 수단의 적재율(용량 대비 %). 용량이 없는 노선은 비워 둡니다."
+        "Line rows: how full all the vehicles of the line are right now, in percent of their capacity. Blank for a line without capacity.": "노선 행: 현재 노선의 모든 운송 수단의 적재율(용량 대비 %). 용량이 없는 노선은 비워 둡니다.",
+        "Line rows": "노선 행",
+        "Vehicle rows": "운송 수단 행",
+        "Line Manager Stats: choose the columns.": "Line Manager Stats: 표시할 열을 선택합니다.",
+        "Changes show after a moment and stay in this savegame.": "변경 사항은 잠시 후 표시되며 이 저장 게임에 유지됩니다."
     },
     "pl": {
         "Line is less than a month old": "Linia ma mniej niż miesiąc",
@@ -231,7 +263,11 @@
         "Aging Vehicles": "Starzejące się pojazdy",
         "Line rows: turns the vehicle count orange when vehicles are past their lifespan. Hover to see how many. Needs Vehicle Count.": "Wiersze linii: liczba pojazdów zmienia kolor na pomarańczowy, gdy są pojazdy, które osiągnęły swoją żywotność. Najedź, aby zobaczyć ile. Wymaga opcji „Liczba pojazdów”.",
         "Line Load": "Załadunek linii",
-        "Line rows: how full all the vehicles of the line are right now, in percent of their capacity. Blank for a line without capacity.": "Wiersze linii: obciążenie wszystkich pojazdów linii teraz, w procentach ich pojemności. Puste, jeśli linia nie ma pojemności."
+        "Line rows: how full all the vehicles of the line are right now, in percent of their capacity. Blank for a line without capacity.": "Wiersze linii: obciążenie wszystkich pojazdów linii teraz, w procentach ich pojemności. Puste, jeśli linia nie ma pojemności.",
+        "Line rows": "Wiersze linii",
+        "Vehicle rows": "Wiersze pojazdów",
+        "Line Manager Stats: choose the columns.": "Line Manager Stats: wybierz kolumny.",
+        "Changes show after a moment and stay in this savegame.": "Zmiany pojawiają się po chwili i pozostają w tym zapisie gry."
     },
     "pt_BR": {
         "Line is less than a month old": "A linha tem menos de um mês",
@@ -257,7 +293,11 @@
         "Aging Vehicles": "Veículos antigos",
         "Line rows: turns the vehicle count orange when vehicles are past their lifespan. Hover to see how many. Needs Vehicle Count.": "Linhas da linha: o número de veículos fica laranja quando há veículos que atingiram a vida útil. Passe o cursor para ver quantos. Requer «Número de veículos».",
         "Line Load": "Carga da linha",
-        "Line rows: how full all the vehicles of the line are right now, in percent of their capacity. Blank for a line without capacity.": "Linhas da linha: a carga de todos os veículos da linha agora, em porcentagem da capacidade. Em branco se a linha não tiver capacidade."
+        "Line rows: how full all the vehicles of the line are right now, in percent of their capacity. Blank for a line without capacity.": "Linhas da linha: a carga de todos os veículos da linha agora, em porcentagem da capacidade. Em branco se a linha não tiver capacidade.",
+        "Line rows": "Lista de linhas",
+        "Vehicle rows": "Lista de veículos",
+        "Line Manager Stats: choose the columns.": "Line Manager Stats: escolha as colunas.",
+        "Changes show after a moment and stay in this savegame.": "As mudanças aparecem após um momento e ficam neste jogo salvo."
     },
     "ru": {
         "Line is less than a month old": "Возраст маршрута: меньше месяца",
@@ -283,7 +323,11 @@
         "Aging Vehicles": "Устаревший транспорт",
         "Line rows: turns the vehicle count orange when vehicles are past their lifespan. Hover to see how many. Needs Vehicle Count.": "Строки маршрутов: количество транспорта становится оранжевым, когда у части транспорта достигнут срок службы. Наведите курсор, чтобы увидеть, у скольких. Требуется «Количество транспорта».",
         "Line Load": "Загрузка маршрута",
-        "Line rows: how full all the vehicles of the line are right now, in percent of their capacity. Blank for a line without capacity.": "Строки маршрутов: текущая загрузка всего транспорта маршрута в процентах от его вместимости. Пусто, если у маршрута нет вместимости."
+        "Line rows: how full all the vehicles of the line are right now, in percent of their capacity. Blank for a line without capacity.": "Строки маршрутов: текущая загрузка всего транспорта маршрута в процентах от его вместимости. Пусто, если у маршрута нет вместимости.",
+        "Line rows": "Строки маршрутов",
+        "Vehicle rows": "Строки транспорта",
+        "Line Manager Stats: choose the columns.": "Line Manager Stats: выбор столбцов.",
+        "Changes show after a moment and stay in this savegame.": "Изменения появляются через мгновение и сохраняются в этом сохранении."
     },
     "zh_CN": {
         "Line is less than a month old": "线路开通不足一个月",
@@ -309,7 +353,11 @@
         "Aging Vehicles": "老旧载具",
         "Line rows: turns the vehicle count orange when vehicles are past their lifespan. Hover to see how many. Needs Vehicle Count.": "线路行：有载具达到使用寿命时，载具数量显示橙色。将鼠标悬停可查看有多少辆。需要开启“载具数量”。",
         "Line Load": "线路装载率",
-        "Line rows: how full all the vehicles of the line are right now, in percent of their capacity. Blank for a line without capacity.": "线路行：线路上所有载具当前的装载率，占其总容量的百分比。线路没有容量时留空。"
+        "Line rows: how full all the vehicles of the line are right now, in percent of their capacity. Blank for a line without capacity.": "线路行：线路上所有载具当前的装载率，占其总容量的百分比。线路没有容量时留空。",
+        "Line rows": "线路行",
+        "Vehicle rows": "载具行",
+        "Line Manager Stats: choose the columns.": "Line Manager Stats：选择要显示的列。",
+        "Changes show after a moment and stay in this savegame.": "更改稍后显示，并保存在此存档中。"
     },
     "zh_TW": {
         "Line is less than a month old": "路線開通未滿一個月",
@@ -335,6 +383,10 @@
         "Aging Vehicles": "老舊車輛",
         "Line rows: turns the vehicle count orange when vehicles are past their lifespan. Hover to see how many. Needs Vehicle Count.": "路線列：有車輛達到使用壽命時，車輛數量顯示橙色。將滑鼠移上去可查看有多少輛。需要開啟「車輛數量」。",
         "Line Load": "路線裝載率",
-        "Line rows: how full all the vehicles of the line are right now, in percent of their capacity. Blank for a line without capacity.": "路線列：路線上所有車輛目前的裝載率，占其總容量的百分比。路線沒有容量時留空。"
+        "Line rows: how full all the vehicles of the line are right now, in percent of their capacity. Blank for a line without capacity.": "路線列：路線上所有車輛目前的裝載率，占其總容量的百分比。路線沒有容量時留空。",
+        "Line rows": "路線列",
+        "Vehicle rows": "車輛列",
+        "Line Manager Stats: choose the columns.": "Line Manager Stats：選擇要顯示的欄位。",
+        "Changes show after a moment and stay in this savegame.": "變更稍後顯示，並保存在此存檔中。"
     }
 }

@@ -96,18 +96,10 @@ local function failed_reason()
 	return _("The columns could not be added to the Line Manager in this game: see the game log.")
 end
 
---- After ordinary mods: hands Mod Settings the switches (when it is in the game), then replaces the
--- widget unless a mod that comes first changed it.
+--- After ordinary mods: replaces the widget unless a mod that comes first changed it. Also with every
+-- column off, because the settings window can switch them on while the game runs.
 function install.late(replacement_api)
-	local handed, why = pcall(settings.register)
-	if not handed then log.once("could not hand the switches to Mod Settings (" .. tostring(why) .. ")") end
 	local ok, err = pcall(function()
-		-- when Mod Settings took the switches, the columns can be switched on while the game runs, so
-		-- the rows are replaced even when every column is off in the Settings
-		if not settings.any_configured(settings.COLUMNS) and not settings.switchable() then
-			log.once("all columns off; the Line Manager stays as it is")
-			return
-		end
 		local decided, replace, detail = pcall(decide)
 		if not decided then
 			replace, detail = true, "could not check the mod list order (" .. tostring(replace) .. "); this mod's columns are used"

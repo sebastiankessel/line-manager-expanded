@@ -8,7 +8,7 @@ local GAME_RULES = {
 	["#menu.management R::VehicleManager R::VehicleIcon R::VehicleWidget ScrollArea!vehicle-list"] = true,
 }
 
-local function load_rules()
+local function load_rules(file)
 	mock.reset()
 	api.gui = { genericRep = {
 		find = function() return 1 end,
@@ -20,7 +20,7 @@ local function load_rules()
 	} }
 	unload_mod()
 	local env = setmetatable({}, { __index = _G })
-	load(read_file("src/" .. MOD_ID .. "/content/line_manager_stats/gui/rows.css.lua"), "@rows.css.lua", "t", env)()
+	load(read_file("src/" .. MOD_ID .. "/content/line_manager_stats/gui/" .. (file or "rows.css.lua")), "@" .. (file or "rows.css.lua"), "t", env)()
 	env.data()
 	return rules
 end
@@ -45,5 +45,12 @@ describe("stylesheets", function()
 			end
 		end
 		error("no cargo column rule")
+	end)
+	it("the settings button and window style only themselves", function()
+		local rules = load_rules("settings.css.lua")
+		assert.is_true(#rules >= 5)
+		for _i, rule in ipairs(rules) do
+			assert.is_truthy(rule[1]:find("^%a*!lms%-") or rule[1] == "Window#kesso247-lms-settings", rule[1])
+		end
 	end)
 end)

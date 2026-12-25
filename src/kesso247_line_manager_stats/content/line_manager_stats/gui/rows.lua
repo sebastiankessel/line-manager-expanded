@@ -55,7 +55,7 @@ end
 --- Plain data for a row (engine reads only: runs in the timer callback).
 -- Each result names its entity: the list can reuse a row for another entity, and until the timer
 -- reads again the state still holds the previous entity's figures. Each also carries the settings'
--- revision, so a column switched in the Mod Settings window shows or goes at the next read (the
+-- revision, so a column switched in the settings window shows or goes at the next read (the
 -- timer keeps a state only when it differs from the last one).
 local function read(entity)
 	local rev = settings.revision()
@@ -186,18 +186,12 @@ local RowInfo = react.RegisterRecipe("LmsRowInfo", function(entity)
 	return horizontal({}, "lms-info")
 end)
 
---- Which columns a row gets: "line", "vehicle", or nil (depot rows, entities that are gone, and
--- rows whose columns are all off while Mod Settings can't switch them on).
--- When Mod Settings took the switches a row keeps its slot even with its columns off, because they
--- can be switched on again while the row is shown (`read` then leaves it empty).
+--- Which columns a row gets: "line", "vehicle", or nil (depot rows and entities that are gone).
+-- A row keeps its slot even with its columns off, because they can be switched on again while the
+-- row is shown (`read` then leaves it empty).
 local function row_kind(entity)
-	local switchable = settings.switchable()
-	if line_data.is_line(entity) then
-		return (switchable or settings.any(LINE_COLUMNS)) and "line" or nil
-	end
-	if vehicle_data.is_vehicle(entity) then
-		return (switchable or settings.any(VEHICLE_COLUMNS)) and "vehicle" or nil
-	end
+	if line_data.is_line(entity) then return "line" end
+	if vehicle_data.is_vehicle(entity) then return "vehicle" end
 	return nil
 end
 

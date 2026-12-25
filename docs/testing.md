@@ -35,17 +35,20 @@ each run, look for lines starting with `[kesso247_line_manager_stats]` in
 
 - [ ] Each of the seven columns switched off on its own: only that column disappears
 - [ ] Aging Vehicles off: the count is never orange
-- [ ] All eight off, without Mod Settings: rows exactly as without the mod; log says "all columns off"
+- [ ] All eight off in the mod list: rows look as without the mod, and the columns come back when switched on in the window
 
-## Mod Settings (tuatara_mod_settings in the game)
+## Settings button and window
 
-- [ ] The Mod Settings window lists "Line Manager Stats" with eight On/Off switches, in mod.json order, each with its description
+- [ ] The button shows at the top of the screen with the three-row icon, next to the other mods' buttons, same size and fill
+- [ ] Its tooltip and the window's texts show in the game's language
+- [ ] The window has eight check boxes in two groups, each with its tooltip; nothing is cut off at any font size
 - [ ] Switching a column off and on with the Line Manager open: it goes and comes back within about 2 s
 - [ ] Switching all line columns off, then one back on: it shows again in the same rows
-- [ ] Save, load the save again: the switched values hold; another save keeps the mod's settings
-- [ ] All eight off in the mod's settings: rows look as without the mod, and the columns come back when switched on
-- [ ] UI Overhaul above this mod: the switches are greyed out with the reason
-- [ ] Without Mod Settings: no change from before; no `tuataraModSettings` errors in the log
+- [ ] Close and reopen the window: the check boxes show the switched values
+- [ ] Save, load the save again: the switched values hold; another save keeps the mod list's settings
+- [ ] A save with columns switched in Mod Settings (revision 14 or older): the values hold
+- [ ] UI Overhaul above this mod: the check boxes are greyed out with the reason
+- [ ] With Mod Settings in the game: its window no longer lists this mod; no errors in the log
 
 ## General
 

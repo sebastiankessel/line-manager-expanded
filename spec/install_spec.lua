@@ -67,14 +67,13 @@ describe("install", function()
 		assert.equals(1, count("the rows were changed by an unknown mod; this mod's columns are used"))
 	end)
 
-	it("(e) installs nothing when all columns are off", function()
+	it("(e) installs with every column off, so the window can switch them on", function()
 		local p = {}
 		for _i, c in ipairs({ "cargo", "vehicles", "aging", "balance", "line_load", "load", "condition", "age" }) do p["lms_" .. c] = 2 end
 		mock.mod_params({ [MOD_ID] = p })
 		install.early(rapi)
 		install.late(rapi)
-		assert.equals(0, installs)
-		assert.equals(1, count("all columns off"))
+		assert.equals(1, installs)
 	end)
 
 	it("(f) installs and logs once when the mod list cannot be read", function()
@@ -172,68 +171,22 @@ describe("install", function()
 		assert.equals(1, installs)
 	end)
 
-	describe("with Mod Settings", function()
-		local function all_off()
-			local p = {}
-			for _i, c in ipairs({ "cargo", "vehicles", "aging", "balance", "line_load", "load", "condition", "age" }) do p["lms_" .. c] = 2 end
-			return p
-		end
+	it("makes the switches unavailable when a mod that comes first keeps the rows", function()
+		local settings = load_mod("settings")
+		install.early(rapi)
+		assert.is_true(settings.available())
+		call_as("ui_overhaul_1", widget, function() end)
+		install.late(rapi)
+		assert.is_false(settings.available())
+		assert.is_truthy(settings.reason():find("higher in the mod list", 1, true))
+	end)
 
-		local function hub()
-			return GAME_MODULES["::/gui/main/react.lua"].tuataraModSettings
-		end
-
-		it("hands it the switches and installs", function()
-			mock.mod_params({ tuatara_mod_settings = { settingsButton = 2 } })
-			install.early(rapi)
-			install.late(rapi)
-			assert.equals(1, installs)
-			assert.is_truthy(hub().pages[MOD_ID])
-			assert.is_true(hub().pages[MOD_ID].settings[1].available())
-		end)
-
-		it("installs even with every column off in the Settings, so they can be switched on", function()
-			mock.mod_params({ [MOD_ID] = all_off(), tuatara_mod_settings = {} })
-			install.early(rapi)
-			install.late(rapi)
-			assert.equals(1, installs)
-			assert.equals(0, count("all columns off"))
-		end)
-
-		it("greys the switches out when a mod that comes first keeps the rows", function()
-			mock.mod_params({ tuatara_mod_settings = { settingsButton = 2 } })
-			install.early(rapi)
-			call_as("ui_overhaul_1", widget, function() end)
-			install.late(rapi)
-			assert.equals(0, installs)
-			local s = hub().pages[MOD_ID].settings[1]
-			assert.is_false(s.available())
-			assert.is_truthy(s.unavailableReason():find("higher in the mod list", 1, true))
-		end)
-
-		it("greys the switches out when the install fails", function()
-			mock.mod_params({ tuatara_mod_settings = { settingsButton = 2 } })
-			package.loaded[MOD_ID .. "::/line_manager_stats/gui/rows.lua"] = { install = function() error("nope") end }
-			install.early(rapi)
-			install.late(rapi)
-			local s = hub().pages[MOD_ID].settings[1]
-			assert.is_false(s.available())
-			assert.is_truthy(s.unavailableReason():find("game log", 1, true))
-		end)
-
-		it("installs nothing with every column off when the page could not be handed over", function()
-			mock.mod_params({ [MOD_ID] = all_off(), tuatara_mod_settings = {} })
-			GAME_MODULES["::/gui/main/react.lua"].tuataraModSettings = { apiVersion = 2, pages = {} }
-			install.early(rapi)
-			install.late(rapi)
-			assert.equals(0, installs)
-			assert.equals(1, count("all columns off"))
-		end)
-
-		it("hands nothing over without Mod Settings", function()
-			install.early(rapi)
-			install.late(rapi)
-			assert.is_nil(hub())
-		end)
+	it("makes the switches unavailable when the install fails", function()
+		local settings = load_mod("settings")
+		package.loaded[MOD_ID .. "::/line_manager_stats/gui/rows.lua"] = { install = function() error("nope") end }
+		install.early(rapi)
+		install.late(rapi)
+		assert.is_false(settings.available())
+		assert.is_truthy(settings.reason():find("game log", 1, true))
 	end)
 end)
