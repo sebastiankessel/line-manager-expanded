@@ -18,6 +18,7 @@
         "line_manager_stats/gui/settings.css.lua",
         "line_manager_stats/gui/settings.lua",
         "line_manager_stats/gui/settings_window.lua",
+        "line_manager_stats/gui/text_width.lua",
         "line_manager_stats/gui/toolbar_icon@2x.tga",
         "line_manager_stats/gui/vehicle_data.lua"
     ]
