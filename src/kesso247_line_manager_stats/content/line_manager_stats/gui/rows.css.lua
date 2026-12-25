@@ -35,6 +35,21 @@ function data()
 	add(row .. "TextView!lms-count", { size = { 28, -1 }, textAlignment = { 1, 0.5 } })
 	add(row .. "TextView!lms-money", { size = { 64, -1 }, textAlignment = { 1, 0.5 } })
 	add(row .. "TextView!lms-load", { size = { 36, -1 }, textAlignment = { 1, 0.5 } })
+	add(row .. "TextView!lms-waiting", { size = { 36, -1 }, textAlignment = { 1, 0.5 } })
+	-- the health marker and the trend arrow: white shapes, coloured here
+	for name, width in pairs({ health = 16, trend = 12 }) do
+		add(row .. "Component!lms-" .. name, { size = { width, 16 }, minSize = { width, 16 }, gravity = { 0, 0.5 } })
+		add(row .. "BoxLayout!lms-" .. name, { innerSpacing = { 0, 0 }, gravity = { 0, 0.5 }, size = { width, 16 } })
+		add(row .. "ImageView!lms-" .. name .. "-icon", { size = { width, 16 }, minSize = { width, 16 }, margin = { 0, 0, 0, 0 },
+			padding = { 0, 0, 0, 0 }, gravity = { 0, 0.5 } })
+	end
+	local RED, ORANGE = { 0.91, 0.42, 0.42, 1 }, { 1, 0.62, 0.2, 1 }
+	add(row .. "ImageView!lms-problem", { color = RED })
+	add(row .. "ImageView!lms-warning", { color = ORANGE })
+	add(row .. "ImageView!lms-up", { color = { 0.49, 0.77, 0.5, 1 } })
+	add(row .. "ImageView!lms-down", { color = RED })
+	add(row .. "ImageView!lms-none", { color = { 1, 1, 1, 0 } })
+	add(row .. "ImageView!lms-steady", { color = { 0.6, 0.63, 0.67, 1 } })
 	add(row .. "ImageView!lms-condition", { size = { 16, 16 }, gravity = { 0, 0.5 } })
 	add(row .. "Component!lms-condition", { size = { 16, 16 } })
 	-- the age ("55 years") needs its room: the vehicle row cut it to its first letters (observed in game)
@@ -43,21 +58,38 @@ function data()
 		add(row .. "TextView!lms-young", { color = colors.NeutralMedium })
 	end
 	-- an orange between the normal colour and the game's red ("negative"). Only a colour: it needs no room.
-	add(row .. "TextView!lms-aging", { color = { 1, 0.62, 0.2, 1 } })
+	add(row .. "TextView!lms-aging", { color = ORANGE })
 	-- wider figures at medium and large text, where "$-199 K" lost its last letter (observed by
 	-- UI Overhaul in game)
-	for font, widths in pairs({ medium = { 30, 72, 40, 64 }, large = { 34, 84, 46, 74 } }) do
+	for font, widths in pairs({ medium = { 30, 72, 40, 64, 40 }, large = { 34, 84, 46, 74, 46 } }) do
 		add("!font-" .. font .. " " .. row .. "TextView!lms-count", { size = { widths[1], -1 } })
 		add("!font-" .. font .. " " .. row .. "TextView!lms-money", { size = { widths[2], -1 } })
 		add("!font-" .. font .. " " .. row .. "TextView!lms-load", { size = { widths[3], -1 } })
 		add("!font-" .. font .. " " .. row .. "TextView!lms-age", { minSize = { widths[4], -1 } })
+		add("!font-" .. font .. " " .. row .. "TextView!lms-waiting", { size = { widths[5], -1 } })
 	end
 	-- The game's own elements, in the Line Manager window only.
 	local lm = "#menu.management "
-	-- Line rows are 490 wide (line_vehicle_mgmt.css.lua) and the name takes its natural width, so
-	-- our columns started wherever the name ended, and long names pushed them under the row's hover
-	-- buttons (observed in game). A fixed name width puts the columns at the same place in every row;
-	-- a longer name is cut short, as the game already does when a row is full.
+	-- The game's window content is 500 wide and a line row 490 (line_vehicle_mgmt.css.lua, build
+	-- 40444), which the first four columns fill. The other three need 100 more, and at 600 a name still had
+	-- only 155: "DL-T-001 | Jujuy | Veget" (observed in game, medium text). 180 more shows about 50 letters.
+	-- The room at the right end of a row is the game's: its four hover buttons (rename, colour, locate,
+	-- delete; 88 together) are invisible until the mouse is on the row, but keep their place. The waiting
+	-- column before them is blank for a line without passengers. These are least widths:
+	-- SJ Line Manager UI lets the window grow up to 1016 for long names and its own buttons, and a fixed
+	-- width here cut both off (observed in game; its rules are the same with 500 and 490). The list of
+	-- lines itself never widens the window. The height is the game's own: maxSize sets both.
+	local WIDER = 280
+	add(lm .. "R::ManagerWindowContent", { minSize = { 500 + WIDER, -1 }, maxSize = { 1016, 894 } })
+	add(lm .. "R::LineAndDepotListEntry Button!row", { size = { -1, -1 }, minSize = { 490 + WIDER, -1 },
+		gravity = { -1, 0.5 } })
+	-- SJ grows the window by the longest name plus a fixed room for what stands beside it (this node of
+	-- its own: 410 to 448 wide by text size). This mod's four columns beside SJ's need 142 more at large
+	-- text. Without SJ there is no such node.
+	add(lm .. "!alv-wide-pad", { size = { 448 + 142, 1 } })
+	-- The name takes its natural width, so our columns started wherever the name ended, and long names
+	-- pushed them under the row's hover buttons (observed in game). A least name width puts the columns at
+	-- the same place in every row; a longer name is cut short, as the game already does when a row is full.
 	add(lm .. "R::LineAndDepotListEntry Button!name", { minSize = { 130, -1 } })
 	add("!font-medium " .. lm .. "R::LineAndDepotListEntry Button!name", { minSize = { 116, -1 } })
 	add("!font-large " .. lm .. "R::LineAndDepotListEntry Button!name", { minSize = { 96, -1 } })

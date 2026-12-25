@@ -58,4 +58,41 @@ function format.load_fraction(load, capacity)
 	return load / capacity
 end
 
+local TREND_MARGIN = 0.1 -- a smaller change than this share of the earlier figure counts as steady
+
+--- Where the balance is heading, against the 12 months before: "up", "down" or "steady"; nil when the
+-- earlier figure is not known.
+function format.trend(balance, previous)
+	if previous == nil then return nil end
+	local change = balance - previous
+	local margin = math.abs(previous) * TREND_MARGIN
+	if change > margin then return "up" end
+	if change < -margin then return "down" end
+	return "steady"
+end
+
+local FULL = 0.9 -- from this load on, passengers left behind mean the line needs more room
+local EMPTY = 0.25 -- below this load, an extra reason on a line that already has a marker
+
+--- Whether a line needs attention: "problem" (red), "warning" (orange) or nil, and the reasons, the
+-- gravest first. `line` has vehicles, aging, balance, young and, when known, load, capacity and waiting.
+--   red:    no vehicles, or a loss over the last 12 months (not for a line younger than a year)
+--   orange: at least half the vehicles past their lifespan, or nearly full with more passengers
+--           waiting than all its vehicles can hold
+-- A few old vehicles or a low load (which can be chance) are only reasons beside one of these.
+function format.health(line)
+	if line.vehicles == 0 then return "problem", { "no_vehicles" } end
+	local loss = line.balance < 0 and not line.young
+	local fraction = line.capacity and format.load_fraction(line.load, line.capacity)
+	local crowded = fraction ~= nil and fraction >= FULL and line.waiting ~= nil and line.waiting > line.capacity
+	local old = line.aging * 2 >= line.vehicles
+	if not (loss or crowded or old) then return nil, {} end
+	local reasons = {}
+	if loss then reasons[#reasons + 1] = "loss" end
+	if crowded then reasons[#reasons + 1] = "crowded" end
+	if line.aging > 0 then reasons[#reasons + 1] = "aging" end
+	if fraction ~= nil and fraction < EMPTY then reasons[#reasons + 1] = "empty" end
+	return loss and "problem" or "warning", reasons
+end
+
 return format

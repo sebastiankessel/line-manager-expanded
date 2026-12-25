@@ -19,6 +19,8 @@ function mock.reset()
 		line_vehicles = {}, ---@type table<integer, integer[]>
 		balances = {}, ---@type table<integer, integer>
 		balance_calls = {},
+		waiting = {}, ---@type table<integer, integer[]> passengers waiting per stop, by line
+		waiting_calls = {},
 		year = 60000,
 		generic = {}, ---@type table<integer, { name: string, data: table }>
 		generic_error = false,
@@ -43,7 +45,8 @@ function mock.reset()
 				end,
 			},
 		},
-		type = { ComponentType = { LINE = "LINE", TRANSPORT_VEHICLE = "TRANSPORT_VEHICLE", GAME_TIME = "GAME_TIME" } },
+		type = { ComponentType = { LINE = "LINE", TRANSPORT_VEHICLE = "TRANSPORT_VEHICLE", GAME_TIME = "GAME_TIME",
+			STATION_GROUP = "STATION_GROUP", STATION = "STATION" } },
 		engine = {
 			config = {
 				getModParams = function()
@@ -66,7 +69,14 @@ function mock.reset()
 				finance = {
 					calculateBalance = function(entities, from, to, flag)
 						state.balance_calls[#state.balance_calls + 1] = { entities = entities, from = from, to = to, flag = flag }
-						return state.balances[entities[1]] or 0
+						local balance = state.balances[entities[1]] or 0
+						return type(balance) == "function" and balance(from, to) or balance
+					end,
+				},
+				cargo = {
+					getCargoQualityDataAtStop = function(line, stop, cargo)
+						state.waiting_calls[#state.waiting_calls + 1] = { line = line, stop = stop, cargo = cargo }
+						return { countTotal = state.waiting[line][stop + 1], countBad = 0 }
 					end,
 				},
 				formatAge = function(from, to) return tostring(math.floor((to - from) / state.year)) .. " years" end,

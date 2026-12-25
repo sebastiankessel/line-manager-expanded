@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Puts the mod's name on the cards in _metadata/ again without the source screenshots, which are not in the repo:
+"""Puts the mod's name on the cards in _metadata/ again without rebuilding them from the screenshots:
 the left column of 0.png and 1.png and the line above the title of 2.png and 3.png. Everything else keeps its pixels.
 Same texts and places as in mod_images.py. Dev only, not shipped. Needs Pillow and ~/Development/kesso247-brand."""
 import sys

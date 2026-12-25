@@ -6,9 +6,10 @@
 -- copyright notice and the permission notice there apply to this file.
 --
 --- The columns in the Line Manager's rows:
---   line rows:    cargo icons, vehicle count (red at 0, orange with vehicles past their lifespan),
---                 the 12-month balance (red when negative, grey for a line younger than a year) and
---                 the load of all its vehicles (in % of their capacity)
+--   line rows:    the health marker (a triangle, only on a line that needs attention), cargo icons, vehicle count (red at 0, orange with vehicles past their lifespan),
+--                 the 12-month balance (red when negative, grey for a line younger than a year),
+--                 its trend (an arrow against the 12 months before), the load of all its vehicles (in % of their
+--                 capacity) and the passengers waiting for it
 --   vehicle rows: load (in % of the capacity), the condition icon and the age (red once the lifespan
 --                 is reached)
 -- Replaces the exported base recipe line_react_util.ManagerNotificationWidget, which the game renders
@@ -26,6 +27,7 @@ local format = require("kesso247_line_manager_stats::/line_manager_stats/gui/for
 local line_data = require("kesso247_line_manager_stats::/line_manager_stats/gui/line_data.lua")
 local vehicle_data = require("kesso247_line_manager_stats::/line_manager_stats/gui/vehicle_data.lua")
 local settings = require("kesso247_line_manager_stats::/line_manager_stats/gui/settings.lua")
+local sj_line_view = require("kesso247_line_manager_stats::/line_manager_stats/gui/sj_line_view.lua")
 local log = require("kesso247_line_manager_stats::/line_manager_stats/gui/log.lua")
 
 local rows = {}
@@ -33,8 +35,9 @@ local rows = {}
 local REFRESH = 2.0 -- seconds; the Line Manager can show many rows
 local CARGO_SLOTS = 3 -- icons that fit the cargo column; with more cargo, 2 icons and "+N"
 -- "aging" is no column of its own: it colours the vehicle count
-local LINE_COLUMNS = { "cargo", "vehicles", "balance", "line_load" }
+local LINE_COLUMNS = { "health", "cargo", "vehicles", "balance", "trend", "line_load", "waiting" }
 local VEHICLE_COLUMNS = { "load", "condition", "age" }
+local ICONS = "kesso247_line_manager_stats::/line_manager_stats/gui/" -- drawn by tools/art/make_row_icons.py
 
 -- the base recipe as the module holds it while this mod loads (before any replacement)
 local widget = line_react_util.ManagerNotificationWidget
@@ -62,7 +65,11 @@ local function read(entity)
 	if line_data.is_line(entity) then
 		if not settings.any(LINE_COLUMNS) then return { entity = entity, kind = "off", rev = rev } end
 		local t = now()
-		local d = line_data.read(entity, t, settings.enabled("line_load"))
+		local d = line_data.read(entity, t, {
+			load = settings.enabled("line_load") or settings.enabled("health"),
+			waiting = settings.enabled("waiting") or settings.enabled("health"),
+			previous = settings.enabled("trend"),
+		})
 		return d and { entity = entity, kind = "line", data = d, now = t, year = api.util.getDefaultYearDuration(),
 			rev = rev } or nil
 	end
@@ -95,11 +102,59 @@ local function age_text(months)
 	return lang_util.format(_("Line is {months} months old"), { months = months })
 end
 
+--- An icon in a cell of fixed width. With nothing to show it holds the same icon, invisible, so the
+-- columns after it stay lined up (observed in game: a cell without an icon took no room).
+local function icon_cell(cell, icon, class, tooltip)
+	return builtin.Component{ meta = { class = cell }, layout = horizontal({
+		builtin.ImageView{ meta = { class = class or (cell .. "-icon, lms-none"), tooltip = tooltip },
+			path = ICONS .. (icon or "health.tga"), scaling = builtin.type.ImageViewScaling.AutoFit },
+	}, cell) }
+end
+
+local REASONS = {
+	no_vehicles = function() return _("No vehicles on this line") end,
+	loss = function(d)
+		return lang_util.format(_("Losing money: {amount} in the last 12 months"), { amount = api.util.formatMoney(d.balance) })
+	end,
+	crowded = function(d)
+		return lang_util.format(_("Too full: {waiting} passengers waiting, room for {capacity} in all vehicles"),
+			{ waiting = string.format("%.0f", d.waiting), capacity = string.format("%.0f", d.capacity) })
+	end,
+	aging = function(d)
+		return lang_util.format(_("Vehicles past their lifespan: {old} of {total}"),
+			{ old = tostring(d.aging), total = tostring(d.vehicles) })
+	end,
+	empty = function(d)
+		return lang_util.format(_("Only {percent} full now"),
+			{ percent = api.util.toStringPercentPrecision(format.load_fraction(d.load, d.capacity), 0) })
+	end,
+}
+
+local function health_column(d, young)
+	local level, reasons = format.health({ vehicles = d.vehicles, aging = d.aging, balance = d.balance, young = young,
+		load = d.load, capacity = d.capacity, waiting = d.waiting })
+	if level == nil then return icon_cell("lms-health") end
+	local lines = {}
+	for i, reason in ipairs(reasons) do lines[i] = REASONS[reason](d) end
+	return icon_cell("lms-health", "health.tga", "lms-health-icon, lms-" .. level, table.concat(lines, "\n"))
+end
+
+local function trend_column(d)
+	local trend = format.trend(d.balance, d.previous)
+	if trend == nil then return icon_cell("lms-trend") end
+	return icon_cell("lms-trend", "trend_" .. trend .. ".tga", "lms-trend-icon, lms-" .. trend,
+		_("Profit or loss in the last 12 months") .. ": " .. api.util.formatMoney(d.balance) .. "\n"
+			.. _("Profit or loss in the 12 months before") .. ": " .. api.util.formatMoney(d.previous))
+end
+
 local function render_line(r)
 	local d = r.data
 	local children = {}
-	if settings.enabled("cargo") then children[#children + 1] = cargo_column(d.cargo) end
-	if settings.enabled("vehicles") then
+	local young = format.is_young(d.oldest, r.now, r.year)
+	local elsewhere = sj_line_view.columns() -- shown by another mod in the same row
+	if settings.enabled("health") then children[#children + 1] = health_column(d, young) end
+	if settings.enabled("cargo") and not elsewhere.cargo then children[#children + 1] = cargo_column(d.cargo) end
+	if settings.enabled("vehicles") and not elsewhere.vehicles then
 		local style = format.count_style(d.vehicles, settings.enabled("aging") and d.aging or 0)
 		local class, tooltip = "font-scale-body, lms-count", _("Vehicles")
 		if style == "negative" then class = "font-scale-body, negative, lms-count" end
@@ -110,8 +165,7 @@ local function render_line(r)
 		end
 		children[#children + 1] = text(tostring(d.vehicles), class, tooltip)
 	end
-	if settings.enabled("balance") then
-		local young = format.is_young(d.oldest, r.now, r.year)
+	if settings.enabled("balance") and not elsewhere.balance then
 		local style = format.balance_style(d.balance, young)
 		local class = "font-scale-body, lms-money"
 		if style == "negative" then class = "font-scale-body, negative, lms-money" end
@@ -121,12 +175,18 @@ local function render_line(r)
 		children[#children + 1] = text(api.util.getAppConfig().moneyPrefix .. api.util.formatKMB(d.balance),
 			class, tooltip)
 	end
+	if settings.enabled("trend") then children[#children + 1] = trend_column(d) end
 	if settings.enabled("line_load") then
 		-- blank without capacity, and until the first read after the column is switched on
 		local fraction = d.capacity and format.load_fraction(d.load, d.capacity)
 		children[#children + 1] = text(fraction and api.util.toStringPercentPrecision(fraction, 0) or "",
 			"font-scale-body, lms-load", fraction and lang_util.format(_("On board now: {load} of {capacity}"),
 				{ load = string.format("%.0f", d.load), capacity = string.format("%.0f", d.capacity) }) or nil)
+	end
+	if settings.enabled("waiting") then
+		-- blank for a line without passengers, or with a broken stop
+		children[#children + 1] = text(d.waiting and string.format("%.0f", d.waiting) or "",
+			"font-scale-body, lms-waiting", d.waiting and _("Passengers waiting for this line now") or nil)
 	end
 	return horizontal(children, "lms-info")
 end

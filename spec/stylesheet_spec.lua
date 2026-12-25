@@ -1,6 +1,9 @@
 -- The stylesheet selects this mod's own recipe and classes, plus a fixed list of the game's own
 -- elements in the Line Manager window (agreed exception, 2026-11-29).
 local GAME_RULES = {
+	["#menu.management R::ManagerWindowContent"] = true,
+	["#menu.management R::LineAndDepotListEntry Button!row"] = true,
+	["#menu.management !alv-wide-pad"] = true, -- SJ Line Manager UI's
 	["#menu.management R::LineAndDepotListEntry Button!name"] = true,
 	["#menu.management R::VehicleManager R::ToggleSelectVehicle"] = true,
 	["#menu.management R::VehicleManager R::VehicleLineSmall"] = true,
@@ -36,6 +39,17 @@ describe("stylesheets", function()
 				assert.is_truthy(stripped:find("!lms%-"), rule[1])
 			end
 		end
+	end)
+	it("let the window and the rows grow, as SJ Line Manager UI needs", function()
+		local set = {}
+		for _i, rule in ipairs(load_rules()) do set[rule[1]] = rule[2] end
+		local content = set["#menu.management R::ManagerWindowContent"]
+		assert.same({ 780, -1 }, content.minSize)
+		assert.same({ 1016, 894 }, content.maxSize)
+		local row = set["#menu.management R::LineAndDepotListEntry Button!row"]
+		assert.same({ -1, -1 }, row.size)
+		assert.same({ 770, -1 }, row.minSize)
+		assert.same({ 590, 1 }, set["#menu.management !alv-wide-pad"].size)
 	end)
 	it("gives the cargo column a fixed width", function()
 		for _i, rule in ipairs(load_rules()) do
