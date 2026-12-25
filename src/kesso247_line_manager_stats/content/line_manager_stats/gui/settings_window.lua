@@ -33,7 +33,7 @@ local BUTTON_EXTRA = 16 -- a button is this much wider than the width it is give
 local BUTTON_GAP = 4
 local MIN_BUTTON = 116 -- a button's whole width
 local LABEL_GAP = 24
-local MIN_LABEL = 320 -- room for the help under the name; both grow with the text size
+local MIN_LABEL = 320 -- room for the help under the name
 
 local function text(value, color, tooltip, width)
 	local style = { color = color }
@@ -87,8 +87,7 @@ end
 
 --- The widths every row uses in the game's language.
 local function measure()
-	local scale = text_width.font_size() / 14
-	local label, button = math.ceil(MIN_LABEL * scale), math.ceil(MIN_BUTTON * scale)
+	local label, button = MIN_LABEL, MIN_BUTTON
 	for _i, column in ipairs(settings.COLUMNS) do label = math.max(label, width_of(settings.name(column))) end
 	for _i, value in ipairs({ _("Off"), _("On") }) do button = math.max(button, width_of(value) + 20) end
 	return { label = label, button = button, row = label + LABEL_GAP + 2 * button + BUTTON_GAP }
