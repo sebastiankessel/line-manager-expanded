@@ -41,6 +41,7 @@ rm -rf "${staging:?}/$name"
 if [ "$remove" -eq 1 ]; then
 	echo "removed  $name"
 else
+	python3 "$(dirname "$0")/content_index.py" # a file the list lacks may not load in the game
 	cp -R "$dir" "$staging/$name"
 	echo "deployed $name -> $staging/$name"
 fi

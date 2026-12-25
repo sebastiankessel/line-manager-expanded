@@ -4,12 +4,15 @@ local MOD = "src/" .. MOD_ID
 describe("shipped mod", function()
 	it("_content.json lists every content file", function()
 		local index = read_file(MOD .. "/_content.json")
-		for _i, file in ipairs({ "install.lua", "install.script.lua", "install_early.res.lua", "install_late.res.lua",
-			"rows.lua", "rows.css.lua", "format.lua", "line_data.lua", "vehicle_data.lua", "load_order.lua",
-			"settings.lua", "log.lua", "button.res.lua", "button.script.lua", "settings_window.lua",
-			"settings.css.lua", "toolbar_icon@2x.tga" }) do
-			assert.is_truthy(index:find('"line_manager_stats/gui/' .. file .. '"', 1, true), file)
+		local count = 0
+		for _i, path in ipairs(list_files(MOD .. "/content")) do
+			local file = path:sub(#(MOD .. "/content/") + 1)
+			if not file:find("/%.") then
+				count = count + 1
+				assert.is_truthy(index:find('"' .. file .. '"', 1, true), file)
+			end
 		end
+		assert.equals(count, select(2, index:gsub('"line_manager_stats/', "")))
 	end)
 	it("every borrowed file carries the MIT notice", function()
 		for _i, file in ipairs({ "rows.lua", "rows.css.lua", "format.lua", "line_data.lua", "vehicle_data.lua", "load_order.lua" }) do
