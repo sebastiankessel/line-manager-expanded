@@ -3,6 +3,7 @@
 local GAME_RULES = {
 	["#menu.management R::ManagerWindowContent"] = true,
 	["#menu.management R::LineAndDepotListEntry Button!row"] = true,
+	["#menu.management !alv-wide-pad"] = true, -- SJ Line Manager UI's
 	["#menu.management R::LineAndDepotListEntry Button!name"] = true,
 	["#menu.management R::VehicleManager R::ToggleSelectVehicle"] = true,
 	["#menu.management R::VehicleManager R::VehicleLineSmall"] = true,
@@ -10,10 +11,10 @@ local GAME_RULES = {
 	["#menu.management R::VehicleManager R::VehicleIcon R::VehicleWidget ScrollArea!vehicle-list"] = true,
 }
 
-local function load_rules(file, find)
+local function load_rules(file)
 	mock.reset()
 	api.gui = { genericRep = {
-		find = find or function(name) return name:find("^::") and 1 or -1 end,
+		find = function() return 1 end,
 		get = function() return { data = { NeutralMedium = { 0.5, 0.5, 0.5, 1 } } } end,
 	} }
 	local rules = {}
@@ -39,21 +40,16 @@ describe("stylesheets", function()
 			end
 		end
 	end)
-	it("leave the window and row widths to SJ Line Manager UI when it is there", function()
-		local function selectors(find)
-			local set = {}
-			for _i, rule in ipairs(load_rules(nil, find)) do set[rule[1]] = rule[2] end
-			return set
-		end
-		local alone, beside = selectors(), selectors(function() return 1 end)
-		for _i, name in ipairs({ "R::ManagerWindowContent", "R::LineAndDepotListEntry Button!row", "R::LineAndDepotListEntry Button!name" }) do
-			assert.is_truthy(alone["#menu.management " .. name])
-			assert.is_nil(beside["#menu.management " .. name])
-		end
-		assert.is_nil(alone["#menu.management !alv-wide-pad"])
-		assert.same({ 590, 1 }, beside["#menu.management !alv-wide-pad"].size)
-		assert.is_truthy(selectors(function(name) if not name:find("^::") then error("no such resource") end return 1 end)
-			["#menu.management R::ManagerWindowContent"])
+	it("let the window and the rows grow, as SJ Line Manager UI needs", function()
+		local set = {}
+		for _i, rule in ipairs(load_rules()) do set[rule[1]] = rule[2] end
+		local content = set["#menu.management R::ManagerWindowContent"]
+		assert.same({ 600, -1 }, content.minSize)
+		assert.same({ 1016, 894 }, content.maxSize)
+		local row = set["#menu.management R::LineAndDepotListEntry Button!row"]
+		assert.same({ -1, -1 }, row.size)
+		assert.same({ 590, -1 }, row.minSize)
+		assert.same({ 590, 1 }, set["#menu.management !alv-wide-pad"].size)
 	end)
 	it("gives the cargo column a fixed width", function()
 		for _i, rule in ipairs(load_rules()) do

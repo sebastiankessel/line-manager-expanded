@@ -11,13 +11,6 @@
 -- (observed in game, build 40444), so nothing here can read the settings.
 local ssu = require("::/gui/main/stylesheetutil.lua")
 
---- Whether SJ Line Manager UI is in the game. A stylesheet can't read the mod list, but a mod's
--- resources are only there when it is active.
-local function sj_line_view_active()
-	local ok, id = pcall(function() return api.gui.genericRep.find("scramjet_line_view::/gui/alv_facts_replace.res") end)
-	return ok and type(id) == "number" and id >= 0
-end
-
 function data()
 	local result = {}
 	local add = ssu.makeAdder(result)
@@ -77,30 +70,25 @@ function data()
 	end
 	-- The game's own elements, in the Line Manager window only.
 	local lm = "#menu.management "
-	local beside_sj = sj_line_view_active()
-	pcall(function()
-		debugPrint("[kesso247_line_manager_stats] Line Manager sizes: " .. (beside_sj and "SJ Line Manager UI's" or "own"))
-	end)
-	if beside_sj then
-		-- SJ Line Manager UI sizes the window and the rows itself: as wide as the longest name needs, plus
-		-- a fixed room for its own columns (alv-wide-pad: 410 to 448 by text size). Fixed widths here
-		-- squeezed the names away (observed in game). That room only grows by this mod's four other
-		-- columns, 142 wide at large text.
-		add(lm .. "!alv-wide-pad", { size = { 448 + 142, 1 } })
-	else
-		-- The game's window content is 500 wide and a line row 490 (line_vehicle_mgmt.css.lua, build
-		-- 40444), which the first four columns fill. The other three need 100 more. The height is the
-		-- game's own: maxSize sets both.
-		local WIDER = 100
-		add(lm .. "R::ManagerWindowContent", { minSize = { 500 + WIDER, -1 }, maxSize = { 500 + WIDER, 894 } })
-		add(lm .. "R::LineAndDepotListEntry Button!row", { size = { 490 + WIDER, -1 } })
-		-- The name takes its natural width, so our columns started wherever the name ended, and long names pushed them under the row's hover
-		-- buttons (observed in game). A fixed name width puts the columns at the same place in every row;
-		-- a longer name is cut short, as the game already does when a row is full.
-		add(lm .. "R::LineAndDepotListEntry Button!name", { minSize = { 130, -1 } })
-		add("!font-medium " .. lm .. "R::LineAndDepotListEntry Button!name", { minSize = { 116, -1 } })
-		add("!font-large " .. lm .. "R::LineAndDepotListEntry Button!name", { minSize = { 96, -1 } })
-	end
+	-- The game's window content is 500 wide and a line row 490 (line_vehicle_mgmt.css.lua, build
+	-- 40444), which the first four columns fill. The other three need 100 more. These are least widths:
+	-- SJ Line Manager UI lets the window grow up to 1016 for long names and its own buttons, and a fixed
+	-- 600 here cut both off (observed in game; its rules are the same with 500 and 490). The list of
+	-- lines itself never widens the window. The height is the game's own: maxSize sets both.
+	local WIDER = 100
+	add(lm .. "R::ManagerWindowContent", { minSize = { 500 + WIDER, -1 }, maxSize = { 1016, 894 } })
+	add(lm .. "R::LineAndDepotListEntry Button!row", { size = { -1, -1 }, minSize = { 490 + WIDER, -1 },
+		gravity = { -1, 0.5 } })
+	-- SJ grows the window by the longest name plus a fixed room for what stands beside it (this node of
+	-- its own: 410 to 448 wide by text size). This mod's four columns beside SJ's need 142 more at large
+	-- text. Without SJ there is no such node.
+	add(lm .. "!alv-wide-pad", { size = { 448 + 142, 1 } })
+	-- The name takes its natural width, so our columns started wherever the name ended, and long names
+	-- pushed them under the row's hover buttons (observed in game). A least name width puts the columns at
+	-- the same place in every row; a longer name is cut short, as the game already does when a row is full.
+	add(lm .. "R::LineAndDepotListEntry Button!name", { minSize = { 130, -1 } })
+	add("!font-medium " .. lm .. "R::LineAndDepotListEntry Button!name", { minSize = { 116, -1 } })
+	add("!font-large " .. lm .. "R::LineAndDepotListEntry Button!name", { minSize = { 96, -1 } })
 	-- Vehicle rows: the list's table gives every column its natural width, so a long train's picture
 	-- pushed the figures past the edge (observed in game). As UI Overhaul does: caps on the check
 	-- box, line and name columns, and a fixed strip for the picture, in which a long train scrolls.

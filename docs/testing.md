@@ -21,7 +21,7 @@ each run, look for lines starting with `[kesso247_line_manager_stats]` in
 - [ ] Vehicle count orange when vehicles are past their lifespan; the tooltip count matches the red ages in the vehicle rows
 - [ ] Line Manager as smooth as before with many vehicles per line (Line load reads every vehicle)
 
-- [ ] The Line Manager is 100 wider: line list, vehicle list and line details all fill it, nothing is cut off or doubled, at small, medium and large font
+- [ ] Without SJ Line Manager UI, the Line Manager is 100 wider, also with long line names: line list, vehicle list and line details all fill it, nothing is cut off or doubled, at small, medium and large font
 - [ ] All seven columns, a problem icon and the four hover buttons fit in one line row
 - [ ] Line health: no triangle on a good line; red on a line without vehicles and on one with a loss; the tooltip gives the reasons
 - [ ] Line health: orange when half of the vehicles are past their lifespan
@@ -66,7 +66,7 @@ each run, look for lines starting with `[kesso247_line_manager_stats]` in
 - [ ] Line Manager with 100+ lines: scrolling as fast as without the mod
 - [x] UI Overhaul below this mod: our columns show; UI Overhaul's Line Manager part off, its other features on
 - [x] UI Overhaul above this mod: UI Overhaul's rows; no errors
-- [ ] With SJ Line Manager UI: line names show in full, no doubled cargo, count or balance, the columns line up, the New Line button is inside the window; the log says "Line Manager sizes: SJ Line Manager UI's"
+- [ ] With SJ Line Manager UI: line names show in full, no doubled cargo, count or balance, the columns line up, the New Line button is inside the window
 - [ ] With SJ Line Manager UI: "Short Balance" off in SJ Options brings this mod's balance back
 - [ ] UI Overhaul's "Line Manager" setting off: our columns show
 - [x] Mod added to an existing save, and removed again: the save loads, no errors
