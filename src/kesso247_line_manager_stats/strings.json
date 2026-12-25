@@ -52,7 +52,8 @@
         "Vehicles past their lifespan: {old} of {total}": "Vehicles past their lifespan: {old} of {total}",
         "Only {percent} full now": "Only {percent} full now",
         "Profit or loss in the 12 months before": "Profit or loss in the 12 months before",
-        "Passengers waiting for this line now": "Passengers waiting for this line now"
+        "Passengers waiting for this line now": "Passengers waiting for this line now",
+        "SJ Line Manager UI already shows the cargo, the vehicle count and the balance, so those columns are left out here.": "SJ Line Manager UI already shows the cargo, the vehicle count and the balance, so those columns are left out here."
     },
     "de": {
         "Line is less than a month old": "Linie ist weniger als einen Monat alt",
@@ -107,7 +108,8 @@
         "Vehicles past their lifespan: {old} of {total}": "Fahrzeuge mit erreichter Lebensdauer: {old} von {total}",
         "Only {percent} full now": "Jetzt nur zu {percent} ausgelastet",
         "Profit or loss in the 12 months before": "Gewinn oder Verlust in den 12 Monaten davor",
-        "Passengers waiting for this line now": "Passagiere, die jetzt auf diese Linie warten"
+        "Passengers waiting for this line now": "Passagiere, die jetzt auf diese Linie warten",
+        "SJ Line Manager UI already shows the cargo, the vehicle count and the balance, so those columns are left out here.": "SJ Line Manager UI zeigt Güter, Fahrzeuganzahl und Ertrag schon an, deshalb fehlen diese Spalten hier."
     },
     "fr": {
         "Line is less than a month old": "La ligne a moins d'un mois",
@@ -162,7 +164,8 @@
         "Vehicles past their lifespan: {old} of {total}": "Véhicules ayant atteint leur durée de vie : {old} sur {total}",
         "Only {percent} full now": "Remplie à {percent} seulement maintenant",
         "Profit or loss in the 12 months before": "Bénéfice ou perte sur les 12 mois précédents",
-        "Passengers waiting for this line now": "Passagers qui attendent cette ligne maintenant"
+        "Passengers waiting for this line now": "Passagers qui attendent cette ligne maintenant",
+        "SJ Line Manager UI already shows the cargo, the vehicle count and the balance, so those columns are left out here.": "SJ Line Manager UI affiche déjà le fret, le nombre de véhicules et le solde ; ces colonnes sont donc omises ici."
     },
     "it": {
         "Line is less than a month old": "La linea ha meno di un mese",
@@ -217,7 +220,8 @@
         "Vehicles past their lifespan: {old} of {total}": "Veicoli che hanno raggiunto la vita utile: {old} su {total}",
         "Only {percent} full now": "Piena solo al {percent} ora",
         "Profit or loss in the 12 months before": "Utile o perdita nei 12 mesi precedenti",
-        "Passengers waiting for this line now": "Passeggeri che aspettano ora questa linea"
+        "Passengers waiting for this line now": "Passeggeri che aspettano ora questa linea",
+        "SJ Line Manager UI already shows the cargo, the vehicle count and the balance, so those columns are left out here.": "SJ Line Manager UI mostra già le merci, il numero di veicoli e il saldo, quindi qui queste colonne sono omesse."
     },
     "es": {
         "Line is less than a month old": "La línea tiene menos de un mes",
@@ -272,7 +276,8 @@
         "Vehicles past their lifespan: {old} of {total}": "Vehículos que alcanzaron su vida útil: {old} de {total}",
         "Only {percent} full now": "Solo al {percent} de su capacidad ahora",
         "Profit or loss in the 12 months before": "Beneficio o pérdida en los 12 meses anteriores",
-        "Passengers waiting for this line now": "Pasajeros que esperan esta línea ahora"
+        "Passengers waiting for this line now": "Pasajeros que esperan esta línea ahora",
+        "SJ Line Manager UI already shows the cargo, the vehicle count and the balance, so those columns are left out here.": "SJ Line Manager UI ya muestra la carga, el número de vehículos y el saldo, así que esas columnas se omiten aquí."
     },
     "nl": {
         "Line is less than a month old": "Lijn is minder dan een maand oud",
@@ -327,7 +332,8 @@
         "Vehicles past their lifespan: {old} of {total}": "Voertuigen die hun levensduur hebben bereikt: {old} van {total}",
         "Only {percent} full now": "Nu maar {percent} vol",
         "Profit or loss in the 12 months before": "Winst of verlies in de 12 maanden daarvoor",
-        "Passengers waiting for this line now": "Passagiers die nu op deze lijn wachten"
+        "Passengers waiting for this line now": "Passagiers die nu op deze lijn wachten",
+        "SJ Line Manager UI already shows the cargo, the vehicle count and the balance, so those columns are left out here.": "SJ Line Manager UI toont de vracht, het aantal voertuigen en het saldo al, dus die kolommen zijn hier weggelaten."
     },
     "ja": {
         "Line is less than a month old": "路線は開業から1か月未満です",
@@ -382,7 +388,8 @@
         "Vehicles past their lifespan: {old} of {total}": "耐用年数に達した車両: {total}両中{old}両",
         "Only {percent} full now": "現在の積載率はわずか{percent}",
         "Profit or loss in the 12 months before": "その前の12か月の損益",
-        "Passengers waiting for this line now": "現在この路線を待っている旅客"
+        "Passengers waiting for this line now": "現在この路線を待っている旅客",
+        "SJ Line Manager UI already shows the cargo, the vehicle count and the balance, so those columns are left out here.": "貨物、車両数、損益は SJ Line Manager UI がすでに表示しているため、ここではその列を省略します。"
     },
     "ko": {
         "Line is less than a month old": "노선이 생긴 지 한 달이 안 됨",
@@ -437,7 +444,8 @@
         "Vehicles past their lifespan: {old} of {total}": "수명에 도달한 운송 수단: {total}대 중 {old}대",
         "Only {percent} full now": "현재 적재율이 {percent}에 불과함",
         "Profit or loss in the 12 months before": "그 이전 12개월 손익",
-        "Passengers waiting for this line now": "지금 이 노선을 기다리는 승객"
+        "Passengers waiting for this line now": "지금 이 노선을 기다리는 승객",
+        "SJ Line Manager UI already shows the cargo, the vehicle count and the balance, so those columns are left out here.": "SJ Line Manager UI가 이미 화물, 운송 수단 수, 손익을 표시하므로 여기서는 해당 열을 생략합니다."
     },
     "pl": {
         "Line is less than a month old": "Linia ma mniej niż miesiąc",
@@ -492,7 +500,8 @@
         "Vehicles past their lifespan: {old} of {total}": "Pojazdy, które osiągnęły żywotność: {old} z {total}",
         "Only {percent} full now": "Teraz zapełniona tylko w {percent}",
         "Profit or loss in the 12 months before": "Zysk lub strata w poprzednich 12 miesiącach",
-        "Passengers waiting for this line now": "Pasażerowie czekający teraz na tę linię"
+        "Passengers waiting for this line now": "Pasażerowie czekający teraz na tę linię",
+        "SJ Line Manager UI already shows the cargo, the vehicle count and the balance, so those columns are left out here.": "SJ Line Manager UI pokazuje już towary, liczbę pojazdów i bilans, więc te kolumny są tu pominięte."
     },
     "pt_BR": {
         "Line is less than a month old": "A linha tem menos de um mês",
@@ -547,7 +556,8 @@
         "Vehicles past their lifespan: {old} of {total}": "Veículos que atingiram a vida útil: {old} de {total}",
         "Only {percent} full now": "Só {percent} cheia agora",
         "Profit or loss in the 12 months before": "Lucro ou prejuízo nos 12 meses anteriores",
-        "Passengers waiting for this line now": "Passageiros que esperam esta linha agora"
+        "Passengers waiting for this line now": "Passageiros que esperam esta linha agora",
+        "SJ Line Manager UI already shows the cargo, the vehicle count and the balance, so those columns are left out here.": "O SJ Line Manager UI já mostra a carga, o número de veículos e o saldo, por isso essas colunas são omitidas aqui."
     },
     "ru": {
         "Line is less than a month old": "Возраст маршрута: меньше месяца",
@@ -602,7 +612,8 @@
         "Vehicles past their lifespan: {old} of {total}": "Транспорт, достигший срока службы: {old} из {total}",
         "Only {percent} full now": "Сейчас заполнен только на {percent}",
         "Profit or loss in the 12 months before": "Прибыль или убыток за предыдущие 12 месяцев",
-        "Passengers waiting for this line now": "Пассажиры, которые сейчас ждут этот маршрут"
+        "Passengers waiting for this line now": "Пассажиры, которые сейчас ждут этот маршрут",
+        "SJ Line Manager UI already shows the cargo, the vehicle count and the balance, so those columns are left out here.": "SJ Line Manager UI уже показывает груз, количество транспорта и баланс, поэтому здесь эти столбцы скрыты."
     },
     "zh_CN": {
         "Line is less than a month old": "线路开通不足一个月",
@@ -657,7 +668,8 @@
         "Vehicles past their lifespan: {old} of {total}": "已达到使用寿命的载具：{old} / {total}",
         "Only {percent} full now": "当前装载率仅 {percent}",
         "Profit or loss in the 12 months before": "之前 12 个月的盈亏",
-        "Passengers waiting for this line now": "当前等候此线路的乘客"
+        "Passengers waiting for this line now": "当前等候此线路的乘客",
+        "SJ Line Manager UI already shows the cargo, the vehicle count and the balance, so those columns are left out here.": "SJ Line Manager UI 已显示货物、载具数量和结余，因此这里省略这些列。"
     },
     "zh_TW": {
         "Line is less than a month old": "路線開通未滿一個月",
@@ -712,6 +724,7 @@
         "Vehicles past their lifespan: {old} of {total}": "已達到使用壽命的車輛：{old} / {total}",
         "Only {percent} full now": "目前裝載率僅 {percent}",
         "Profit or loss in the 12 months before": "之前 12 個月的損益",
-        "Passengers waiting for this line now": "目前等候此路線的乘客"
+        "Passengers waiting for this line now": "目前等候此路線的乘客",
+        "SJ Line Manager UI already shows the cargo, the vehicle count and the balance, so those columns are left out here.": "SJ Line Manager UI 已顯示貨物、車輛數量和收支，因此這裡省略這些欄位。"
     }
 }

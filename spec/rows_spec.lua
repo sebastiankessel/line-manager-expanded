@@ -297,8 +297,11 @@ describe("rows", function()
 	it("keeps the empty cells of a healthy line without history, so the columns line up", function()
 		line(10, { vehicles = 2, balance = 5, cargo = {}, oldest = 0 })
 		local _n, _i, _o, named = render({ entity = 10 })
-		assert.same({}, named.health.layout.children)
-		assert.same({}, named.trend.layout.children)
+		for _j, name in ipairs({ "health", "trend" }) do
+			local icon = named[name].layout.children[1]
+			assert.is_truthy(classes(icon):find("lms-none", 1, true))
+			assert.is_nil(icon.meta.tooltip)
+		end
 		assert.equals("", named.waiting.text)
 		assert.is_nil(named.waiting.meta.tooltip)
 	end)
@@ -309,8 +312,46 @@ describe("rows", function()
 		local arrow = named.trend.layout.children[1]
 		assert.is_truthy(arrow.path:find("/trend_down.tga", 1, true))
 		assert.is_truthy(classes(arrow):find("lms-down", 1, true))
-		assert.equals("Profit or loss in the 12 months before: $100", arrow.meta.tooltip)
+		assert.equals("Profit or loss in the last 12 months: $50\nProfit or loss in the 12 months before: $100", arrow.meta.tooltip)
 		assert.equals("38", named.waiting.text)
+	end)
+
+	describe("beside SJ Line Manager UI", function()
+		local function columns(params)
+			params[MOD_ID] = {}
+			mock.mod_params(params)
+			line(10, { vehicles = 2, balance = 5, cargo = { 0 }, oldest = 0, load = 5, capacity = 10, waiting = 3 })
+			local _n, info, _o, named = render({ entity = 10 })
+			assert.is_truthy(named.health and named.trend and named.waiting)
+			return info
+		end
+
+		it("leaves out the columns SJ shows", function()
+			local info = columns({ scramjet_line_view = {} })
+			assert.equals(1, #info)
+			assert.equals("50%", info[1].text)
+		end)
+		it("shows a column SJ has switched off", function()
+			assert.equals("$5", columns({ scramjet_line_view = { short_balance = 1 } })[1].text)
+		end)
+		describe("with SJ Options", function()
+			local options
+			before_each(function()
+				options = { enabled = true, line_icons = false, short_balance = true }
+				package.loaded["scramjet_mod_menu::/gui/sjm_store.lua"] = {
+					resolve = function(_mod, key, _fallback) return options[key] end,
+				}
+			end)
+			it("shows the cargo that is off there", function()
+				local info = columns({ scramjet_line_view = {}, scramjet_mod_menu = {} })
+				assert.equals(2, #info)
+				assert.equals("lms-cargo", classes(info[1]))
+			end)
+			it("shows every column when SJ is off there", function()
+				options.enabled = false
+				assert.equals(4, #columns({ scramjet_line_view = {}, scramjet_mod_menu = {} }))
+			end)
+		end)
 	end)
 
 	it("puts the health marker first", function()

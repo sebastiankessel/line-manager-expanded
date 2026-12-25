@@ -72,6 +72,9 @@ If you use other mods that change the Line Manager, this mod only works when it 
 - With **UI Overhaul**: if Line Insights is above it, the ten columns show and UI Overhaul's
   "Line Manager" part switches itself off (its other features stay). If UI Overhaul is above, its
   version of the rows is used instead.
+- With **SJ Line Manager UI**: it already shows the cargo, the vehicle count and the balance in the line
+  rows, so Line Insights leaves those three out and adds its other four. A column you switch off in SJ
+  Options comes back here. SJ sizes the window.
 - The mod relies on internals of the game's user interface, which game updates can change. If a
   part of it fails, the rows fall back to the game's own and the rest of the game keeps working.
 

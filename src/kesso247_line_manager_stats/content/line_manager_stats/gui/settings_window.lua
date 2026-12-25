@@ -15,6 +15,7 @@ local builtin = req("::/gui/main/builtin.lua")
 local styleutil = req("::/gui/main/styleutil.tl")
 local game_globals = req("::/gui/main/game_react_globals.tl")
 local settings = require(GUI .. "settings.lua")
+local sj_line_view = require(GUI .. "sj_line_view.lua")
 local log = require(GUI .. "log.lua")
 
 local text_width = require(GUI .. "text_width.lua")
@@ -150,6 +151,9 @@ local Content = react.RegisterRecipe("LmsSettingsContent", function()
 		local rows = { text(wrap(_("Hover over a column for more details."), widths.row), MUTED) }
 		if settings.available() then
 			rows[#rows + 1] = text(wrap(_("Changes are kept in this savegame."), widths.row), MUTED)
+			if sj_line_view.active() then
+				rows[#rows + 1] = text(wrap(_("SJ Line Manager UI already shows the cargo, the vehicle count and the balance, so those columns are left out here."), widths.row), AMBER)
+			end
 		else
 			rows[#rows + 1] = text(wrap(settings.reason(), widths.row), RED)
 		end

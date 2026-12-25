@@ -11,6 +11,13 @@
 -- (observed in game, build 40444), so nothing here can read the settings.
 local ssu = require("::/gui/main/stylesheetutil.lua")
 
+--- Whether SJ Line Manager UI is in the game. A stylesheet can't read the mod list, but a mod's
+-- resources are only there when it is active.
+local function sj_line_view_active()
+	local ok, id = pcall(function() return api.gui.genericRep.find("scramjet_line_view::/gui/alv_facts_replace.res") end)
+	return ok and type(id) == "number" and id >= 0
+end
+
 function data()
 	local result = {}
 	local add = ssu.makeAdder(result)
@@ -38,9 +45,9 @@ function data()
 	add(row .. "TextView!lms-waiting", { size = { 36, -1 }, textAlignment = { 1, 0.5 } })
 	-- the health marker and the trend arrow: white shapes, coloured here
 	for name, width in pairs({ health = 16, trend = 12 }) do
-		add(row .. "Component!lms-" .. name, { size = { width, 16 }, gravity = { 0, 0.5 } })
+		add(row .. "Component!lms-" .. name, { size = { width, 16 }, minSize = { width, 16 }, gravity = { 0, 0.5 } })
 		add(row .. "BoxLayout!lms-" .. name, { innerSpacing = { 0, 0 }, gravity = { 0, 0.5 }, size = { width, 16 } })
-		add(row .. "ImageView!lms-" .. name .. "-icon", { size = { width, 16 }, margin = { 0, 0, 0, 0 },
+		add(row .. "ImageView!lms-" .. name .. "-icon", { size = { width, 16 }, minSize = { width, 16 }, margin = { 0, 0, 0, 0 },
 			padding = { 0, 0, 0, 0 }, gravity = { 0, 0.5 } })
 	end
 	local RED, ORANGE = { 0.91, 0.42, 0.42, 1 }, { 1, 0.62, 0.2, 1 }
@@ -48,6 +55,7 @@ function data()
 	add(row .. "ImageView!lms-warning", { color = ORANGE })
 	add(row .. "ImageView!lms-up", { color = { 0.49, 0.77, 0.5, 1 } })
 	add(row .. "ImageView!lms-down", { color = RED })
+	add(row .. "ImageView!lms-none", { color = { 1, 1, 1, 0 } })
 	add(row .. "ImageView!lms-steady", { color = { 0.6, 0.63, 0.67, 1 } })
 	add(row .. "ImageView!lms-condition", { size = { 16, 16 }, gravity = { 0, 0.5 } })
 	add(row .. "Component!lms-condition", { size = { 16, 16 } })
@@ -69,19 +77,30 @@ function data()
 	end
 	-- The game's own elements, in the Line Manager window only.
 	local lm = "#menu.management "
-	-- The game's window content is 500 wide and a line row 490 (line_vehicle_mgmt.css.lua, build
-	-- 40444), which the first four columns fill. The other three need 100 more. The height is the
-	-- game's own: maxSize sets both.
-	local WIDER = 100
-	add(lm .. "R::ManagerWindowContent", { minSize = { 500 + WIDER, -1 }, maxSize = { 500 + WIDER, 894 } })
-	add(lm .. "R::LineAndDepotListEntry Button!row", { size = { 490 + WIDER, -1 } })
-	-- The name takes its natural width, so
-	-- our columns started wherever the name ended, and long names pushed them under the row's hover
-	-- buttons (observed in game). A fixed name width puts the columns at the same place in every row;
-	-- a longer name is cut short, as the game already does when a row is full.
-	add(lm .. "R::LineAndDepotListEntry Button!name", { minSize = { 130, -1 } })
-	add("!font-medium " .. lm .. "R::LineAndDepotListEntry Button!name", { minSize = { 116, -1 } })
-	add("!font-large " .. lm .. "R::LineAndDepotListEntry Button!name", { minSize = { 96, -1 } })
+	local beside_sj = sj_line_view_active()
+	pcall(function()
+		debugPrint("[kesso247_line_manager_stats] Line Manager sizes: " .. (beside_sj and "SJ Line Manager UI's" or "own"))
+	end)
+	if beside_sj then
+		-- SJ Line Manager UI sizes the window and the rows itself: as wide as the longest name needs, plus
+		-- a fixed room for its own columns (alv-wide-pad: 410 to 448 by text size). Fixed widths here
+		-- squeezed the names away (observed in game). That room only grows by this mod's four other
+		-- columns, 142 wide at large text.
+		add(lm .. "!alv-wide-pad", { size = { 448 + 142, 1 } })
+	else
+		-- The game's window content is 500 wide and a line row 490 (line_vehicle_mgmt.css.lua, build
+		-- 40444), which the first four columns fill. The other three need 100 more. The height is the
+		-- game's own: maxSize sets both.
+		local WIDER = 100
+		add(lm .. "R::ManagerWindowContent", { minSize = { 500 + WIDER, -1 }, maxSize = { 500 + WIDER, 894 } })
+		add(lm .. "R::LineAndDepotListEntry Button!row", { size = { 490 + WIDER, -1 } })
+		-- The name takes its natural width, so our columns started wherever the name ended, and long names pushed them under the row's hover
+		-- buttons (observed in game). A fixed name width puts the columns at the same place in every row;
+		-- a longer name is cut short, as the game already does when a row is full.
+		add(lm .. "R::LineAndDepotListEntry Button!name", { minSize = { 130, -1 } })
+		add("!font-medium " .. lm .. "R::LineAndDepotListEntry Button!name", { minSize = { 116, -1 } })
+		add("!font-large " .. lm .. "R::LineAndDepotListEntry Button!name", { minSize = { 96, -1 } })
+	end
 	-- Vehicle rows: the list's table gives every column its natural width, so a long train's picture
 	-- pushed the figures past the edge (observed in game). As UI Overhaul does: caps on the check
 	-- box, line and name columns, and a fixed strip for the picture, in which a long train scrolls.

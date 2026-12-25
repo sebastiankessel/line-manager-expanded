@@ -27,6 +27,7 @@ local format = require("kesso247_line_manager_stats::/line_manager_stats/gui/for
 local line_data = require("kesso247_line_manager_stats::/line_manager_stats/gui/line_data.lua")
 local vehicle_data = require("kesso247_line_manager_stats::/line_manager_stats/gui/vehicle_data.lua")
 local settings = require("kesso247_line_manager_stats::/line_manager_stats/gui/settings.lua")
+local sj_line_view = require("kesso247_line_manager_stats::/line_manager_stats/gui/sj_line_view.lua")
 local log = require("kesso247_line_manager_stats::/line_manager_stats/gui/log.lua")
 
 local rows = {}
@@ -101,13 +102,13 @@ local function age_text(months)
 	return lang_util.format(_("Line is {months} months old"), { months = months })
 end
 
---- An icon in a cell of fixed width; the cell alone when there is nothing to show, so the columns after
--- it stay lined up.
+--- An icon in a cell of fixed width. With nothing to show it holds the same icon, invisible, so the
+-- columns after it stay lined up (observed in game: a cell without an icon took no room).
 local function icon_cell(cell, icon, class, tooltip)
-	return builtin.Component{ meta = { class = cell }, layout = horizontal(icon and {
-		builtin.ImageView{ meta = { class = class, tooltip = tooltip }, path = ICONS .. icon,
-			scaling = builtin.type.ImageViewScaling.AutoFit },
-	} or {}, cell) }
+	return builtin.Component{ meta = { class = cell }, layout = horizontal({
+		builtin.ImageView{ meta = { class = class or (cell .. "-icon, lms-none"), tooltip = tooltip },
+			path = ICONS .. (icon or "health.tga"), scaling = builtin.type.ImageViewScaling.AutoFit },
+	}, cell) }
 end
 
 local REASONS = {
@@ -142,16 +143,18 @@ local function trend_column(d)
 	local trend = format.trend(d.balance, d.previous)
 	if trend == nil then return icon_cell("lms-trend") end
 	return icon_cell("lms-trend", "trend_" .. trend .. ".tga", "lms-trend-icon, lms-" .. trend,
-		_("Profit or loss in the 12 months before") .. ": " .. api.util.formatMoney(d.previous))
+		_("Profit or loss in the last 12 months") .. ": " .. api.util.formatMoney(d.balance) .. "\n"
+			.. _("Profit or loss in the 12 months before") .. ": " .. api.util.formatMoney(d.previous))
 end
 
 local function render_line(r)
 	local d = r.data
 	local children = {}
 	local young = format.is_young(d.oldest, r.now, r.year)
+	local elsewhere = sj_line_view.columns() -- shown by another mod in the same row
 	if settings.enabled("health") then children[#children + 1] = health_column(d, young) end
-	if settings.enabled("cargo") then children[#children + 1] = cargo_column(d.cargo) end
-	if settings.enabled("vehicles") then
+	if settings.enabled("cargo") and not elsewhere.cargo then children[#children + 1] = cargo_column(d.cargo) end
+	if settings.enabled("vehicles") and not elsewhere.vehicles then
 		local style = format.count_style(d.vehicles, settings.enabled("aging") and d.aging or 0)
 		local class, tooltip = "font-scale-body, lms-count", _("Vehicles")
 		if style == "negative" then class = "font-scale-body, negative, lms-count" end
@@ -162,7 +165,7 @@ local function render_line(r)
 		end
 		children[#children + 1] = text(tostring(d.vehicles), class, tooltip)
 	end
-	if settings.enabled("balance") then
+	if settings.enabled("balance") and not elsewhere.balance then
 		local style = format.balance_style(d.balance, young)
 		local class = "font-scale-body, lms-money"
 		if style == "negative" then class = "font-scale-body, negative, lms-money" end
