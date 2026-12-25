@@ -3,14 +3,10 @@
 --    keys "lms_" .. column in COLUMNS order. The game hands each param over as the 1-based index of
 --    the chosen value: 1 = On, 2 = Off. Read once, on the first question; a column is on unless its
 --    param says Off, also when the params cannot be read. Fixed while a game runs.
---  * In-game switches: with the Mod Settings mod (tuatara_mod_settings, mod.io 6584593) in the game,
---    its window (gear button at the top left) switches each column on and off while the game runs.
---    A switched value that differs from the Settings is kept in this mod's GUI save data, so it
---    holds for that save. Without Mod Settings nothing is switched: every column follows the Settings.
---
--- Mod Settings is reached only through its documented hub (its hub.script.tl, API version 1): a
--- table on the game's react module, field "tuataraModSettings", that the first mod to need it makes.
--- This mod requires no file of Mod Settings and hands it a page only when Mod Settings is in the game.
+--  * In-game switches: the mod's own window (settings_window.lua), opened with its button at the top
+--    of the screen (button.script.lua), switches each column on and off while the game runs. A
+--    switched value that differs from the Settings is kept in this mod's GUI save data, so it holds
+--    for that save.
 local log = require("kesso247_line_manager_stats::/line_manager_stats/gui/log.lua")
 
 local settings = {}
@@ -19,6 +15,8 @@ settings.MOD_ID = "kesso247_line_manager_stats"
 
 -- Columns, in the order of mod.json's params.
 settings.COLUMNS = { "cargo", "vehicles", "aging", "balance", "line_load", "load", "condition", "age" }
+settings.LINE_COLUMNS = { "cargo", "vehicles", "aging", "balance", "line_load" }
+settings.VEHICLE_COLUMNS = { "load", "condition", "age" }
 
 -- The names of the columns, as the params in mod.json (strings.json translates them).
 local NAMES = {
@@ -44,15 +42,22 @@ local DESCRIPTIONS = {
 	age = function() return _("Vehicle rows: the vehicle's age, red once its lifespan is reached. Hover to see how much of the lifespan is used.") end,
 }
 
+-- The short help under each name in the settings window.
+local HELP = {
+	cargo = function() return _("Icons of the cargo the line carries. Passengers come first.") end,
+	vehicles = function() return _("The number of vehicles on the line. A line without vehicles shows a red 0.") end,
+	aging = function() return _("Turns the vehicle count orange when vehicles are past their lifespan. Needs Vehicle Count.") end,
+	balance = function() return _("The profit or loss of the line in the last 12 months. Red when negative.") end,
+	line_load = function() return _("The load of all vehicles on the line now, in percent of their capacity.") end,
+	load = function() return _("The load of the vehicle now, in percent of its capacity.") end,
+	condition = function() return _("The condition icon from the vehicle window.") end,
+	age = function() return _("The age of the vehicle. Red when the lifespan is reached.") end,
+}
+
 local ON, OFF = 1, 2
-local HOST = "tuatara_mod_settings"
-local HUB_FIELD = "tuataraModSettings"
 local SAVE_VERSION = "1"
-local API_VERSION = 1
 
 local params -- this mod's params once read; false when they could not be read
-local host -- whether Mod Settings is in the game, once read
-local registered = false -- the page was handed to Mod Settings
 
 local function read_all()
 	local ok, all = pcall(function() return api.engine.config.getModParams() end)
@@ -103,39 +108,21 @@ function settings.any(columns)
 	return false
 end
 
---- Whether at least one of `columns` is on in the Settings.
-function settings.any_configured(columns)
-	for _i, column in ipairs(columns) do
-		if settings.configured(column) then return true end
-	end
-	return false
-end
-
 --- Bumped on every change of a switch, so a row that shows the columns draws them anew.
 function settings.revision()
 	return revision
 end
 
---- Whether Mod Settings is in the game with its button on (its "settingsButton" param: 1 = Off;
--- a missing value counts as On, as Mod Settings itself reads it).
-function settings.host_present()
-	if host ~= nil then return host end
-	local all = read_all()
-	local values = all and all[HOST] or nil
-	if type(values) ~= "table" then
-		host = false
-	else
-		local button = tonumber(values.settingsButton)
-		host = button == nil or button ~= 1
-	end
-	return host
-end
+--- The column's name, what it shows (in full, and in short), in the game's language.
+function settings.name(column) return NAMES[column]() end
+function settings.description(column) return DESCRIPTIONS[column]() end
+function settings.help(column) return HELP[column]() end
 
---- Whether the columns can be switched in this game: the page is in Mod Settings' hub and the
--- columns are in the Line Manager.
-function settings.switchable()
-	return registered and unavailable == nil
-end
+--- Whether the columns can be switched in this game (they are in the Line Manager).
+function settings.available() return unavailable == nil end
+
+--- Why the columns can't be switched, or nil.
+function settings.reason() return unavailable and unavailable() or nil end
 
 --- The columns can't be switched in this game (they aren't in the Line Manager): every column
 -- follows the Settings, and the window shows `reason` (a function) in place of the switches.
@@ -153,7 +140,7 @@ local function store(column, value)
 	return true
 end
 
---- Switches `column` on (true) or off (false) from the Mod Settings window.
+--- Switches `column` on (true) or off (false) from the settings window.
 function settings.set(column, on)
 	if not known(column) or unavailable ~= nil or type(on) ~= "boolean" then return end
 	if settings.enabled(column) == on then return end
@@ -163,7 +150,7 @@ function settings.set(column, on)
 	end
 end
 
---- Reads the switches kept in the save, once (Mod Settings calls it on the main thread).
+--- Reads the switches kept in the save, once (the button calls it on the game step).
 function settings.load()
 	if loaded or save_failed then return end
 	local ok, data = pcall(function() return api.gui.game.getGuiSaveData(settings.MOD_ID) end)
@@ -187,7 +174,7 @@ function settings.load()
 	if any then revision = revision + 1 end
 end
 
---- Writes a change into the save (Mod Settings calls it every frame, on the main thread).
+--- Writes a change into the save (the button calls it on every game step).
 function settings.step()
 	if not dirty or not loaded or save_failed then return end
 	dirty = false
@@ -205,59 +192,9 @@ function settings.step()
 	end
 end
 
-
-local function page()
-	local list = {}
-	for _i, column in ipairs(settings.COLUMNS) do
-		list[#list + 1] = {
-			key = "lms_" .. column,
-			name = NAMES[column],
-			description = DESCRIPTIONS[column],
-			kind = "toggle",
-			get = function() return settings.enabled(column) end,
-			set = function(value) settings.set(column, value) end,
-			available = function() return unavailable == nil end,
-			unavailableReason = function() return unavailable and unavailable() or "" end,
-		}
-	end
-	return {
-		modId = settings.MOD_ID,
-		name = function() return "Line Manager Stats" end,
-		tags = { "Enhancement" },
-		settings = list,
-		load = settings.load,
-		step = settings.step,
-		revision = settings.revision,
-	}
-end
-
---- Hands Mod Settings this mod's page when Mod Settings is in the game; true when handed.
-function settings.register()
-	if not settings.host_present() then return false end
-	-- the game's react module, the one this mod's recipes register with (require caches the module,
-	-- so this is the instance the game uses)
-	local react = require("::/gui/main/react.lua")
-	if type(react) ~= "table" then error("the game's react module was not found") end
-	local hub = react[HUB_FIELD]
-	if hub == nil then
-		hub = { apiVersion = API_VERSION, pages = {}, revision = 0 }
-		react[HUB_FIELD] = hub
-	end
-	if hub.apiVersion ~= nil and tonumber(hub.apiVersion) ~= API_VERSION then
-		log.once("Mod Settings speaks API version " .. tostring(hub.apiVersion) .. ", not " .. API_VERSION
-			.. "; the columns follow the mod's settings")
-		return false
-	end
-	if type(hub.pages) ~= "table" then hub.pages = {} end
-	hub.pages[settings.MOD_ID] = page()
-	hub.revision = (tonumber(hub.revision) or 0) + 1
-	registered = true
-	return true
-end
-
 --- Forgets everything read and switched, so the next question starts anew (specs).
 function settings.reset()
-	params, host, registered = nil, nil, false
+	params = nil
 	switched, dirty, loaded, save_failed, unavailable, revision = {}, false, false, false, nil, 0
 end
 
