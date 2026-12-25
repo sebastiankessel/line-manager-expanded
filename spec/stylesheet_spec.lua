@@ -44,11 +44,11 @@ describe("stylesheets", function()
 		local set = {}
 		for _i, rule in ipairs(load_rules()) do set[rule[1]] = rule[2] end
 		local content = set["#menu.management R::ManagerWindowContent"]
-		assert.same({ 600, -1 }, content.minSize)
+		assert.same({ 780, -1 }, content.minSize)
 		assert.same({ 1016, 894 }, content.maxSize)
 		local row = set["#menu.management R::LineAndDepotListEntry Button!row"]
 		assert.same({ -1, -1 }, row.size)
-		assert.same({ 590, -1 }, row.minSize)
+		assert.same({ 770, -1 }, row.minSize)
 		assert.same({ 590, 1 }, set["#menu.management !alv-wide-pad"].size)
 	end)
 	it("gives the cargo column a fixed width", function()

@@ -71,11 +71,15 @@ function data()
 	-- The game's own elements, in the Line Manager window only.
 	local lm = "#menu.management "
 	-- The game's window content is 500 wide and a line row 490 (line_vehicle_mgmt.css.lua, build
-	-- 40444), which the first four columns fill. The other three need 100 more. These are least widths:
+	-- 40444), which the first four columns fill. The other three need 100 more, and at 600 a name still had
+	-- only 155: "DL-T-001 | Jujuy | Veget" (observed in game, medium text). 180 more shows about 50 letters.
+	-- The room at the right end of a row is the game's: its four hover buttons (rename, colour, locate,
+	-- delete; 88 together) are invisible until the mouse is on the row, but keep their place. The waiting
+	-- column before them is blank for a line without passengers. These are least widths:
 	-- SJ Line Manager UI lets the window grow up to 1016 for long names and its own buttons, and a fixed
-	-- 600 here cut both off (observed in game; its rules are the same with 500 and 490). The list of
+	-- width here cut both off (observed in game; its rules are the same with 500 and 490). The list of
 	-- lines itself never widens the window. The height is the game's own: maxSize sets both.
-	local WIDER = 100
+	local WIDER = 280
 	add(lm .. "R::ManagerWindowContent", { minSize = { 500 + WIDER, -1 }, maxSize = { 1016, 894 } })
 	add(lm .. "R::LineAndDepotListEntry Button!row", { size = { -1, -1 }, minSize = { 490 + WIDER, -1 },
 		gravity = { -1, 0.5 } })
