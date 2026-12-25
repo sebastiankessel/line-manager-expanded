@@ -6,7 +6,7 @@ function data()
 	local add = ssu.makeAdder(result)
 	add("Window#kesso247-lms-settings", { anchorPoint = { 0.5, 0.5 }, gravity = { 0.5, 0.5 } })
 	-- stacked from the top, at the left: without a gravity the game centres the items
-	add("BoxLayout!lms-settings", { gravity = { 0, 0 }, margin = { 10, 16, 12, 12 } })
+	add("BoxLayout!lms-settings", { gravity = { 0, 0 } })
 	add("!lms-settings > *", { gravity = { 0, 0 } })
 	local ok, colors = pcall(function()
 		return api.gui.genericRep.get(api.gui.genericRep.find("::/gui/main/default_colors.gres")).data

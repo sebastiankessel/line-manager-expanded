@@ -8,6 +8,7 @@ local function find(node, kind, out)
 	out = out or {}
 	if type(node) ~= "table" then return out end
 	if node.kind == kind then out[#out + 1] = node end
+	find(node.layout, kind, out)
 	for _i, child in ipairs(node.children or {}) do find(child, kind, out) end
 	return out
 end
@@ -19,9 +20,10 @@ describe("settings button and window", function()
 		fake.react.RegisterPluginRecipe = function(_point, name, body) return fake.react.RegisterRecipe(name, body) end
 		fake.react.RegisterWrapperRecipe = function(name, _base, body) return fake.react.RegisterRecipe(name, body) end
 		builtin = { type = { Orientation = { Horizontal = 0, Vertical = 1 }, ImageViewScaling = { AutoFit = 0 } } }
-		for _i, kind in ipairs({ "BoxLayout", "Button", "CheckBox", "ImageView", "TextView", "Window" }) do
+		for _i, kind in ipairs({ "BoxLayout", "Button", "CheckBox", "Component", "ImageView", "TextView", "Window" }) do
 			builtin[kind] = function(props) props.kind = kind return props end
 		end
+		api.type.Vec4f = { new = function(...) return { ... } end }
 		shown = {}
 		GAME_MODULES = {
 			["::/gui/main/react.lua"] = fake.react,
@@ -70,10 +72,14 @@ describe("settings button and window", function()
 
 	it("shows a box per column, checked as the column is now", function()
 		mock.mod_params({ [MOD_ID] = { lms_vehicles = 2 } })
-		local boxes = find(content().render(), "CheckBox")
+		local node = content().render()
+		local boxes = find(node, "CheckBox")
+		local shown_text = {}
+		for _i, t in ipairs(find(node, "TextView")) do shown_text[(t.text:gsub("\n", " "))] = true end
 		assert.equals(#settings.COLUMNS, #boxes)
 		for i, column in ipairs(settings.COLUMNS) do
 			assert.equals(settings.name(column), boxes[i].label)
+			assert.is_true(shown_text[settings.help(column)])
 			assert.equals(column == "vehicles" and 0 or 1, boxes[i].value)
 		end
 	end)
