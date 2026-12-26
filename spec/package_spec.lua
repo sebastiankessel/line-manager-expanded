@@ -76,4 +76,9 @@ describe("version", function()
 		end
 		assert.are.equal(4, count)
 	end)
+	-- Seb (2026-12-25): the 2.0.0 entry stays under the 2.0.1 one.
+	it("lists 2.0.1 and then 2.0.0 in every description", function()
+		local text = read_file(MOD .. "/_metadata/modinfo.json")
+		assert.are.equal(4, select(2, text:gsub("<strong>v2%.0%.1 %(.-<strong>v2%.0%.0 %(", "")))
+	end)
 end)

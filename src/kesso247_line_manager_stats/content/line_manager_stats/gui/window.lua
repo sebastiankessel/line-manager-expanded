@@ -1,0 +1,73 @@
+--- Makes the Line Manager only as wide as the line columns shown now need. A stylesheet can't read the
+-- settings, so a recipe around the window's content carries a style class for the room (lms-room-0 to
+-- lms-room-20, column_widths.lua) and rows.css.lua has the widths for each. The game does the same with
+-- its own window (manager3DMode on ManagerWindowContent, line_vehicle_mgmt.css.lua).
+-- Without this recipe, or when it fails, the window keeps the width for every column.
+local react = require("::/gui/main/react.lua")
+local builtin = require("::/gui/main/builtin.lua")
+local widths = require("kesso247_line_manager_stats::/line_manager_stats/gui/column_widths.lua")
+local text_width = require("kesso247_line_manager_stats::/line_manager_stats/gui/text_width.lua")
+local settings = require("kesso247_line_manager_stats::/line_manager_stats/gui/settings.lua")
+local sj_line_view = require("kesso247_line_manager_stats::/line_manager_stats/gui/sj_line_view.lua")
+local log = require("kesso247_line_manager_stats::/line_manager_stats/gui/log.lua")
+
+local window = {}
+
+local SIZE_OF = { [14] = "small", [17] = "medium", [19] = "large" }
+
+--- The step for the columns in the rows now: those switched on, without the ones SJ Line Manager UI shows
+-- (rows.lua leaves them out). Main thread only, as sj_line_view.
+function window.step()
+	if not settings.available() then return 0 end -- another mod's rows: none of our columns
+	local elsewhere = sj_line_view.columns()
+	local shown, possible = {}, {}
+	for _i, column in ipairs(settings.LINE_COLUMNS) do
+		if not elsewhere[column] then
+			possible[#possible + 1] = column
+			if settings.enabled(column) then shown[#shown + 1] = column end
+		end
+	end
+	return widths.step(shown, possible, SIZE_OF[text_width.font_size()])
+end
+
+local function step()
+	local ok, value = pcall(window.step)
+	if ok then return value end
+	log.once("could not size the Line Manager: " .. tostring(value))
+	return widths.STEPS
+end
+
+--- Called by install.lua before the UI starts. Draws an earlier mod's version of the window inside ours
+-- (Easy Platform Choices wraps it too, and does the same with ours when it comes later).
+function window.install(replacement_api)
+	local content = require("::/gui/line_vehicle_mgmt/manager_window.tl").ManagerWindowContent
+	local id = react.GetRecipeId(content)
+	local internals = _react
+	if id == nil or type(internals) ~= "table" or type(internals.recipeReplace) ~= "table"
+		or type(internals.originalRecipeFn) ~= "table" or type(internals.originalRecipeFn[id]) ~= "function" then
+		log.once("the Line Manager window was not found; it keeps the width for every column")
+		return
+	end
+	local before, original = internals.recipeReplace[id], internals.originalRecipeFn[id]
+
+	local function draw(params)
+		if before ~= nil then
+			local ok, node = pcall(before, params)
+			if ok then return node end
+			log.once("the other mod's Line Manager window failed, drawing the game's: " .. tostring(node))
+		end
+		return original(params)
+	end
+
+	replacement_api.ReplaceRecipe(content, react.RegisterRecipe("LmsManagerWindow", function(params)
+		local shown = react.useState(step())
+		react.onStep(function() -- on the main thread, unlike a step timer
+			local now = step()
+			if now ~= shown:old() then shown:set(now) end
+		end)
+		react.setStyleClasses(widths.class(shown:old()))
+		return builtin.BoxLayout{ children = { draw(params) } }
+	end))
+end
+
+return window

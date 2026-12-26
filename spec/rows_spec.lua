@@ -366,6 +366,19 @@ describe("rows", function()
 		assert.equals(7, #rendered.children)
 	end)
 
+	it("shows exactly the columns the window has room for", function()
+		local settings, widths = load_mod("settings"), load_mod("column_widths")
+		for _j, column in ipairs(settings.LINE_COLUMNS) do
+			local own = {}
+			for _k, other in ipairs(settings.LINE_COLUMNS) do own["lms_" .. other] = other == column and 1 or 2 end
+			settings.reset()
+			mock.mod_params({ [MOD_ID] = own })
+			line(10, { vehicles = 2, balance = 5, cargo = { 0 }, oldest = 0, load = 1, capacity = 2, waiting = 3 })
+			local _i, rendered = fake.render_node(render({ entity = 10 }).children[1])
+			assert.equals(widths.of({ column }, "small") > 0 and 1 or 0, #rendered.children)
+		end
+	end)
+
 	it("reads the costly figures only for the columns that need them", function()
 		mock.mod_params({ [MOD_ID] = { lms_health = 2, lms_waiting = 2, lms_trend = 2, lms_line_load = 2 } })
 		line(10, { vehicles = 2, balance = 5, cargo = {}, oldest = 0 })

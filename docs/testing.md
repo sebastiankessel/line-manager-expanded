@@ -30,6 +30,12 @@ each run, look for lines starting with `[kesso247_line_manager_stats]` in
 - [ ] Waiting: matches the sum of the line's stops in the game; blank for a cargo line
 - [ ] Waiting: bulldoze a station of a line: the figure goes blank, no crash
 
+- [ ] Every line column off: the Line Manager is as narrow as the game's own (500), and beside SJ Line Manager UI as wide as SJ alone makes it
+- [ ] One line column on: only a little wider; the name and the figure don't overlap, and the hover buttons don't cover them
+- [ ] Every line column on: as wide as before (as in revision 16)
+- [ ] The width changes within about 2 s of a switch in this mod's window, in K247 Control Panel and in SJ Options, with the Line Manager open
+- [ ] Switching the vehicle columns does not change the width that the line list asks for
+
 ## Vehicle rows
 
 - [x] Load, condition and age show after the vehicle picture, before the problem icons

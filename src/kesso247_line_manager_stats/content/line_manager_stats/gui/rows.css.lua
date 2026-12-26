@@ -8,8 +8,10 @@
 -- Most rules select this mod's own recipe (R::LmsRowInfo). A few size the game's own elements in the
 -- Line Manager window (#menu.management), so the columns line up and fit (GAME_RULES below). Those
 -- apply even with every column switched off: stylesheets run in a state without api.engine
--- (observed in game, build 40444), so nothing here can read the settings.
+-- (observed in game, build 40444), so nothing here can read the settings. The window's width follows the
+-- columns shown through a style class that window.lua sets while the game runs.
 local ssu = require("::/gui/main/stylesheetutil.lua")
+local widths = require("kesso247_line_manager_stats::/line_manager_stats/gui/column_widths.lua")
 
 function data()
 	local result = {}
@@ -24,22 +26,23 @@ function data()
 	local own = "R::LmsManagerNotificationWidget "
 	add(own .. "BoxLayout!lms-row", { gravity = { 0, 0.5 }, innerSpacing = { 0, 0 } })
 	add(own .. "BoxLayout!lms-icons", { gravity = { 0, 0.5 } })
-	add(row .. "BoxLayout!lms-info", { innerSpacing = { 6, 0 }, margin = { 0, 4, 0, 0 }, gravity = { 0, 0.5 } })
+	add(row .. "BoxLayout!lms-info", { innerSpacing = { widths.SPACING, 0 }, margin = { 0, widths.END, 0, 0 }, gravity = { 0, 0.5 } })
 	-- three 16-wide icons and their spacing: a fixed width (on the cell and its layout), so the
 	-- columns after it line up
-	add(row .. "Component!lms-cargo", { size = { 52, -1 }, gravity = { 0, 0.5 } })
-	add(row .. "BoxLayout!lms-cargo-icons", { innerSpacing = { 2, 0 }, gravity = { 0, 0.5 }, size = { 52, -1 } })
-	add(row .. "ImageView!lms-cargo-icon", { size = { 16, 16 }, margin = { 0, 0, 0, 0 },
+	add(row .. "Component!lms-cargo", { size = { widths.CARGO, -1 }, gravity = { 0, 0.5 } })
+	add(row .. "BoxLayout!lms-cargo-icons", { innerSpacing = { widths.CARGO_GAP, 0 }, gravity = { 0, 0.5 }, size = { widths.CARGO, -1 } })
+	add(row .. "ImageView!lms-cargo-icon", { size = { widths.ICON, widths.ICON }, margin = { 0, 0, 0, 0 },
 		padding = { 0, 0, 0, 0 }, gravity = { 0, 0.5 } })
 	add(row .. "TextView!lms-cargo-more", { minSize = { 16, -1 }, textAlignment = { 0, 0.5 } })
-	add(row .. "TextView!lms-count", { size = { 28, -1 }, textAlignment = { 1, 0.5 } })
-	add(row .. "TextView!lms-money", { size = { 64, -1 }, textAlignment = { 1, 0.5 } })
-	add(row .. "TextView!lms-load", { size = { 36, -1 }, textAlignment = { 1, 0.5 } })
+	add(row .. "TextView!lms-count", { size = { widths.COUNT.small, -1 }, textAlignment = { 1, 0.5 } })
+	add(row .. "TextView!lms-money", { size = { widths.MONEY.small, -1 }, textAlignment = { 1, 0.5 } })
+	add(row .. "TextView!lms-load", { size = { widths.LOAD.small, -1 }, textAlignment = { 1, 0.5 } })
 	-- the number starts right after its icon; without the margin of the game's table texts (4 on each side)
-	add(row .. "BoxLayout!lms-queued", { innerSpacing = { 3, 0 }, gravity = { 0, 0.5 } })
-	add(row .. "TextView!lms-waiting", { size = { 36, -1 }, textAlignment = { 0, 0.5 }, margin = { 4, 4, 4, 0 } })
+	add(row .. "BoxLayout!lms-queued", { innerSpacing = { widths.WAITING_GAP, 0 }, gravity = { 0, 0.5 } })
+	add(row .. "TextView!lms-waiting", { size = { widths.WAITING.small, -1 }, textAlignment = { 0, 0.5 },
+		margin = { 4, widths.TEXT_MARGIN, 4, 0 } })
 	-- the health marker, the trend arrow and the icon before the waiting passengers: white shapes, coloured here
-	for name, width in pairs({ health = 16, trend = 12, queue = 16 }) do
+	for name, width in pairs({ health = widths.ICON, trend = widths.TREND, queue = widths.ICON }) do
 		add(row .. "Component!lms-" .. name, { size = { width, 16 }, minSize = { width, 16 }, gravity = { 0, 0.5 } })
 		add(row .. "BoxLayout!lms-" .. name, { innerSpacing = { 0, 0 }, gravity = { 0, 0.5 }, size = { width, 16 } })
 		add(row .. "ImageView!lms-" .. name .. "-icon", { size = { width, 16 }, minSize = { width, 16 }, margin = { 0, 0, 0, 0 },
@@ -62,35 +65,40 @@ function data()
 	end
 	-- an orange between the normal colour and the game's red ("negative"). Only a colour: it needs no room.
 	add(row .. "TextView!lms-aging", { color = ORANGE })
-	-- wider figures at medium and large text, where "$-199 K" lost its last letter (observed by
-	-- UI Overhaul in game)
-	for font, widths in pairs({ medium = { 30, 72, 40, 64, 40 }, large = { 34, 84, 46, 74, 46 } }) do
-		add("!font-" .. font .. " " .. row .. "TextView!lms-count", { size = { widths[1], -1 } })
-		add("!font-" .. font .. " " .. row .. "TextView!lms-money", { size = { widths[2], -1 } })
-		add("!font-" .. font .. " " .. row .. "TextView!lms-load", { size = { widths[3], -1 } })
-		add("!font-" .. font .. " " .. row .. "TextView!lms-age", { minSize = { widths[4], -1 } })
-		add("!font-" .. font .. " " .. row .. "TextView!lms-waiting", { size = { widths[5], -1 } })
+	for font, age in pairs({ medium = 64, large = 74 }) do
+		local text = "!font-" .. font .. " " .. row .. "TextView!lms-"
+		add(text .. "count", { size = { widths.COUNT[font], -1 } })
+		add(text .. "money", { size = { widths.MONEY[font], -1 } })
+		add(text .. "load", { size = { widths.LOAD[font], -1 } })
+		add(text .. "waiting", { size = { widths.WAITING[font], -1 } })
+		add(text .. "age", { minSize = { age, -1 } })
 	end
 	-- The game's own elements, in the Line Manager window only.
 	local lm = "#menu.management "
-	-- The game's window content is 500 wide and a line row 490 (line_vehicle_mgmt.css.lua, build
-	-- 40444), which the first four columns fill. The other three need 100 more, and at 600 a name still had
-	-- only 155: "DL-T-001 | Jujuy | Veget" (observed in game, medium text). 180 more shows about 50 letters,
-	-- and 22 are for the icon of the waiting column.
 	-- The room at the right end of a row is the game's: its four hover buttons (rename, colour, locate,
 	-- delete; 88 together) are invisible until the mouse is on the row, but keep their place. The waiting
 	-- column before them is blank for a line without passengers. These are least widths:
 	-- SJ Line Manager UI lets the window grow up to 1016 for long names and its own buttons, and a fixed
 	-- width here cut both off (observed in game; its rules are the same with 500 and 490). The list of
 	-- lines itself never widens the window. The height is the game's own: maxSize sets both.
-	local WIDER = 302
-	add(lm .. "R::ManagerWindowContent", { minSize = { 500 + WIDER, -1 }, maxSize = { 1016, 894 } })
-	add(lm .. "R::LineAndDepotListEntry Button!row", { size = { -1, -1 }, minSize = { 490 + WIDER, -1 },
+	-- First the room for every column (column_widths.lua) ...
+	add(lm .. "R::ManagerWindowContent", { minSize = { widths.WINDOW + widths.WIDER, -1 }, maxSize = widths.MAX })
+	add(lm .. "R::LineAndDepotListEntry Button!row", { size = { -1, -1 }, minSize = { widths.ROW + widths.WIDER, -1 },
 		gravity = { -1, 0.5 } })
-	-- SJ grows the window by the longest name plus a fixed room for what stands beside it (this node of
-	-- its own: 410 to 448 wide by text size). This mod's four columns beside SJ's need 164 more at large
-	-- text. Without SJ there is no such node.
-	add(lm .. "!alv-wide-pad", { size = { 448 + 164, 1 } })
+	-- SJ's node for the room beside the longest name; without SJ there is no such node
+	add(lm .. "!alv-wide-pad", { size = { widths.SJ_FULL, 1 } })
+	-- ... then less of it while some are hidden: window.lua puts the class on the recipe around the content.
+	-- Each selector has more parts than the one it narrows, and than SJ's, so it wins in any loading order.
+	for step = 0, widths.STEPS - 1 do
+		local room = lm .. "R::LmsManagerWindow!" .. widths.class(step) .. " "
+		local wider = widths.wider(step)
+		add(room .. "R::ManagerWindowContent", { minSize = { widths.WINDOW + wider, -1 } })
+		add(room .. "R::LineAndDepotListEntry Button!row", { minSize = { widths.ROW + wider, -1 } })
+		for _i, size in ipairs(widths.SIZES) do
+			local font = size == "small" and "" or "!font-" .. size .. " "
+			add(font .. room .. "!alv-wide-pad", { size = { widths.sj_pad(step, size), 1 } })
+		end
+	end
 	-- The name takes its natural width, so our columns started wherever the name ended, and long names
 	-- pushed them under the row's hover buttons (observed in game). A least name width puts the columns at
 	-- the same place in every row; a longer name is cut short, as the game already does when a row is full.
