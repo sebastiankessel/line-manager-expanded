@@ -34,6 +34,8 @@ describe("stylesheets", function()
 		assert.is_true(#rules > 10)
 		for _i, rule in ipairs(rules) do
 			local stripped = rule[1]:gsub("^!font%-%a+ ", "")
+			-- the same elements under the class for the columns shown (window.lua)
+			stripped = stripped:gsub("^(#menu%.management )R::LmsManagerWindow!lms%-room%-%d+ ", "%1")
 			if not GAME_RULES[stripped] then
 				assert.is_truthy(stripped:find("^R::Lms%a+ "), rule[1])
 				assert.is_truthy(stripped:find("!lms%-"), rule[1])
@@ -50,6 +52,28 @@ describe("stylesheets", function()
 		assert.same({ -1, -1 }, row.size)
 		assert.same({ 792, -1 }, row.minSize)
 		assert.same({ 612, 1 }, set["#menu.management !alv-wide-pad"].size)
+	end)
+	it("narrow them while columns are hidden, down to the game's and SJ's own widths", function()
+		local set = {}
+		for _i, rule in ipairs(load_rules()) do set[rule[1]] = rule[2] end
+		local room = "#menu.management R::LmsManagerWindow!lms-room-"
+		assert.same({ 500, -1 }, set[room .. "0 R::ManagerWindowContent"].minSize)
+		assert.same({ 490, -1 }, set[room .. "0 R::LineAndDepotListEntry Button!row"].minSize)
+		assert.same({ 410, 1 }, set[room .. "0 !alv-wide-pad"].size)
+		assert.same({ 427, 1 }, set["!font-medium " .. room .. "0 !alv-wide-pad"].size)
+		assert.same({ 448, 1 }, set["!font-large " .. room .. "0 !alv-wide-pad"].size)
+		-- each step a little wider, and never as wide as with every column
+		for step = 1, 19 do
+			for _i, rule in ipairs({ { "R::ManagerWindowContent", "minSize", 802 },
+				{ "R::LineAndDepotListEntry Button!row", "minSize", 792 }, { "!alv-wide-pad", "size", 612 } }) do
+				for _j, font in ipairs(rule[3] == 612 and { "", "!font-medium ", "!font-large " } or { "" }) do
+					local before = set[font .. room .. (step - 1) .. " " .. rule[1]][rule[2]][1]
+					local width = set[font .. room .. step .. " " .. rule[1]][rule[2]][1]
+					assert.is_true(before < width and width < rule[3], font .. rule[1] .. " " .. step)
+				end
+			end
+		end
+		assert.is_nil(set[room .. "20 R::ManagerWindowContent"]) -- the rules without a class
 	end)
 	it("gives the cargo column a fixed width", function()
 		for _i, rule in ipairs(load_rules()) do

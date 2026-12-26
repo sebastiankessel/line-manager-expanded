@@ -37,6 +37,15 @@ describe("settings", function()
 		assert.is_false(settings.any({ "load", "condition", "age" }))
 		assert.is_true(settings.any({ "cargo", "load" }))
 	end)
+	it("every line column that stands in the row has a width, and only those", function()
+		local widths = load_mod("column_widths")
+		for _i, size in ipairs(widths.SIZES) do
+			for _j, column in ipairs(settings.LINE_COLUMNS) do
+				assert.equals(column ~= "aging", widths.of({ column }, size) > 0)
+			end
+			assert.equals(0, widths.of(settings.VEHICLE_COLUMNS, size))
+		end
+	end)
 	it("mod.json params match COLUMNS in order", function()
 		local json = read_file("src/kesso247_line_manager_stats/mod.json")
 		local last = 0

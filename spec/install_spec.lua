@@ -1,5 +1,5 @@
 local install
-local ids, widget, other_recipe, installs, rapi
+local ids, widget, other_recipe, installs, windows, rapi
 
 local function call_as(mod, recipe, replacement)
 	local caller = load("local rapi, recipe, replacement = ...; rapi.ReplaceRecipe(recipe, replacement)",
@@ -30,6 +30,10 @@ describe("install", function()
 		installs = 0
 		package.loaded[MOD_ID .. "::/line_manager_stats/gui/rows.lua"] = {
 			install = function(api_table) installs = installs + 1; assert(api_table == rapi) end,
+		}
+		windows = 0
+		package.loaded[MOD_ID .. "::/line_manager_stats/gui/window.lua"] = {
+			install = function(api_table) windows = windows + 1; assert(api_table == rapi) end,
 		}
 		install = load_mod("install")
 		rapi = { ReplaceRecipe = function(recipe, replacement) _react.recipeReplace[ids[recipe]] = replacement end }
@@ -188,5 +192,24 @@ describe("install", function()
 		install.late(rapi)
 		assert.is_false(settings.available())
 		assert.is_truthy(settings.reason():find("game log", 1, true))
+	end)
+
+	it("sizes the window whether or not this mod's rows are used", function()
+		install.early(rapi)
+		install.late(rapi)
+		assert.equals(1, windows)
+		call_as("ui_overhaul_1", widget, function() end)
+		install.late(rapi)
+		assert.equals(1, installs)
+		assert.equals(2, windows)
+	end)
+
+	it("keeps the columns when the window can't be sized", function()
+		package.loaded[MOD_ID .. "::/line_manager_stats/gui/window.lua"].install = function() error("nope") end
+		install.early(rapi)
+		install.late(rapi)
+		assert.equals(1, installs)
+		assert.is_true(load_mod("settings").available())
+		assert.equals(1, count("could not size the Line Manager window"))
 	end)
 end)
