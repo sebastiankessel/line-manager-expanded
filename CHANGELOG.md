@@ -6,7 +6,7 @@ when Seb moves the version (it replaces the entry in each description's changelo
 in `modinfo.json` shows only "X.Y"). Revisions in between leave the changelog alone. The date is
 the upload date, added once the version is uploaded.
 
-## Version 2.0.1 (patch, revision 17)
+## Version 2.0.1 (patch, revision 17, uploaded 2026-12-26)
 
 - The Line Manager takes less space when you hide line columns. With all of them hidden, this mod adds no extra width.
 - The width changes while you play, as soon as you switch a column on or off.
