@@ -1,4 +1,4 @@
---- SJ Line Manager UI by ScramJet (mod id scramjet_line_view, read at its revision 25) puts its own
+--- SJ Line Manager UI by ScramJet (mod id scramjet_line_view, read at its revision 31) puts its own
 -- cargo icons, vehicle count and balance into the line rows, beside this mod's columns. The two replace
 -- different things, so neither mod notices the other. This module says which of this mod's columns SJ
 -- already shows; rows.lua leaves those out. (rows.css.lua lets the window grow as wide as SJ asks;
