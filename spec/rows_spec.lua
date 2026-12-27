@@ -506,6 +506,18 @@ describe("rows", function()
 			assert.is_true(row.ours())
 		end)
 
+		it("shows only SJ's when they were switched on while the Line Manager was closed", function()
+			options.line_icons = false
+			new_row().wait(3)
+			clock = clock + 60 -- closed: nothing is drawn and no step runs
+			options.line_icons = true
+			load_mod("window").step() -- opened again
+			local row = new_row()
+			assert.is_true(row.sj())
+			row.wait(4)
+			assert.is_false(row.ours())
+		end)
+
 		it("reads SJ's options only on the main thread", function()
 			local row = new_row()
 			options.line_icons = false

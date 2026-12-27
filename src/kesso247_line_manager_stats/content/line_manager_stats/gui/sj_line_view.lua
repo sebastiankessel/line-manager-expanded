@@ -66,14 +66,15 @@ end
 local function update(max_age)
 	local now = seconds()
 	if cached == nil or now < at or now - at > max_age then
-		local before = cached
+		local before, last = cached, at
 		cached, at = read(), now
 		if not cached.cargo then
 			icons_since = nil
 		elseif before == nil then
 			icons_since = -math.huge -- never seen off
 		elseif icons_since == nil or icons_since > now then
-			icons_since = now
+			-- After a longer pause the Line Manager was closed: no row was drawn, so SJ holds no older "off" either
+			icons_since = now - last > SJ_CACHE and last or now
 		end
 		if before == nil or not same(before, cached) then revision = revision + 1 end
 	end
