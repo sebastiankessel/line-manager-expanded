@@ -35,10 +35,10 @@ local NAMES = {
 
 -- What each column does: the params' tooltips in mod.json.
 local DESCRIPTIONS = {
-	health = function() return _("Line rows: a warning triangle on a line that needs attention; hover over it for the reasons. Red: the line has no vehicles, or it lost money over the last 12 months. Orange: half of its vehicles are past their lifespan, or it is full and more passengers wait than its vehicles can hold.") end,
+	health = function() return _("Line rows: a warning triangle on a line that needs attention; hover over it for the reasons. Red: the line has no vehicles, or it lost money over the last 12 months. Orange: half of its vehicles are past their lifespan, or it is full and more passengers wait than its vehicles can hold. A reason counts only while its column is on. With Vehicle Count off, one vehicle past its lifespan is enough.") end,
 	cargo = function() return _('Line rows: icons of what the line carries, passengers first. With more than three cargo types, two icons and "+N"; hover over an icon or "+N" for the cargo names.') end,
 	vehicles = function() return _("Line rows: the number of vehicles on the line. A line without vehicles shows a red 0.") end,
-	aging = function() return _("Line rows: turns the vehicle count orange when vehicles are past their lifespan. Hover to see how many. Needs Vehicle Count.") end,
+	aging = function() return _("Line rows: turns the vehicle count orange when vehicles are past their lifespan. Hover to see how many. Needs Vehicle Count or Line Health.") end,
 	balance = function() return _("Line rows: the line's profit or loss over the last 12 months, red when negative. Grey for a line younger than a year, whose figure covers only part of the period; hover for the exact amount and the line's age.") end,
 	trend = function() return _("Line rows: an arrow that compares the last 12 months with the 12 months before. A dash means a change of less than 10%. Blank until the line has run for two years.") end,
 	line_load = function() return _("Line rows: how full all the vehicles of the line are right now, in percent of their capacity. Blank for a line without capacity.") end,
@@ -53,7 +53,7 @@ local HELP = {
 	health = function() return _("A triangle on a line that needs attention. Hover over it for the reasons.") end,
 	cargo = function() return _("Icons of the cargo the line carries. Passengers come first.") end,
 	vehicles = function() return _("The number of vehicles on the line. A line without vehicles shows a red 0.") end,
-	aging = function() return _("Turns the vehicle count orange when vehicles are past their lifespan. Needs Vehicle Count.") end,
+	aging = function() return _("Turns the vehicle count orange when vehicles are past their lifespan. Needs Vehicle Count or Line Health.") end,
 	balance = function() return _("The profit or loss of the line in the last 12 months. Red when negative.") end,
 	trend = function() return _("An arrow that compares the last 12 months with the 12 months before.") end,
 	line_load = function() return _("The load of all vehicles on the line now, in percent of their capacity.") end,
