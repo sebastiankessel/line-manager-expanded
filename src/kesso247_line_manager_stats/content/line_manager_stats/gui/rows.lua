@@ -67,8 +67,8 @@ local function read(entity)
 		if not settings.any(LINE_COLUMNS) then return { entity = entity, kind = "off", rev = rev } end
 		local t = now()
 		local d = line_data.read(entity, t, {
-			load = settings.enabled("line_load") or settings.enabled("health"),
-			waiting = settings.enabled("waiting") or settings.enabled("health"),
+			load = settings.enabled("line_load") or (settings.enabled("health") and settings.enabled("waiting")),
+			waiting = settings.enabled("waiting"),
 			previous = settings.enabled("trend"),
 		})
 		return d and { entity = entity, kind = "line", data = d, now = t, year = api.util.getDefaultYearDuration(),
@@ -132,8 +132,10 @@ local REASONS = {
 }
 
 local function health_column(d, young)
+	local on = {}
+	for _i, column in ipairs(settings.LINE_COLUMNS) do on[column] = settings.enabled(column) end
 	local level, reasons = format.health({ vehicles = d.vehicles, aging = d.aging, balance = d.balance, young = young,
-		load = d.load, capacity = d.capacity, waiting = d.waiting })
+		load = d.load, capacity = d.capacity, waiting = d.waiting }, on)
 	if level == nil then return icon_cell("lms-health") end
 	local lines = {}
 	for i, reason in ipairs(reasons) do lines[i] = REASONS[reason](d) end
