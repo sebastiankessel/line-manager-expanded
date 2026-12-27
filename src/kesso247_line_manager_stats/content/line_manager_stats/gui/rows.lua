@@ -59,9 +59,10 @@ end
 -- Each result names its entity: the list can reuse a row for another entity, and until the timer
 -- reads again the state still holds the previous entity's figures. Each also carries the settings'
 -- revision, so a column switched in the settings window shows or goes at the next read (the
--- timer keeps a state only when it differs from the last one).
+-- timer keeps a state only when it differs from the last one). The same goes for SJ's switches; only
+-- their number is read here, because this does not run on the main thread.
 local function read(entity)
-	local rev = settings.revision()
+	local rev = settings.revision() .. "/" .. sj_line_view.revision()
 	if line_data.is_line(entity) then
 		if not settings.any(LINE_COLUMNS) then return { entity = entity, kind = "off", rev = rev } end
 		local t = now()
@@ -147,13 +148,17 @@ local function trend_column(d)
 			.. _("Profit or loss in the 12 months before") .. ": " .. api.util.formatMoney(d.previous))
 end
 
-local function render_line(r)
+--- `sj_icons`: SJ put its cargo icons into this row when the game drew it. Without them ours stay, even
+-- when SJ's switch is on by now: SJ adds its icons only when the row is drawn again. `key`: the row's own table.
+local function render_line(r, sj_icons, key)
 	local d = r.data
 	local children = {}
 	local young = format.is_young(d.oldest, r.now, r.year)
 	local elsewhere = sj_line_view.columns() -- shown by another mod in the same row
 	if settings.enabled("health") then children[#children + 1] = health_column(d, young) end
-	if settings.enabled("cargo") and not elsewhere.cargo then children[#children + 1] = cargo_column(d.cargo) end
+	local cargo = settings.enabled("cargo") and not (sj_icons and sj_line_view.icons_on())
+	if cargo then children[#children + 1] = cargo_column(d.cargo) end
+	sj_line_view.keep(key, cargo and elsewhere.cargo)
 	if settings.enabled("vehicles") and not elsewhere.vehicles then
 		local style = format.count_style(d.vehicles, settings.enabled("aging") and d.aging or 0)
 		local class, tooltip = "font-scale-body, lms-count", _("Vehicles")
@@ -225,13 +230,15 @@ end
 
 -- The row's columns. The hook comes first and is declared on every render; its callback catches
 -- every error, so the hook is never left half declared. Rendering is guarded on its own.
-local RowInfo = react.RegisterRecipe("LmsRowInfo", function(entity)
+local RowInfo = react.RegisterRecipe("LmsRowInfo", function(entity, sj_icons)
 	local state = engine_react_util.useStepStateTimer(function()
 		local ok, r = pcall(read, entity)
 		if ok then return r end
 		return { entity = entity, kind = "error", message = tostring(r) }
 	end, REFRESH)
+	local key = react.useState({}):old() -- the same table as long as the row lives
 	local ok, node = pcall(function()
+		sj_line_view.keep(key, false) -- a reused row; render_line notes it again
 		local r = state:old()
 		-- nothing until this row's own entity has been read (a reused row; see `read`)
 		if r == nil or r.entity ~= entity then return horizontal({}, "lms-info") end
@@ -241,7 +248,7 @@ local RowInfo = react.RegisterRecipe("LmsRowInfo", function(entity)
 		end
 		-- an empty layout without lms-info's margin: the row looks as without the mod
 		if r.kind == "off" then return horizontal({}, "lms-off") end
-		if r.kind == "line" then return render_line(r) end
+		if r.kind == "line" then return render_line(r, sj_icons, key) end
 		return render_vehicle(r)
 	end)
 	if ok then return node end
@@ -269,7 +276,9 @@ local Replacement = react.RegisterRecipe("LmsManagerNotificationWidget", functio
 	local children = {}
 	local ok, err = pcall(function()
 		local entity = type(params) == "table" and params.entity or params
-		if row_kind(entity) then children[#children + 1] = RowInfo(entity) end
+		-- this runs when the game draws the row, as SJ's part of it does
+		local kind = row_kind(entity)
+		if kind then children[#children + 1] = RowInfo(entity, kind == "line" and sj_line_view.icons_drawn()) end
 	end)
 	if not ok then log.once("could not set up a row: " .. tostring(err)) end
 	local node = original(params)

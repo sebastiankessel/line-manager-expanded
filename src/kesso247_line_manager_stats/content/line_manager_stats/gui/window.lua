@@ -16,13 +16,14 @@ local window = {}
 local SIZE_OF = { [14] = "small", [17] = "medium", [19] = "large" }
 
 --- The step for the columns in the rows now: those switched on, without the ones SJ Line Manager UI shows
--- (rows.lua leaves them out). Main thread only, as sj_line_view.
+-- (rows.lua leaves them out). Our cargo icons count as long as a row still shows them beside SJ's switch.
+-- Main thread only, as sj_line_view.
 function window.step()
 	if not settings.available() then return 0 end -- another mod's rows: none of our columns
 	local elsewhere = sj_line_view.columns()
 	local shown, possible = {}, {}
 	for _i, column in ipairs(settings.LINE_COLUMNS) do
-		if not elsewhere[column] then
+		if not elsewhere[column] or (column == "cargo" and sj_line_view.kept()) then
 			possible[#possible + 1] = column
 			if settings.enabled(column) then shown[#shown + 1] = column end
 		end
