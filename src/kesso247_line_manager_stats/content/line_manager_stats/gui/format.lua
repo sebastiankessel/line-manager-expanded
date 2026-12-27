@@ -80,18 +80,25 @@ local EMPTY = 0.25 -- below this load, an extra reason on a line that already ha
 --   orange: at least half the vehicles past their lifespan, or nearly full with more passengers
 --           waiting than all its vehicles can hold
 -- A few old vehicles or a low load (which can be chance) are only reasons beside one of these.
-function format.health(line)
-	if line.vehicles == 0 then return "problem", { "no_vehicles" } end
-	local loss = line.balance < 0 and not line.young
+-- `on` (column -> true; nil: all) are the columns that are switched on. What is off is no reason and gives no
+-- marker (Seb, 2026-12-27). With the vehicle count off, nothing turns orange for a few old vehicles, so one is enough.
+function format.health(line, on)
+	on = on or { vehicles = true, aging = true, balance = true, line_load = true, waiting = true }
+	if line.vehicles == 0 then
+		if on.vehicles then return "problem", { "no_vehicles" } end
+		return nil, {}
+	end
+	local loss = on.balance and line.balance < 0 and not line.young
+	local aging = on.aging and line.aging or 0
 	local fraction = line.capacity and format.load_fraction(line.load, line.capacity)
-	local crowded = fraction ~= nil and fraction >= FULL and line.waiting ~= nil and line.waiting > line.capacity
-	local old = line.aging * 2 >= line.vehicles
+	local crowded = on.waiting and fraction ~= nil and fraction >= FULL and line.waiting ~= nil and line.waiting > line.capacity
+	local old = aging > 0 and (aging * 2 >= line.vehicles or not on.vehicles)
 	if not (loss or crowded or old) then return nil, {} end
 	local reasons = {}
 	if loss then reasons[#reasons + 1] = "loss" end
 	if crowded then reasons[#reasons + 1] = "crowded" end
-	if line.aging > 0 then reasons[#reasons + 1] = "aging" end
-	if fraction ~= nil and fraction < EMPTY then reasons[#reasons + 1] = "empty" end
+	if aging > 0 then reasons[#reasons + 1] = "aging" end
+	if on.line_load and fraction ~= nil and fraction < EMPTY then reasons[#reasons + 1] = "empty" end
 	return loss and "problem" or "warning", reasons
 end
 

@@ -7,7 +7,7 @@
         {
             "key": "lms_health",
             "name": "Line Health",
-            "tooltip": "Line rows: a warning triangle on a line that needs attention; hover over it for the reasons. Red: the line has no vehicles, or it lost money over the last 12 months. Orange: half of its vehicles are past their lifespan, or it is full and more passengers wait than its vehicles can hold.",
+            "tooltip": "Line rows: a warning triangle on a line that needs attention; hover over it for the reasons. Red: the line has no vehicles, or it lost money over the last 12 months. Orange: half of its vehicles are past their lifespan, or it is full and more passengers wait than its vehicles can hold. A reason counts only while its column is on. With Vehicle Count off, one vehicle past its lifespan is enough.",
             "uiType": "Button",
             "values": [
                 "On",
@@ -40,7 +40,7 @@
         {
             "key": "lms_aging",
             "name": "Aging Vehicles",
-            "tooltip": "Line rows: turns the vehicle count orange when vehicles are past their lifespan. Hover to see how many. Needs Vehicle Count.",
+            "tooltip": "Line rows: turns the vehicle count orange when vehicles are past their lifespan. Hover to see how many. Needs Vehicle Count or Line Health.",
             "uiType": "Button",
             "values": [
                 "On",
@@ -132,7 +132,7 @@
     "preRunScript": {
         "fileName": ""
     },
-    "revision": 18,
+    "revision": 19,
     "runScript": {
         "fileName": ""
     },

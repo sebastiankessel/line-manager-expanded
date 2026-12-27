@@ -301,6 +301,15 @@ describe("rows", function()
 			icon.meta.tooltip)
 	end)
 
+	it("keeps what is switched off out of the marker's tooltip", function()
+		mock.mod_params({ [MOD_ID] = { lms_cargo = 2, lms_vehicles = 2, lms_balance = 2, lms_trend = 2, lms_line_load = 2, lms_waiting = 2 } })
+		line(10, { vehicles = 2, balance = -37178, cargo = {}, oldest = 0, aging = 2, load = 4, capacity = 100, waiting = 5 })
+		local _n, _i, _o, named = render({ entity = 10 })
+		local icon = named.health.layout.children[1]
+		assert.is_truthy(classes(icon):find("lms-warning", 1, true))
+		assert.equals("Vehicles past their lifespan: 2 of 2", icon.meta.tooltip)
+	end)
+
 	it("marks a crowded line in orange, and one without vehicles in red", function()
 		line(10, { vehicles = 4, balance = 5, cargo = {}, oldest = 0, load = 97, capacity = 100, waiting = 420 })
 		local _n, _i, _o, named = render({ entity = 10 })
@@ -574,7 +583,11 @@ describe("rows", function()
 		load_mod("settings").reset()
 		mock.mod_params({ [MOD_ID] = { lms_waiting = 2, lms_trend = 2, lms_line_load = 2 } })
 		render({ entity = 10 })
-		assert.same({ load = true, waiting = true, previous = false }, wanted)
+		assert.same({ load = false, waiting = false, previous = false }, wanted)
+		load_mod("settings").reset()
+		mock.mod_params({ [MOD_ID] = { lms_trend = 2, lms_line_load = 2 } })
+		render({ entity = 10 })
+		assert.same({ load = true, waiting = true, previous = false }, wanted) -- a full line needs both
 	end)
 
 	describe("with the settings window", function()

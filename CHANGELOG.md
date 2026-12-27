@@ -1,10 +1,15 @@
 # Changelog
 
-Only the latest version; older entries are in the git history. Exception: Seb kept 2.0.1 and 2.0.0
-below 2.0.2 (2026-12-27). A new version entry is added only
+Only the latest version; older entries are in the git history. Exception: Seb kept the entries since
+2.0.0 (2026-12-27). A new version entry is added only
 when Seb moves the version (it replaces the entry in each description's changelog too; the mod name
 in `modinfo.json` shows only "X.Y"). Revisions in between leave the changelog alone. The date is
 the upload date, added once the version is uploaded.
+
+## Version 2.0.3 (patch, revision 19)
+
+- Line Health follows your column switches: the triangle and its tooltip leave out what is switched off.
+- With Vehicle Count off, one vehicle past its lifespan is enough for the triangle, so you see every line with vehicles to replace.
 
 ## Version 2.0.2 (patch, revision 18)
 

@@ -10,7 +10,8 @@ lines and vehicles stand out without opening each one.
 - **Line health:** a warning triangle right after the name, only on a line that needs attention; the
   tooltip gives the reasons. Red: no vehicles, or a loss over the last 12 months (not for a line younger
   than a year). Orange: half of its vehicles are past their lifespan, or it is at least 90% full and more
-  passengers wait than all its vehicles can hold.
+  passengers wait than all its vehicles can hold. A reason counts only while
+  its column is on. With Vehicle Count off, one vehicle past its lifespan is enough.
 - **Cargo:** icons of what the line carries, passengers first. With more than three cargo types,
   two icons and "+N" (its tooltip names the others).
 - **Vehicles:** the number of vehicles on the line, red when it has none, orange when
@@ -42,7 +43,7 @@ is kept in the savegame. All are on by default. Hover over a setting's name for 
 
 - **Line Health**, **Cargo Icons**, **Vehicle Count**, **12-Month Balance**, **Balance Trend**, **Line Load**,
   **Passengers Waiting**: the line-row columns
-- **Aging Vehicles**: the orange vehicle count (needs Vehicle Count)
+- **Aging Vehicles**: the orange vehicle count (needs Vehicle Count or Line Health)
 - **Vehicle Load**, **Vehicle Condition**, **Vehicle Age**: the vehicle-row columns
 
 The gear next to the mod in the mod list has the same settings. They apply to every column you haven't

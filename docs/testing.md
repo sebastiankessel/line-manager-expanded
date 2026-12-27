@@ -25,6 +25,7 @@ each run, look for lines starting with `[kesso247_line_manager_stats]` in
 - [ ] All seven columns, a problem icon and the four hover buttons fit in one line row
 - [ ] Line health: no triangle on a good line; red on a line without vehicles and on one with a loss; the tooltip gives the reasons
 - [x] Line health: orange when half of the vehicles are past their lifespan
+- [ ] Line health: the tooltip and the triangle leave out what is switched off. Only Line Health and Aging Vehicles on: an orange triangle on each line with a vehicle past its lifespan, and only that line in the tooltip
 - [ ] Line health: no triangle for the loss of a line younger than a year
 - [ ] Trend: arrow up, down or dash on a line older than two years, blank on a younger one; the tooltip gives the earlier amount
 - [ ] Waiting: matches the sum of the line's stops in the game; blank for a cargo line
