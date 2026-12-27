@@ -36,11 +36,13 @@ local function read()
 end
 
 local MAX_AGE = 0.5 -- seconds; SJ's options can change while the game runs, and every line row asks
-local SJ_CACHE = 1 -- seconds that SJ itself goes on with the switch it read (alv_icons.script.lua)
+-- How SJ follows its cargo switch (alv_icons.script.lua, revision 31), in seconds. Check when SJ updates.
+local SJ_CACHE = 1 -- it goes on with the switch it read, also in a row drawn meanwhile
+local SJ_REFILL = 6 -- icons already in a row look at the switch only every 5.5 seconds or so
 
 local cached, at
 local icons_since -- when SJ's cargo icons were first seen on after being off; nil while they are off
-local icons_settled = false
+local icons_settled = false -- for longer than SJ_REFILL
 local revision = 0
 
 local function same(a, b)
@@ -50,8 +52,19 @@ local function same(a, b)
 	return true
 end
 
+-- Seconds. Not os.clock alone: that is the processor's time, which can run faster than the player's.
+local function seconds()
+	local ok, value = pcall(function() return api.util.getApplicationTime() end)
+	if ok and type(value) == "number" then return value end
+	return os.clock()
+end
+
+local function on_for(time)
+	return icons_since ~= nil and seconds() - icons_since > time
+end
+
 local function update(max_age)
-	local now = os.clock()
+	local now = seconds()
 	if cached == nil or now < at or now - at > max_age then
 		local before = cached
 		cached, at = read(), now
@@ -64,7 +77,7 @@ local function update(max_age)
 		end
 		if before == nil or not same(before, cached) then revision = revision + 1 end
 	end
-	local settled = icons_since ~= nil and now - icons_since > SJ_CACHE
+	local settled = on_for(SJ_REFILL)
 	if settled ~= icons_settled then icons_settled, revision = settled, revision + 1 end
 end
 
@@ -78,7 +91,7 @@ end
 -- timer can call it; window.lua keeps the answers fresh while the Line Manager is open.
 function sj.revision() return revision end
 
---- Whether SJ's cargo icons are on, and have been for longer than SJ goes on with an older "off".
+--- Whether SJ's cargo icons are on, and have been for long enough to be back in the rows that hold them.
 function sj.icons_on()
 	update(MAX_AGE)
 	return icons_settled
@@ -88,7 +101,7 @@ end
 -- anew, so that this mod never misses an "off" that SJ sees in the same row.
 function sj.icons_drawn()
 	update(0)
-	return icons_settled
+	return on_for(SJ_CACHE)
 end
 
 local keepers = setmetatable({}, { __mode = "k" }) -- rows that are gone drop out
