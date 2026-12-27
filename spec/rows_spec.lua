@@ -1,6 +1,7 @@
 local fake_react = require("fake_react")
 
 local fake, rows, widget, replacement, line_reads, vehicle_reads, kinds, wanted
+local in_timer -- a step timer's callback is running: not on the main thread
 
 local DATA = MOD_ID .. "::/line_manager_stats/gui/"
 
@@ -38,6 +39,13 @@ local function render(params)
 	return node, info, original, named
 end
 
+local function same(a, b)
+	if type(a) ~= "table" or type(b) ~= "table" then return a == b end
+	for k, v in pairs(a) do if not same(v, b[k]) then return false end end
+	for k in pairs(b) do if a[k] == nil then return false end end
+	return true
+end
+
 describe("rows", function()
 	before_each(function()
 		mock.reset()
@@ -55,7 +63,12 @@ describe("rows", function()
 				useStepStateTimer = function(fn, interval)
 					assert(interval == 2.0)
 					local s = fake.react.useStateLazy(function() return fn() end)
-					fake.react.onStepTimer(function() s:set(fn()) end)
+					fake.react.onStepTimer(function()
+						in_timer = true
+						local new = fn()
+						in_timer = false
+						if not same(s:old(), new) then s:set(new) end -- as in the game: an equal state draws nothing
+					end)
 					return s
 				end,
 			},
@@ -76,7 +89,10 @@ describe("rows", function()
 				wanted = want
 				local r = line_reads[e]
 				if type(r) == "function" then return r(now) end
-				return r
+				if type(r) ~= "table" then return r end
+				local copy = {}
+				for k, v in pairs(r) do copy[k] = v end
+				return copy
 			end,
 		}
 		package.loaded[DATA .. "vehicle_data.lua"] = {
@@ -356,6 +372,176 @@ describe("rows", function()
 				options.enabled = false
 				assert.equals(4, #columns({ scramjet_line_view = {}, scramjet_mod_menu = {} }))
 			end)
+		end)
+	end)
+
+	-- SJ (revision 31) puts its icons into a row only while the game draws it, with a switch it reads once a
+	-- second. Icons already in a row look at that switch about every five seconds. The game is paused here (a line's figures never change) unless `running` is set.
+	describe("when SJ's cargo icons are switched while the game runs", function()
+		local clock, real_clock, real_time, options, off_thread, sj_read, sj_at, running
+
+		before_each(function()
+			clock, real_clock, real_time = 100, os.clock, api.util.getApplicationTime
+			api.util.getApplicationTime = function() return clock end
+			os.clock = function() return clock * 4 end -- luacheck: ignore 122 -- processor time: runs faster
+			options, off_thread, sj_read, sj_at = { enabled = true, line_icons = true, short_balance = true }, 0, nil, nil
+			running = false
+			package.loaded["scramjet_mod_menu::/gui/sjm_store.lua"] = {
+				resolve = function(_mod, key)
+					if in_timer then off_thread = off_thread + 1 end
+					return options[key]
+				end,
+			}
+			mock.mod_params({ [MOD_ID] = {}, scramjet_line_view = {}, scramjet_mod_menu = {} })
+			line(10, { vehicles = 2, balance = 5, cargo = { 0 }, oldest = 0, load = 5, capacity = 10, waiting = 3 })
+		end)
+		after_each(function()
+			os.clock = real_clock -- luacheck: ignore 122
+			api.util.getApplicationTime = real_time
+		end)
+
+		-- SJ's switch as its own code sees it
+		local function sj_switch()
+			if sj_at == nil or clock - sj_at >= 1 then sj_read, sj_at = options.line_icons, clock end
+			return sj_read
+		end
+
+		--- A row on the screen, with SJ's part of it, and the Line Manager's window around it.
+		local function new_row()
+			local row = { outer = fake.mount(replacement) }
+			local window = load_mod("window")
+			local shown
+			local ticks = 0 -- tenths of a second
+			function row.draw() -- the game draws the whole row: SJ's part and ours
+				row.sj_drawn = sj_switch()
+				row.sj_shown, row.sj_looked = row.sj_drawn, clock
+				local made = row.outer.render({ entity = 10 }).children[1]
+				row.args = made.args
+				row.info = row.info or fake.mount(made.recipe)
+				shown = row.info.render(table.unpack(made.args, 1, made.args.n))
+			end
+			function row.wait(seconds) -- the window's step runs all the time, the row's timer every two seconds
+				for _i = 1, math.floor(seconds * 10 + 0.5) do
+					ticks = ticks + 1
+					clock = clock + 0.1
+					window.step()
+					if ticks % 10 == 0 and clock - row.sj_looked >= 4.5 then
+						row.sj_shown, row.sj_looked = row.sj_drawn and sj_switch(), clock
+					end
+					if running then line_reads[10].balance = line_reads[10].balance + 1 end
+					if ticks % 20 == 0 then
+						row.info.step()
+						if row.info.dirty then shown = row.info.render(table.unpack(row.args, 1, row.args.n)) end
+					end
+				end
+			end
+			function row.ours()
+				for _i, column in ipairs(shown.children) do
+					if classes(column) == "lms-cargo" then return true end
+				end
+				return false
+			end
+			function row.sj() return row.sj_shown end
+			row.draw()
+			return row
+		end
+
+		it("keeps ours in a row drawn while SJ's were off, until the row is drawn again", function()
+			running = true
+			options.line_icons = false
+			local row = new_row()
+			assert.is_true(row.ours())
+			options.line_icons = true
+			row.wait(10)
+			assert.is_true(row.ours())
+			row.draw()
+			assert.is_true(row.sj())
+			assert.is_false(row.ours())
+		end)
+
+		it("shows ours when SJ's go off, also while the game is paused", function()
+			local row = new_row()
+			assert.is_false(row.ours())
+			options.line_icons = false
+			row.wait(4)
+			assert.is_true(row.ours())
+		end)
+
+		it("hides ours again when SJ's come back in a row that still has them", function()
+			local row = new_row()
+			options.line_icons = false
+			row.wait(4)
+			row.wait(6)
+			options.line_icons = true
+			for _i = 1, 10 do
+				row.wait(1)
+				assert.is_true(row.ours() or row.sj())
+			end
+			assert.is_true(row.sj())
+			assert.is_false(row.ours())
+		end)
+
+		it("never leaves a row without icons when it is drawn just after the switch", function()
+			for tenths = 0, 30 do
+				options.line_icons = false
+				local row = new_row()
+				row.wait(3)
+				sj_switch() -- another row reads SJ's switch just before it changes
+				options.line_icons = true
+				clock = clock + tenths / 10
+				row.draw()
+				for _i = 1, 10 do
+					assert.is_true(row.ours() or row.sj(), "drawn " .. tenths .. " tenths after the switch")
+					row.wait(1)
+				end
+			end
+		end)
+
+		it("sees SJ's icons go off when a row is drawn right after it", function()
+			local row = new_row()
+			row.wait(2.3)
+			clock = clock + 1.5
+			options.line_icons = false
+			row.draw()
+			assert.is_true(row.ours())
+		end)
+
+		it("shows only SJ's when they were switched on while the Line Manager was closed", function()
+			options.line_icons = false
+			new_row().wait(3)
+			clock = clock + 60 -- closed: nothing is drawn and no step runs
+			options.line_icons = true
+			load_mod("window").step() -- opened again
+			local row = new_row()
+			assert.is_true(row.sj())
+			row.wait(4)
+			assert.is_false(row.ours())
+		end)
+
+		it("reads SJ's options only on the main thread", function()
+			local row = new_row()
+			options.line_icons = false
+			row.wait(6)
+			row.info.step()
+			assert.equals(0, off_thread)
+		end)
+
+		it("keeps the window's room for our cargo column while a row still shows it", function()
+			local own = {}
+			for _i, column in ipairs(load_mod("settings").LINE_COLUMNS) do own["lms_" .. column] = column == "cargo" and 1 or 2 end
+			mock.mod_params({ [MOD_ID] = own, scramjet_line_view = {}, scramjet_mod_menu = {} })
+			options.line_icons = false
+			local window = load_mod("window")
+			local row = new_row()
+			local room = window.step()
+			assert.is_true(room > 0)
+			options.line_icons = true
+			row.wait(6)
+			assert.is_true(row.ours())
+			assert.equals(room, window.step())
+			row.wait(4)
+			row.draw()
+			assert.equals(0, window.step())
 		end)
 	end)
 

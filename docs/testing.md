@@ -74,6 +74,11 @@ each run, look for lines starting with `[kesso247_line_manager_stats]` in
 - [x] UI Overhaul above this mod: UI Overhaul's rows; no errors
 - [x] With SJ Line Manager UI: line names show in full, no doubled cargo, count or balance, the columns line up, the New Line button is inside the window
 - [ ] With SJ Line Manager UI: "Short Balance" off in SJ Options brings this mod's balance back
+- [ ] With SJ Line Manager UI: "Cargo Icons" off in SJ Options with the Line Manager open: this mod's icons appear within about 3 s, also while the game is paused
+- [ ] ... then on again: every row keeps cargo icons (both sets for up to about 8 s) without the mouse touching it, also while paused
+- [ ] ... then move the mouse over a row, or close and reopen the Line Manager: one set of icons per row, none doubled for good
+- [ ] ... off with the Line Manager open, then on with it closed: reopened, the rows show one set of icons, without the mouse touching them
+- [ ] ... with only Cargo Icons on in this mod, names and icons don't overlap while this mod's icons are shown
 - [ ] UI Overhaul's "Line Manager" setting off: our columns show
 - [x] Mod added to an existing save, and removed again: the save loads, no errors
 - [x] No `[kesso247_line_manager_stats]` error lines in the log
