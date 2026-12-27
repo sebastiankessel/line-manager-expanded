@@ -11,7 +11,7 @@ the upload date, added once the version is uploaded.
 - Line Health follows your column switches: the triangle and its tooltip leave out what is switched off.
 - With Vehicle Count off, one vehicle past its lifespan is enough for the triangle, so you see every line with vehicles to replace.
 
-## Version 2.0.2 (patch, revision 18)
+## Version 2.0.2 (patch, revision 18, uploaded 2026-12-27)
 
 - Fixed: with SJ Line Manager UI, the cargo icons could disappear from the line rows after you switched SJ's cargo icons off and on again.
 
