@@ -162,6 +162,10 @@ describe("the window's width", function()
 		instance.step()
 		instance.render({})
 		assert.equals("90", picture_of(instance))
+		settings.set("load", false)
+		instance.step()
+		instance.render({})
+		assert.is_true(tonumber(picture_of(instance)) > 90) -- the room of the hidden column
 		for _i, column in ipairs(settings.VEHICLE_COLUMNS) do settings.set(column, false) end
 		instance.step()
 		instance.render({})

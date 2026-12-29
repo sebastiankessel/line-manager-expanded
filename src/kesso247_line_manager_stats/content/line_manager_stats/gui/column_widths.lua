@@ -11,6 +11,7 @@ widths.SIZES = { "small", "medium", "large" }
 widths.COUNT = { small = 28, medium = 30, large = 34 }
 widths.MONEY = { small = 64, medium = 72, large = 84 }
 widths.LOAD = { small = 36, medium = 40, large = 46 }
+widths.AGE = { small = 44, medium = 52, large = 58 } -- "79 y", in the vehicle rows
 widths.WAITING = { small = 36, medium = 40, large = 46 }
 -- the icons, the same at every text size; the cargo column holds three with 2 between them
 widths.ICON = 16
@@ -88,26 +89,43 @@ function widths.sj_pad(step, size)
 end
 
 -- THE PICTURE in a vehicle row: a strip of one width, so the figures after it line up. A longer train scrolls in
--- it. The game's cell is 240 wide, with a picture of up to 180 and nothing after it (line_vehicle_mgmt.css.lua).
+-- it: the game does not shrink a picture, it pushes what follows past the edge. The game's cell is 240 wide,
+-- with a picture of up to 180 and nothing after it (line_vehicle_mgmt.css.lua). Ours is wider when the window is.
 widths.PICTURE_CELL = 240
 widths.PICTURE_GAME = 180
 widths.PICTURE_OTHER = 80 -- beside the figures of another mod's rows (UI Overhaul uses the same)
-widths.PICTURE_LEAST = 90 -- what our figures leave of the game's cell
+widths.PICTURE_LEAST = 90 -- what our three figures leave of the game's cell
 widths.PICTURE_MOST = 240
+widths.PICTURE_UNIT = 10 -- classes are fixed when the game starts, so both widths go in tens, rounded down
 widths.PICTURE_FRAME = 20 -- room for the edge of the button around it
 
---- How wide the picture is beside our figures when the window is at `step`: it takes the room the window gained.
-function widths.picture(step)
-	return math.min(widths.PICTURE_MOST, widths.PICTURE_LEAST + widths.wider(step))
+-- What each vehicle column takes in a row.
+local VEHICLE_TAKES = {
+	load = text(widths.LOAD),
+	condition = fixed(widths.ICON),
+	age = text(widths.AGE),
+}
+
+local function in_units(width)
+	return math.floor(width / widths.PICTURE_UNIT) * widths.PICTURE_UNIT
 end
 
---- How wide the cell with the picture and our figures is.
-function widths.picture_cell(picture)
-	return widths.PICTURE_CELL + math.max(0, picture - widths.PICTURE_LEAST)
+--- How wide the cell with the picture and our figures is when the window is at `step`.
+function widths.picture_cell(step)
+	local most = widths.PICTURE_MOST - widths.PICTURE_LEAST
+	return widths.PICTURE_CELL + in_units(math.min(most, widths.wider(step)))
 end
 
---- The style class for a picture this wide; without a width, the game's own picture (no figures after it).
+--- How wide the picture is in that cell: it also gets the room of the vehicle columns `hidden` (a list).
+function widths.picture(step, hidden, size)
+	local room = widths.PICTURE_LEAST + widths.picture_cell(step) - widths.PICTURE_CELL
+	for _i, column in ipairs(hidden) do room = room + VEHICLE_TAKES[column](size) + widths.SPACING end
+	return math.min(widths.PICTURE_MOST, in_units(room))
+end
+
+--- The style classes for a picture and its cell; without a picture's width, the game's own (no figures after it).
 function widths.picture_class(picture) return "lms-picture-" .. (picture and tostring(picture) or "game") end
+function widths.cell_class(cell) return "lms-cell-" .. tostring(cell) end
 
 --- The style class of the window at `step`.
 function widths.class(step) return "lms-room-" .. tostring(step) end

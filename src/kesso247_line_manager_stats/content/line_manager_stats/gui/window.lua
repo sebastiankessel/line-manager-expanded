@@ -31,16 +31,23 @@ function window.step()
 	return widths.step(shown, possible, SIZE_OF[text_width.font_size()])
 end
 
---- The style classes for the columns shown now: the window's room, and the picture in the vehicle rows.
+--- The style classes for the columns shown now: the window's room, and the picture in the vehicle rows with its cell.
 function window.classes()
 	local step = window.step()
-	local picture
+	local picture, cell
 	if not settings.available() then
-		picture = widths.PICTURE_OTHER
-	elseif settings.any(settings.VEHICLE_COLUMNS) then
-		picture = widths.picture(step)
+		picture, cell = widths.PICTURE_OTHER, widths.PICTURE_CELL
+	elseif not settings.any(settings.VEHICLE_COLUMNS) then
+		picture, cell = nil, widths.PICTURE_CELL
+	else
+		local hidden = {}
+		for _i, column in ipairs(settings.VEHICLE_COLUMNS) do
+			if not settings.enabled(column) then hidden[#hidden + 1] = column end
+		end
+		cell = widths.picture_cell(step)
+		picture = widths.picture(step, hidden, SIZE_OF[text_width.font_size()])
 	end
-	return widths.class(step) .. ", " .. widths.picture_class(picture)
+	return table.concat({ widths.class(step), widths.picture_class(picture), widths.cell_class(cell) }, ", ")
 end
 
 local function classes()

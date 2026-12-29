@@ -38,7 +38,7 @@ describe("stylesheets", function()
 			local stripped = rule[1]:gsub("^!font%-%a+ ", "")
 			-- the same elements under the class for the columns shown (window.lua)
 			stripped = stripped:gsub("^(#menu%.management )R::LmsManagerWindow!lms%-room%-%d+ ", "%1")
-			stripped = stripped:gsub("^(#menu%.management )R::LmsManagerWindow!lms%-picture%-%w+ ", "%1")
+			stripped = stripped:gsub("^(#menu%.management )R::LmsManagerWindow!lms%-%a+%-%w+ ", "%1")
 			if not GAME_RULES[stripped] then
 				assert.is_truthy(stripped:find("^R::Lms%a+ "), rule[1])
 				assert.is_truthy(stripped:find("!lms%-"), rule[1])
@@ -78,25 +78,40 @@ describe("stylesheets", function()
 		end
 		assert.is_nil(set[room .. "20 R::ManagerWindowContent"]) -- the rules without a class
 	end)
-	it("give the train picture the room the window has", function()
+	it("have a rule for every width of the train picture and its cell", function()
 		local set = {}
 		for _i, rule in ipairs(load_rules()) do set[rule[1]] = rule[2] end
-		local function picture(class)
-			local icon = "#menu.management R::LmsManagerWindow!lms-picture-" .. class .. " R::VehicleManager R::VehicleIcon"
-			assert.same(set[icon].size, set[icon].maxSize) -- SJ Line Manager UI caps the cell
-			return set[icon .. " R::VehicleWidget ScrollArea!vehicle-list"].size[1], set[icon].size[1],
-				set[icon .. " Button!icon"].maxSize[1]
-		end
-		assert.same({ 90, 240, 180 }, { picture("90") }) -- the game's window
-		assert.same({ 240, 390, 260 }, { picture("240") }) -- every line column
-		assert.same({ 80, 240, 180 }, { picture("80") }) -- another mod's rows
-		assert.same({ -1, 240, 180 }, { picture("game") }) -- every vehicle column off
 		local widths = load_mod("column_widths")
-		for step = 0, 20 do
-			local strip, cell = picture(tostring(widths.picture(step)))
-			assert.equals(150, cell - strip) -- the same room for the figures
-			assert.is_true(cell - 240 <= widths.wider(step)) -- no more than the window gained
+		local function under(class) return "#menu.management R::LmsManagerWindow!" .. class .. " R::VehicleManager R::VehicleIcon" end
+		local function picture(width)
+			local icon = under(widths.picture_class(width))
+			return { set[icon .. " R::VehicleWidget ScrollArea!vehicle-list"].size[1], set[icon .. " Button!icon"].maxSize[1] }
 		end
+		assert.same({ 80, 180 }, picture(80)) -- another mod's rows
+		assert.same({ 90, 180 }, picture(90))
+		assert.same({ 240, 260 }, picture(240))
+		assert.same({ -1, 180 }, picture()) -- every vehicle column off: the game's
+		for _i, size in ipairs(widths.SIZES) do
+			for _j, hidden in ipairs({ {}, { "load" }, { "condition" }, { "age" }, { "load", "condition" }, { "load", "age" },
+				{ "condition", "age" } }) do
+				for step = 0, 20 do
+					local width, cell = widths.picture(step, hidden, size), widths.picture_cell(step)
+					assert.equals(width, picture(width)[1])
+					local rule = set[under(widths.cell_class(cell))]
+					assert.same({ cell, -1 }, rule.size)
+					assert.same({ cell, -1 }, rule.maxSize) -- SJ Line Manager UI caps the cell
+					assert.is_true(cell - 240 <= widths.wider(step)) -- no more than the window gained
+				end
+			end
+		end
+	end)
+	it("give the picture the room of the hidden vehicle columns", function()
+		local widths = load_mod("column_widths")
+		assert.equals(90, widths.picture(0, {}, "small"))
+		assert.equals(140, widths.picture(0, { "age" }, "small"))
+		assert.equals(190, widths.picture(0, { "load", "age" }, "small"))
+		assert.equals(240, widths.picture(20, {}, "small"))
+		assert.equals(240, widths.picture(20, { "load", "age" }, "large")) -- never more
 	end)
 	it("gives the cargo column a fixed width", function()
 		for _i, rule in ipairs(load_rules()) do
