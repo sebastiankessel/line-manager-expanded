@@ -87,6 +87,28 @@ function widths.sj_pad(step, size)
 	return widths.SJ_PAD[size] + part(widths.SJ_FULL - widths.SJ_PAD[size], step)
 end
 
+-- THE PICTURE in a vehicle row: a strip of one width, so the figures after it line up. A longer train scrolls in
+-- it. The game's cell is 240 wide, with a picture of up to 180 and nothing after it (line_vehicle_mgmt.css.lua).
+widths.PICTURE_CELL = 240
+widths.PICTURE_GAME = 180
+widths.PICTURE_OTHER = 80 -- beside the figures of another mod's rows (UI Overhaul uses the same)
+widths.PICTURE_LEAST = 90 -- what our figures leave of the game's cell
+widths.PICTURE_MOST = 240
+widths.PICTURE_FRAME = 20 -- room for the edge of the button around it
+
+--- How wide the picture is beside our figures when the window is at `step`: it takes the room the window gained.
+function widths.picture(step)
+	return math.min(widths.PICTURE_MOST, widths.PICTURE_LEAST + widths.wider(step))
+end
+
+--- How wide the cell with the picture and our figures is.
+function widths.picture_cell(picture)
+	return widths.PICTURE_CELL + math.max(0, picture - widths.PICTURE_LEAST)
+end
+
+--- The style class for a picture this wide; without a width, the game's own picture (no figures after it).
+function widths.picture_class(picture) return "lms-picture-" .. (picture and tostring(picture) or "game") end
+
 --- The style class of the window at `step`.
 function widths.class(step) return "lms-room-" .. tostring(step) end
 

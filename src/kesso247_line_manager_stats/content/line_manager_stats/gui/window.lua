@@ -31,11 +31,23 @@ function window.step()
 	return widths.step(shown, possible, SIZE_OF[text_width.font_size()])
 end
 
-local function step()
-	local ok, value = pcall(window.step)
+--- The style classes for the columns shown now: the window's room, and the picture in the vehicle rows.
+function window.classes()
+	local step = window.step()
+	local picture
+	if not settings.available() then
+		picture = widths.PICTURE_OTHER
+	elseif settings.any(settings.VEHICLE_COLUMNS) then
+		picture = widths.picture(step)
+	end
+	return widths.class(step) .. ", " .. widths.picture_class(picture)
+end
+
+local function classes()
+	local ok, value = pcall(window.classes)
 	if ok then return value end
 	log.once("could not size the Line Manager: " .. tostring(value))
-	return widths.STEPS
+	return widths.class(widths.STEPS)
 end
 
 --- Called by install.lua before the UI starts. Draws an earlier mod's version of the window inside ours
@@ -61,12 +73,12 @@ function window.install(replacement_api)
 	end
 
 	replacement_api.ReplaceRecipe(content, react.RegisterRecipe("LmsManagerWindow", function(params)
-		local shown = react.useState(step())
+		local shown = react.useState(classes())
 		react.onStep(function() -- on the main thread, unlike a step timer
-			local now = step()
+			local now = classes()
 			if now ~= shown:old() then shown:set(now) end
 		end)
-		react.setStyleClasses(widths.class(shown:old()))
+		react.setStyleClasses(shown:old())
 		return builtin.BoxLayout{ children = { draw(params) } }
 	end))
 end

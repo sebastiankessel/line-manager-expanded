@@ -201,6 +201,21 @@ local function render_line(r, sj_icons, key)
 	return horizontal(children, "lms-info")
 end
 
+local YEARS = {
+	one = function() return _("1 y") end,
+	few = function() return _("{years} y (number ends in 1 to 4)") end,
+	many = function() return _("{years} y") end,
+}
+
+--- The age as short as the column shows it, or nil under a year: the game's own text stays then. `full` is
+-- that text ("79 years"); its number is used, so the two never differ.
+local function short_age(full, purchase, now)
+	local years = math.floor((now - purchase) / api.util.getDefaultYearDuration())
+	if years < 1 then return nil end
+	years = tonumber(full:match("%d+")) or years
+	return lang_util.format(YEARS[format.years_form(years)](), { years = tostring(years) })
+end
+
 local function render_vehicle(r)
 	local d = r.data
 	local children = {}
@@ -224,8 +239,12 @@ local function render_vehicle(r)
 			total = api.util.toStringPercentPrecision(used, 0),
 			age = api.engine.util.formatAge(r.now, d.purchase + d.lifespan),
 		}) or _("Lifetime Reached")
-		children[#children + 1] = text(api.engine.util.formatAge(d.purchase, r.now),
-			reached and "font-scale-body, negative, lms-age" or "font-scale-body, lms-age", tooltip)
+		local full = api.engine.util.formatAge(d.purchase, r.now)
+		local short = short_age(full, d.purchase, r.now)
+		local class = short and "lms-age-short" or "lms-age"
+		if short then tooltip = full .. "\n" .. tooltip end
+		children[#children + 1] = text(short or full,
+			reached and "font-scale-body, negative, " .. class or "font-scale-body, " .. class, tooltip)
 	end
 	return horizontal(children, "lms-info")
 end

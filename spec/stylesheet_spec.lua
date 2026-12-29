@@ -8,6 +8,8 @@ local GAME_RULES = {
 	["#menu.management R::VehicleManager R::ToggleSelectVehicle"] = true,
 	["#menu.management R::VehicleManager R::VehicleLineSmall"] = true,
 	["#menu.management R::VehicleManager R::VehicleName"] = true,
+	["#menu.management R::VehicleManager R::VehicleIcon"] = true,
+	["#menu.management R::VehicleManager R::VehicleIcon Button!icon"] = true,
 	["#menu.management R::VehicleManager R::VehicleIcon R::VehicleWidget ScrollArea!vehicle-list"] = true,
 }
 
@@ -36,6 +38,7 @@ describe("stylesheets", function()
 			local stripped = rule[1]:gsub("^!font%-%a+ ", "")
 			-- the same elements under the class for the columns shown (window.lua)
 			stripped = stripped:gsub("^(#menu%.management )R::LmsManagerWindow!lms%-room%-%d+ ", "%1")
+			stripped = stripped:gsub("^(#menu%.management )R::LmsManagerWindow!lms%-picture%-%w+ ", "%1")
 			if not GAME_RULES[stripped] then
 				assert.is_truthy(stripped:find("^R::Lms%a+ "), rule[1])
 				assert.is_truthy(stripped:find("!lms%-"), rule[1])
@@ -74,6 +77,26 @@ describe("stylesheets", function()
 			end
 		end
 		assert.is_nil(set[room .. "20 R::ManagerWindowContent"]) -- the rules without a class
+	end)
+	it("give the train picture the room the window has", function()
+		local set = {}
+		for _i, rule in ipairs(load_rules()) do set[rule[1]] = rule[2] end
+		local function picture(class)
+			local icon = "#menu.management R::LmsManagerWindow!lms-picture-" .. class .. " R::VehicleManager R::VehicleIcon"
+			assert.same(set[icon].size, set[icon].maxSize) -- SJ Line Manager UI caps the cell
+			return set[icon .. " R::VehicleWidget ScrollArea!vehicle-list"].size[1], set[icon].size[1],
+				set[icon .. " Button!icon"].maxSize[1]
+		end
+		assert.same({ 90, 240, 180 }, { picture("90") }) -- the game's window
+		assert.same({ 240, 390, 260 }, { picture("240") }) -- every line column
+		assert.same({ 80, 240, 180 }, { picture("80") }) -- another mod's rows
+		assert.same({ -1, 240, 180 }, { picture("game") }) -- every vehicle column off
+		local widths = load_mod("column_widths")
+		for step = 0, 20 do
+			local strip, cell = picture(tostring(widths.picture(step)))
+			assert.equals(150, cell - strip) -- the same room for the figures
+			assert.is_true(cell - 240 <= widths.wider(step)) -- no more than the window gained
+		end
 	end)
 	it("gives the cargo column a fixed width", function()
 		for _i, rule in ipairs(load_rules()) do
