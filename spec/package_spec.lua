@@ -14,6 +14,9 @@ describe("shipped mod", function()
 		end
 		assert.equals(count, select(2, index:gsub('"line_manager_stats/', "")))
 	end)
+	it("ships without the log lines of a test build", function()
+		assert.is_truthy(read_file(MOD .. "/content/line_manager_stats/gui/log.lua"):find("\nlog.DEBUG = false\n", 1, true))
+	end)
 	it("every borrowed file carries the MIT notice", function()
 		for _i, file in ipairs({ "rows.lua", "rows.css.lua", "format.lua", "line_data.lua", "vehicle_data.lua", "load_order.lua" }) do
 			local text = read_file(MOD .. "/content/line_manager_stats/gui/" .. file)

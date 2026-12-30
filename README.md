@@ -3,7 +3,8 @@
 Called Line Manager Stats before version 2.0.
 
 A Transport Fever 3 mod that adds ten columns to the game's own Line Manager, so weak, empty or old
-lines and vehicles stand out without opening each one.
+lines and vehicles stand out without opening each one. It also lets you resize the Line Manager and move
+its vehicles and stops to a side panel.
 
 **Line rows**
 
@@ -35,6 +36,17 @@ lines and vehicles stand out without opening each one.
 
 The game's own problem icons stay where they are, after the new columns.
 
+## Resizing and the side panel
+
+The window keeps its size until you drag something.
+
+- Drag the bottom right corner to resize the window, and the bars to make one section taller and the other shorter.
+- The round button at Vehicles or Stops moves that section to a panel on the right, as tall as the window, and back.
+  With both there, they share one panel with a bar between them.
+- The tab on the right edge hides and shows the side panel.
+- The layout is the same in every savegame (`mod_presets/kesso247_line_manager_stats` in the game's user data).
+- With a gamepad, or while Resizable Line Manager is on, the panels stay off.
+
 ## Settings
 
 The Line Insights button at the top of the screen (three rows) opens a window with Off and On
@@ -45,9 +57,11 @@ is kept in the savegame. All are on by default. Hover over a setting's name for 
   **Passengers Waiting**: the line-row columns
 - **Aging Vehicles**: the orange vehicle count (needs Vehicle Count or Line Health)
 - **Vehicle Load**, **Vehicle Condition**, **Vehicle Age**: the vehicle-row columns
+- **Panels**, **Vehicles**, **Stops**, **Side panel**, **Sizes**: the resizing and the side panel, the same in
+  every savegame
 
-The gear next to the mod in the mod list has the same settings. They apply to every column you haven't
-changed in the window. When another Line Manager mod's rows are used (it comes first in the mod list),
+The gear next to the mod in the mod list has the switches for the columns, and Panels, Vehicles and Stops.
+A column's switch applies until you change that column in the window. When another Line Manager mod's rows are used (it comes first in the mod list),
 the window greys the buttons out and says why.
 
 ## Layout

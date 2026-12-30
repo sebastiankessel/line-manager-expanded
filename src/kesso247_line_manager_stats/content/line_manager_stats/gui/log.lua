@@ -2,7 +2,7 @@
 local log = {}
 
 -- For a build that is tested in the game: the lines of log.debug. Off before an upload.
-log.DEBUG = true
+log.DEBUG = false
 
 local said = {}
 

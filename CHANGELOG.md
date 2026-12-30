@@ -10,4 +10,4 @@ the upload date, added once the version is uploaded.
 - Resize the Line Manager by its bottom right corner, and drag the bars between lines, vehicles and stops.
 - Move the vehicles, the stops or both to a side panel, and hide or show it with one click.
 - The layout is the same in every savegame.
-- Panels are on from the start, but every size stays as it was until you drag something. You can turn them off in the settings.
+- Panels are on from the start, but the window keeps its size until you drag something. You can turn them off in the settings.
