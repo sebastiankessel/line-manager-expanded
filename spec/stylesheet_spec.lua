@@ -40,6 +40,8 @@ describe("stylesheets", function()
 			-- the same elements under the class for the columns shown (window.lua)
 			stripped = stripped:gsub("^(#menu%.management )R::LmsManagerWindow!lms%-room%-%d+ ", "%1")
 			stripped = stripped:gsub("^(#menu%.management )R::LmsManagerWindow!lms%-%a+%-%w+ ", "%1")
+			stripped = stripped:gsub("^(#menu%.management )R::LmsManagerWindow!lms%-fit!lms%-%a+%-%w+ ", "%1")
+			stripped = stripped:gsub("^#menu%.management R::LmsManagerWindow!lms%-fit (R::LmsRowInfo )", "%1")
 			if not GAME_RULES[stripped] then
 				assert.is_truthy(stripped:find("^R::Lms%a+ "), rule[1])
 				assert.is_truthy(stripped:find("!lms%-"), rule[1])
@@ -112,6 +114,27 @@ describe("stylesheets", function()
 				end
 			end
 		end
+	end)
+	it("let the picture's column follow its content beside SJ, with the same widths as the most", function()
+		local set = {}
+		for _i, rule in ipairs(load_rules()) do set[rule[1]] = rule[2] end
+		local widths = load_mod("column_widths")
+		local fit = "#menu.management R::LmsManagerWindow!lms-fit"
+		local icon = " R::VehicleManager R::VehicleIcon"
+		for _i, size in ipairs(widths.SIZES) do
+			for _j, hidden in ipairs({ {}, { "load" }, { "condition" }, { "age" }, { "load", "condition", "age" } }) do
+				local rule = set[fit .. "!" .. widths.cell_class(widths.picture_cell_sj(hidden, size)) .. icon]
+				assert.same({ -1, -1 }, rule.size)
+				assert.same({ -1, -1 }, rule.gravity) -- fills its column, so the game's gap takes the rest
+				assert.is_nil(rule.maxSize)
+			end
+			-- every age as wide as the longest, or the figures before it would not line up
+			local font = size == "small" and "" or "!font-" .. size .. " "
+			assert.same(set[font .. "R::LmsRowInfo TextView!lms-age"].minSize, set[font .. fit .. " R::LmsRowInfo TextView!lms-age-short"].minSize)
+		end
+		local button = set[fit .. "!" .. widths.picture_class(widths.PICTURE_SJ) .. icon .. " Button!icon"]
+		assert.same({ -1, -1 }, button.size)
+		assert.is_nil(button.maxSize)
 	end)
 	it("give the picture the room of the hidden vehicle columns", function()
 		local widths = load_mod("column_widths")

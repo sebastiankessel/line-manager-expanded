@@ -99,9 +99,15 @@ widths.PICTURE_LEAST = 90 -- what our three figures leave of the game's cell
 widths.PICTURE_MOST = 240
 widths.PICTURE_UNIT = 10 -- classes are fixed when the game starts, so both widths go in tens, rounded down
 widths.PICTURE_FRAME = 6 -- the edges of the button around it, together
--- Beside SJ Line Manager UI, which sizes the window to its rows up to MAX: the game's own picture. With 240 a train
--- with two cargoes cut the names and SJ's columns there (observed in game, 2026-12-29).
-widths.PICTURE_SJ = widths.PICTURE_GAME
+-- Beside SJ Line Manager UI, which sizes the window to its rows up to MAX: nearly the game's own picture (10 less:
+-- the ages take that, see FIT). With 240 a train with two cargoes cut the names and SJ's columns there (observed in game, 2026-12-29).
+widths.PICTURE_SJ = widths.PICTURE_GAME - widths.PICTURE_UNIT
+-- That is the most: there the column is only as wide as the longest picture in the list needs. With a fixed room a list
+-- of trams kept 150 empty while the names and SJ's columns were cut, in a side panel as wide as the screen allows
+-- (observed in game, 2026-12-30). The figures then line up from the right: what follows them is as wide in every row.
+widths.FIT = "lms-fit"
+widths.AGE_FULL = { small = 56, medium = 64, large = 74 } -- "5 months", the game's own text under a year
+widths.PROBLEM = 22 -- the game's problem icon after our figures: 20, and 1 on each side
 
 -- What each vehicle column takes in a row.
 local VEHICLE_TAKES = {
@@ -133,9 +139,9 @@ function widths.picture(step, hidden, size)
 	return math.min(widths.PICTURE_MOST, in_units(room + freed(hidden, size)))
 end
 
---- The cell beside SJ, around a picture of PICTURE_SJ: hidden vehicle columns make it narrower.
+--- The most for the cell beside SJ, around a picture of PICTURE_SJ: hidden vehicle columns make it narrower.
 function widths.picture_cell_sj(hidden, size)
-	local full = widths.PICTURE_CELL + widths.PICTURE_SJ - widths.PICTURE_LEAST
+	local full = widths.PICTURE_CELL + widths.PICTURE_GAME - widths.PICTURE_LEAST
 	return math.max(widths.PICTURE_CELL, full - in_units(freed(hidden, size)))
 end
 

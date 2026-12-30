@@ -49,7 +49,9 @@ each run, look for lines starting with `[kesso247_line_manager_stats]` in
 - [ ] A train with a long engine, and one with two engines: the picture and the wagon count show in full with every line column on, with and without SJ Line Manager UI
 - [ ] Every line column off: the picture is narrower, a long train scrolls in it, and load, condition and age still show in full
 - [ ] The wagon count sits on the wagon, not at the end of the free room; the figures line up in rows with trains of different lengths
-- [x] Beside SJ Line Manager UI, every line column of ours off: the picture has room up to 180; vehicle names and SJ's length, load, balance and row buttons are not cut off at the right
+- [x] Beside SJ Line Manager UI, every line column of ours off: the picture has room up to 170; vehicle names and SJ's length, load, balance and row buttons are not cut off at the right
+- [ ] Beside SJ Line Manager UI, a list of trams or buses, in the window and in the side panel: the picture's column is only as wide as the longest picture; names, length, load and balance show in full
+- [ ] Beside SJ Line Manager UI: condition and age line up in every row, also with a problem icon in one row, a vehicle younger than a year, and trains of different lengths; hovering a row moves nothing
 - [ ] Every line column off and only Vehicle Condition on: the picture gets the room of the other two columns, and the condition icon still shows in every row
 - [ ] Every vehicle column off: the vehicle rows look as in the game without the mod
 - [ ] Age: "79 y", with the game's "79 years" on top of the tooltip; a vehicle younger than a year keeps the game's text

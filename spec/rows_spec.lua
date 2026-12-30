@@ -57,7 +57,7 @@ describe("rows", function()
 			["::/gui/main/builtin.lua"] = {
 				BoxLayout = element("BoxLayout"), TextView = element("TextView"),
 				ImageView = element("ImageView"), Component = element("Component"),
-				type = { Orientation = { Horizontal = "H" }, ImageViewScaling = { AutoFit = "fit" } },
+				type = { Orientation = { Horizontal = "H", Vertical = "V" }, ImageViewScaling = { AutoFit = "fit" } },
 			},
 			["::/gui/main/engine_react_util.tl"] = {
 				useStepStateTimer = function(fn, interval)
@@ -123,6 +123,22 @@ describe("rows", function()
 		local node = render({ entity = 10 })
 		assert.equals("lms-row", node.meta.class)
 		assert.equals("lms-icons", node.children[2].meta.class)
+	end)
+
+	it("keeps the room of a problem icon in vehicle rows beside SJ, where the figures line up from the right", function()
+		mock.mod_params({ [MOD_ID] = {}, scramjet_line_view = {} })
+		vehicle(20, { load = 1, capacity = 2, condition = 1, purchase = 0, lifespan = 120000 })
+		local problems = render({ entity = 20 }).children[2]
+		assert.equals("lms-problems", problems.meta.class)
+		assert.equals("lms-problem-room", problems.children[1].meta.class)
+		assert.equals("original", problems.children[2].children[1].name)
+		line(10, { vehicles = 2, balance = 5, cargo = {}, oldest = 0 })
+		assert.equals("lms-icons", render({ entity = 10 }).children[2].meta.class)
+	end)
+
+	it("adds no such room to vehicle rows without SJ", function()
+		vehicle(20, { load = 1, capacity = 2, condition = 1, purchase = 0, lifespan = 120000 })
+		assert.equals("lms-icons", render({ entity = 20 }).children[2].meta.class)
 	end)
 
 	it("(b) renders cargo, vehicles and balance before the original", function()
