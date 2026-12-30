@@ -129,6 +129,7 @@ function data()
 		-- picture itself stretched the last wagon, and its count stood far from the train (observed in game).
 		local button = width and width + widths.PICTURE_FRAME
 		add(icon .. "Button!icon", { size = { button or -1, -1 }, maxSize = { button or widths.PICTURE_GAME, -1 } })
+		add(icon .. "Button!icon R::VehicleWidget", { gravity = { 0, 0.5 } }) -- the game centres what is in a button
 		add(icon .. "R::VehicleWidget ScrollArea!vehicle-list", { size = { -1, -1 }, maxSize = { width or -1, -1 }, gravity = { 0, -1 } })
 	end
 	local function under(class) return lm .. "R::LmsManagerWindow!" .. class .. " " end

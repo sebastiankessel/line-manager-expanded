@@ -10,6 +10,7 @@ local GAME_RULES = {
 	["#menu.management R::VehicleManager R::VehicleName"] = true,
 	["#menu.management R::VehicleManager R::VehicleIcon"] = true,
 	["#menu.management R::VehicleManager R::VehicleIcon Button!icon"] = true,
+	["#menu.management R::VehicleManager R::VehicleIcon Button!icon R::VehicleWidget"] = true,
 	["#menu.management R::VehicleManager R::VehicleIcon R::VehicleWidget ScrollArea!vehicle-list"] = true,
 }
 
@@ -88,6 +89,7 @@ describe("stylesheets", function()
 			local area, button = set[icon .. " R::VehicleWidget ScrollArea!vehicle-list"], set[icon .. " Button!icon"]
 			assert.same({ -1, -1 }, area.size) -- as wide as the train, at the left: the wagon count stays on the wagon
 			assert.same({ 0, -1 }, area.gravity)
+			assert.same({ 0, 0.5 }, set[icon .. " Button!icon R::VehicleWidget"].gravity)
 			return { area.maxSize[1], button.size[1], button.maxSize[1] }
 		end
 		assert.same({ 80, 86, 86 }, picture(80)) -- another mod's rows
