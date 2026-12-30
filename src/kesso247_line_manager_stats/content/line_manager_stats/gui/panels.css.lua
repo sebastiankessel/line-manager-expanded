@@ -8,8 +8,8 @@ function data()
 	local result = {}
 	local add = ssu.makeAdder(result)
 	local on = "#menu.management R::LmsManagerWindow!lms-panels "
-	-- The empty edges at the right and at the bottom are ours: the buttons and the grip stand there.
-	add(on .. "R::ManagerWindowContent", { padding = { 0, 0, 0, state.PAD } })
+	-- The empty edge at the bottom is ours: the grip stands there.
+	add(on .. "R::ManagerWindowContent", { padding = { 0, state.PAD, 0, state.PAD } })
 	-- The game's limits for its window hold until something stands at the side or was dragged wider or taller.
 	local window = "#menu.management R::LmsManagerWindow!lms-panels!"
 	add(window .. "lms-panels-any-width R::ManagerWindowContent", { maxSize = { -1, widths.MAX[2] } })
@@ -25,7 +25,7 @@ function data()
 		.. on .. "!lms-panels-box > BoxLayout > Component > FloatingLayout", { gravity = { -1, -1 } })
 	-- The window's column beside a side panel: as wide as its content up to SJ Line Manager UI's widest, or as the
 	-- player dragged it. Then SJ's node for the room beside the longest name must not hold it open.
-	add(on .. "!lms-panels-main", { maxSize = { widths.MAX[1] - state.PAD, -1 } })
+	add(on .. "!lms-panels-main", { maxSize = { widths.MAX[1] - 2 * state.PAD, -1 } })
 	add(on .. "!lms-panels-main!lms-panels-wide", { maxSize = { -1, -1 } })
 	add(on .. "!lms-panels-main!lms-panels-wide !alv-wide-pad", { size = { 1, 1 } })
 
@@ -36,26 +36,24 @@ function data()
 	add(own .. "!lms-panels-main!lms-panels-plain", { gravity = { -1, 0 } })
 	add(own .. "!lms-panels-columns, " .. own .. "!lms-panels-head, " .. own .. "!lms-panels-row, " .. own .. "!lms-panels-foot",
 		{ gravity = { -1, 0 } })
-	add(own .. "!lms-panels-head", { margin = { 0, state.STRIP, 0, 0 } })
-	add(own .. "!lms-panels-box, " .. own .. "!lms-panels-filler", { gravity = { -1, -1 } })
+	add(own .. "!lms-panels-box", { gravity = { -1, -1 } })
 	add(own .. "!lms-panels-folded", { visibility = "folded" })
 	add(own .. "!lms-panels-strip", { gravity = { 0, -1 } })
 	add(own .. "!lms-panels-room", { gravity = { -1, 0 } })
 	-- the handles, brighter under the mouse
 	add("R::LmsPanelsHandle!lms-panels-bar", { size = { -1, state.BAR }, gravity = { -1, 0 } })
 	add("R::LmsPanelsHandle!lms-panels-split", { size = { state.SPLIT, -1 }, gravity = { 0, -1 } })
-	add("R::LmsPanelsHandle!lms-panels-grip", { size = { 32, state.FOOT }, gravity = { 1, 0 } })
-	add("R::LmsPanelsHandle!lms-panels-corner", { size = { -1, 24 }, gravity = { -1, 1 } })
+	add("R::LmsPanelsHandle!lms-panels-grip", { size = { 24, state.FOOT }, gravity = { 1, 0 } })
 	add("R::LmsPanelsHandle:hover", { backgroundColor = { 1, 1, 1, 0.12 } })
-	add("R::LmsPanelsHandle !lms-panels-line-bar", { size = { 48, 2 }, gravity = { 0.5, 0.5 }, backgroundColor = { 0.616, 0.765, 0.918, 0.6 } })
+	add("R::LmsPanelsHandle !lms-panels-line-bar", { size = { 48, 3 }, gravity = { 0.5, 0.5 }, backgroundColor = { 0.616, 0.765, 0.918, 0.6 } })
 	add("R::LmsPanelsHandle !lms-panels-line-split", { size = { 3, 48 }, gravity = { 0.5, 0.5 }, backgroundColor = { 0.616, 0.765, 0.918, 0.6 } })
-	add("R::LmsPanelsHandle !lms-panels-icon", { size = { 8, 8 }, gravity = { 1, 1 } })
+	add("R::LmsPanelsHandle !lms-panels-icon", { size = { 16, 16 }, gravity = { 1, 1 } })
 	-- the buttons
-	add(own .. "Button!lms-panels-button", { size = { state.STRIP, 40 }, minSize = { -1, -1 }, padding = { 0, 0, 0, 0 }, gravity = { 0, 0 },
+	add(own .. "Button!lms-panels-button", { size = { 28, state.BAR }, padding = { 0, 0, 0, 0 }, gravity = { 0, 0.5 },
 		backgroundColor1 = { 0.227, 0.388, 0.565, 1 } })
-	add(own .. "Button!lms-panels-tab", { size = { state.TAB, 72 }, minSize = { -1, -1 }, padding = { 0, 0, 0, 0 }, gravity = { 0, 0.5 },
+	add(own .. "Button!lms-panels-tab", { size = { state.TAB, 72 }, padding = { 0, 0, 0, 0 }, gravity = { 0, 0.5 },
 		backgroundColor1 = { 0.227, 0.388, 0.565, 1 } })
 	add(own .. "Button!lms-panels-button:hover, " .. own .. "Button!lms-panels-tab:hover", { backgroundColor1 = { 0.267, 0.455, 0.659, 1 } })
-	add(own .. "Button ImageView!lms-panels-icon", { size = { 8, 8 }, gravity = { 0.5, 0.5 } })
+	add(own .. "Button ImageView!lms-panels-icon", { size = { 12, 12 }, gravity = { 0.5, 0.5 } })
 	return result
 end

@@ -176,10 +176,11 @@ describe("the panels", function()
 		assert.same({ lines = 1, vehicles = 1, stops = 1 }, now.count)
 		for section, height in pairs({ lines = 240, vehicles = 240, stops = 360 }) do
 			assert.is_truthy(now.path[section]:find("lms-main", 1, true))
-			assert.same({ -1, height }, now.key["lms-row-" .. section].param.meta.styleSheet.size)
+			near(height - 28 / 3, now.key["lms-box-" .. section].param.meta.styleSheet.size[2])
 		end
 		assert.is_truthy(now.key["lms-barlinesvehicles"] and now.key["lms-barvehiclesstops"] and now.key["lms-grip"])
 		assert.is_truthy(now.key["lms-dock-vehicles"] and now.key["lms-dock-stops"])
+		assert.is_truthy(now.path.stops and now.key["lms-bar-stops"] and now.key["lms-bar-vehicles"])
 		assert.is_nil(now.key["lms-side"])
 		assert.is_nil(now.key["lms-tab-button"])
 		assert.is_truthy(now.class["top"])
@@ -202,10 +203,11 @@ describe("the panels", function()
 		places = { window = { 75, 75, 867, 894 }, lines = { 83, 123, 851, 242 }, vehicles = { 83, 365, 851, 241 }, stops = { 83, 606, 851, 355 } }
 		local now = drawn()
 		local function height(key) return now.key[key].param.meta.styleSheet.size[2] end
-		assert.equals(236, height("lms-row-lines"))
-		assert.equals(235, height("lms-row-vehicles"))
-		assert.equals(355, height("lms-row-stops"))
-		assert.equals(894, 48 + 236 + height("lms-bar-vehicles") + 235 + height("lms-bar-stops") + 355 + height("lms-foot"))
+		near(236 - 28 / 3, height("lms-box-lines"))
+		near(235 - 28 / 3, height("lms-box-vehicles"))
+		near(355 - 28 / 3, height("lms-box-stops"))
+		near(894, 48 + height("lms-box-lines") + height("lms-bar-vehicles") + height("lms-box-vehicles")
+			+ height("lms-bar-stops") + height("lms-box-stops") + height("lms-foot"))
 		-- and as wide: the game's rules for its window stay
 		assert.equals(-1, now.key["lms-main"].param.meta.styleSheet.size[1])
 		assert.equals(1, now.key["lms-strut"].param.meta.styleSheet.size[1])
@@ -219,20 +221,20 @@ describe("the panels", function()
 			places.window[3] = 867
 			set(section, true)
 			local now = drawn()
-			assert.equals(859, now.key["lms-strut"].param.meta.styleSheet.size[1]) -- and 8 left of it
+			assert.equals(851, now.key["lms-strut"].param.meta.styleSheet.size[1]) -- and 8 on both sides
 			local main = 0
-			for _j, key in ipairs({ "lms-row-lines", "lms-bar-vehicles", "lms-row-vehicles", "lms-bar-stops", "lms-row-stops" }) do
+			for _j, key in ipairs({ "lms-box-lines", "lms-bar-vehicles", "lms-box-vehicles", "lms-bar-stops", "lms-box-stops" }) do
 				local under_main = section ~= key:match("%a+$")
 				if under_main and now.key[key] then main = main + now.key[key].param.meta.styleSheet.size[2] end
 			end
-			near(852, main)
+			near(844, main)
 		end
 	end)
 
 	it("without a measure the sizes of the game's stylesheet are used", function()
 		places.lines, places.stops = { 0, 0, 0, 0 }, { 0, 0, 0, 0 }
 		local now = drawn()
-		assert.same({ -1, 240 }, now.key["lms-row-lines"].param.meta.styleSheet.size)
+		near(240 - 28 / 3, now.key["lms-box-lines"].param.meta.styleSheet.size[2])
 	end)
 
 	it("a section and its cover fill the room they get", function()
@@ -380,9 +382,9 @@ describe("dragging the panels", function()
 		assert.equals(0, writes)
 		assert.is_true(grip("Released", 1040, 1040))
 		assert.equals(1, writes)
-		assert.equals(852 + 20, store.state().height)
+		near(844 + 20, store.state().height)
 		assert.is_false(grip("Moved", 2000, 2000)) -- the drag is over
-		assert.equals(852 + 20, store.state().height)
+		near(844 + 20, store.state().height)
 	end)
 
 	it("does not draw the whole window again on the way, only for its limits and for the names at the end", function()
@@ -415,7 +417,7 @@ describe("dragging the panels", function()
 		local around = instances["LmsPanelsnil"].mouse
 		assert.is_true(around({ type = Type.Moved, button = 0, x = 100, y = 160 }))
 		assert.is_true(around({ type = Type.Released, button = 0, x = 100, y = 160 }))
-		assert.equals(270, store.state().parts.lines)
+		near(270 - 28 / 3, store.state().parts.lines)
 		assert.is_false(around({ type = Type.Moved, button = 0, x = 0, y = 0 }))
 	end)
 
@@ -428,6 +430,6 @@ describe("dragging the panels", function()
 		instances["LmsPanelsnil"].unmount()
 		assert.equals(2, writes)
 		assert.is_false(bar("Moved", 0, 400))
-		assert.equals(250, store.state().parts.lines)
+		near(250 - 28 / 3, store.state().parts.lines)
 	end)
 end)

@@ -9,15 +9,16 @@ panels_state.MOVABLE = { "vehicles", "stops" }
 panels_state.GAME = { lines = 240, vehicles = 240, stops = 360 }
 panels_state.LEAST = { lines = 100, vehicles = 100, stops = 160 }
 
--- The handles stand in room the game's window has anyway, so nothing grows until the player moves something: the bars
--- in the gaps between the sections, the grip and the buttons in the empty edge at the bottom and at the right.
-panels_state.BAR = 6 -- the game's gap between two sections
-panels_state.STRIP = 8 -- the game's empty edge right of the sections; each column has one
-panels_state.FOOT = 8 -- the game's empty edge under the sections
+-- The window is as large as the game's until the player moves something. The bars and the strip with the grip need more
+-- than the gaps the game has there: the sections give up the rest, each the same.
+panels_state.GAP = 6 -- the game's gap between two sections
+panels_state.BOTTOM = 8 -- the game's empty edge under the sections
+panels_state.BAR = 16 -- the bar between two sections, with the button that moves the lower one
+panels_state.FOOT = 16 -- the strip under everything, with the grip
 panels_state.SPLIT = 12 -- the bar between the two columns
 panels_state.TAB = 16 -- the strip at the right that shows and hides the side panel
 panels_state.HEAD = 34 -- the game's top bar, until it is measured
-panels_state.PAD = 8 -- the game's empty edge left of the sections
+panels_state.PAD = 8 -- the game's empty edge left and right of the sections
 panels_state.MARGIN = 75 -- the game's room left of and above the window
 panels_state.EDGE = 8 -- what stays free at the right and at the bottom of the screen
 panels_state.WINDOW = 500 -- the game's window
@@ -96,9 +97,16 @@ local function share(list, height, parts, result)
 	until not least
 end
 
-local function game_height(room)
-	local game = room.game or panels_state.GAME
-	return game.lines + game.vehicles + game.stops + 2 * panels_state.BAR
+-- The heights of the sections before anything is dragged, and those of a whole column.
+local function first_heights(room)
+	local game, result = room.game or panels_state.GAME, {}
+	local more = 2 * (panels_state.BAR - panels_state.GAP) + panels_state.FOOT - panels_state.BOTTOM
+	local sum = 2 * panels_state.BAR
+	for _i, name in ipairs(panels_state.ORDER) do
+		result[name] = game[name] - more / #panels_state.ORDER
+		sum = sum + result[name]
+	end
+	return result, sum
 end
 
 local function height_limits(state, room)
@@ -111,7 +119,7 @@ end
 
 -- What both columns can have together.
 local function width_for_columns(state, room)
-	local width = room.screen_width - panels_state.MARGIN - panels_state.PAD - panels_state.EDGE
+	local width = room.screen_width - panels_state.MARGIN - 2 * panels_state.PAD - panels_state.EDGE
 	if state.vehicles or state.stops then
 		width = width - panels_state.TAB
 		if state.open then width = width - panels_state.SPLIT end
@@ -120,7 +128,7 @@ local function width_for_columns(state, room)
 end
 
 --- The sizes to draw. `room` has what the layout must fit: screen_width, screen_height, least_main and least_side
--- (the least widths of the columns, with their strips), side (the width of the side panel until it is dragged, or nil),
+-- (the least widths of the columns), side (the width of the side panel until it is dragged, or nil),
 -- side_natural (whether it is then as wide as its content, and side only what that was measured to be), names (how wide
 -- the vehicles' names can be now), and, once measured, main
 -- (the width of the window's column), head (the height of the game's top bar) and game (the heights the game gives the
@@ -133,9 +141,10 @@ function panels_state.sizes(state, room)
 	result.open = result.has_side and state.open
 	local mine = state.mine
 	local least, most = height_limits(state, room)
+	local first, first_height = first_heights(room)
 	-- the game does not cut its height to the screen either
-	result.height = mine and state.height and math.max(least, math.min(most, state.height)) or game_height(room)
-	local parts = mine and state.parts or room.game or panels_state.GAME
+	result.height = mine and state.height and math.max(least, math.min(most, state.height)) or first_height
+	local parts = mine and state.parts or first
 	for _i, list in ipairs({ panels_state.columns(state) }) do
 		if #list > 0 then share(list, result.height, parts, result.heights) end
 	end
@@ -170,7 +179,7 @@ function panels_state.drag(state, press, dx, dy)
 	local shown, room = press.shown, press.room
 	if not state.mine then -- from the game's sizes: sizes of an earlier time must not come back
 		panels_state.forget_sizes(state)
-		for name, height in pairs(room.game or {}) do state.parts[name] = height end
+		state.parts = first_heights(room)
 		state.mine = true
 	end
 	if press.kind == "bar" then

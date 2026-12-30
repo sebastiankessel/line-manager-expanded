@@ -38,7 +38,7 @@ local WAIT = 10 -- steps for the game to draw the window again after a section m
 
 local installed = false
 local failed = false
-local least = { main = panels_state.WINDOW - panels_state.PAD, cell = 0 }
+local least = { main = panels_state.WINDOW - 2 * panels_state.PAD, cell = 0 }
 local measured = {} -- main, head and unit, from the window as drawn
 local baseline = {} -- game: the heights the game gives the sections; key: the text size they were measured with
 local names = { width = panels_state.NAMES_MOST, most = 0 } -- the room for names in a side panel as wide as its rows
@@ -79,7 +79,7 @@ end
 -- grows with the window (column_widths.lua), so a side panel with them must grow too.
 function panels.set_least(step, cell, sj_size)
 	local rows = sj_size and widths.sj_pad(step, sj_size) + 130 or panels_state.WINDOW + widths.wider(step)
-	least.main = math.max(panels_state.WINDOW, rows) - panels_state.PAD
+	least.main = math.max(panels_state.WINDOW, rows) - 2 * panels_state.PAD
 	least.cell = cell - widths.PICTURE_CELL
 	least.sj = sj_size ~= nil
 end
@@ -125,7 +125,7 @@ end
 local function room()
 	local w, h = screen()
 	local u = unit()
-	local side = panels_state.WINDOW - panels_state.PAD
+	local side = panels_state.WINDOW - 2 * panels_state.PAD
 	local vehicles = store.state().vehicles
 	local first
 	-- SJ Line Manager UI adds columns to the vehicle rows and lets the game's window grow with them; so does the panel
@@ -213,10 +213,10 @@ local function measure_game(covers)
 	local stops, stops_end = rows_of(covers.stops)
 	local _top, bottom, width = rows_of(covers.window)
 	if lines and vehicles and stops and bottom then
-		local bar = panels_state.BAR
-		local seen = { lines = vehicles - lines - bar, vehicles = stops - vehicles - bar,
-			-- if the game's window cuts the stops off, the grip must still be inside it
-			stops = math.min(stops_end - stops, bottom - panels_state.FOOT - stops) }
+		local gap = panels_state.GAP
+		local seen = { lines = vehicles - lines - gap, vehicles = stops - vehicles - gap,
+			-- the game's window can cut the stops off
+			stops = math.min(stops_end - stops, bottom - panels_state.BOTTOM - stops) }
 		local text = string.format("%.1f %.1f %.1f %.1f", seen.lines, seen.vehicles, seen.stops, width)
 		steady = text == last_seen and steady + 1 or 0
 		last_seen = text
@@ -227,7 +227,7 @@ local function measure_game(covers)
 			end
 			log.debug("the game's sizes (lines, vehicles, stops, window's width): " .. text .. (sound and "" or ", not used"))
 			baseline = { game = sound and seen or panels_state.GAME, key = text_key() }
-			if sound then measured.plain = { least = least.main, main = width - panels_state.PAD } end
+			if sound then measured.plain = { least = least.main, main = width - 2 * panels_state.PAD } end
 		end
 	end
 	if measuring() and waited_for > GIVE_UP then
@@ -313,8 +313,6 @@ local function sized(key, class, width, height, content, ref, most)
 	return builtin.Component(param)
 end
 
-local function filler() return builtin.Component{ meta = { class = "lms-panels-filler" } } end
-
 local function icon(path)
 	return builtin.ImageView{ meta = { class = "lms-panels-icon", mouseTransparent = true }, path = path,
 		scaling = builtin.type.ImageViewScaling.AutoFit }
@@ -324,7 +322,6 @@ local Handle = react.RegisterRecipe("LmsPanelsHandle", function(params)
 	local self_ref = react.useSelfRef()
 	react.onMouseEvent(function(evt) return guarded_mouse(evt, params, self_ref) end)
 	local ok, node = pcall(function()
-		if params.kind == "corner" then return layout("Vertical", {}) end
 		if params.kind == "grip" then return layout("Horizontal", { icon("::/gui/cursors/resize_bottom-right.tga") }) end
 		return layout("Horizontal", { builtin.Component{ meta = { class = "lms-panels-line-" .. params.kind, mouseTransparent = true } } })
 	end)
@@ -372,28 +369,20 @@ end
 -- sections after it start anew.
 local function nothing(key) return sized(key, "lms-panels-folded", 0, 0) end
 
--- The upright part of the grip, over the foot's.
-local function corner() return handle("corner", _("Drag to resize the window.")) end
-
--- A column: its sections with a bar above each but the first. In the empty edge right of a section stands the button that
--- moves it; `last` is a node for the bottom of the lowest edge.
-local function add_sections(children, list, nodes, sizes, docked, last)
+-- A column: its sections with a bar above each but the first. At the right end of a bar stands the button that moves the
+-- section under it.
+local function add_sections(children, list, nodes, sizes, docked)
 	local here, above = {}, nil
 	for _i, section in ipairs(list) do here[section] = true end
 	for _i, section in ipairs(panels_state.ORDER) do
 		children[#children + 1] = here[section] and above
 			and sized("lms-bar-" .. section, "lms-panels-row", -1, panels_state.BAR, layout("Horizontal", {
 				handle("bar", _("Drag to make one section taller and the other shorter."), above, section),
+				dock_button(section, docked),
 			})) or nothing("lms-no-bar-" .. section)
 		children[#children + 1] = here[section]
-			and sized("lms-row-" .. section, "lms-panels-row", -1, sizes.heights[section], layout("Horizontal", {
-				sized("lms-box-" .. section, "lms-panels-box", -1, -1, layout("Vertical", { nodes[section] })),
-				sized("lms-edge-" .. section, "lms-panels-strip", panels_state.STRIP, -1, layout("Vertical", {
-					section ~= "lines" and dock_button(section, docked) or nothing("lms-no-dock"),
-					filler(),
-					section == list[#list] and last or nil,
-				})),
-			})) or nothing("lms-no-row-" .. section)
+			and sized("lms-box-" .. section, "lms-panels-box", -1, sizes.heights[section], layout("Vertical", { nodes[section] }))
+			or nothing("lms-no-box-" .. section)
 		if here[section] then above = section end
 	end
 end
@@ -417,7 +406,7 @@ local function draw(params, docked, refs)
 		end
 	end
 	main[#main + 1] = sized("lms-strut", "lms-panels-strut", strut, 0)
-	add_sections(main, main_list, params.nodes, sizes, false, not sizes.has_side and corner() or nil)
+	add_sections(main, main_list, params.nodes, sizes, false)
 	for _i, node in ipairs(params.after) do main[#main + 1] = node end
 	local class = "lms-panels-main"
 	if sizes.width then class = class .. ", lms-panels-wide" elseif not sizes.has_side then class = class .. ", lms-panels-plain" end
@@ -425,20 +414,18 @@ local function draw(params, docked, refs)
 
 	if sizes.has_side then
 		columns[#columns + 1] = handle("split", _("Drag to set the width of the side panel."), nil, nil, not sizes.open)
-		-- as tall as the game's top bar: its close button is there
-		local side = { sized("lms-side-head", "lms-panels-row", -1, measured.head or panels_state.HEAD) }
+		-- the button stands at the left of the head: the game's close button is at the right
+		local side = { sized("lms-side-head", "lms-panels-row", -1, measured.head or panels_state.HEAD,
+			layout("Horizontal", { dock_button(side_list[1], true) })) }
 		-- holds a column open that is as wide as its content
 		side[#side + 1] = sized("lms-side-strut", "lms-panels-strut", sizes.side and 1 or math.min(room().least_side, sizes.side_most), 0)
 		add_sections(side, side_list, params.nodes, sizes, true)
 		columns[#columns + 1] = sized("lms-side", sizes.open and "lms-panels-side" or "lms-panels-side, lms-panels-folded",
 			sizes.side or -1, -1, layout("Vertical", side), refs.side, sizes.side or sizes.side_most)
-		columns[#columns + 1] = sized("lms-tab", "lms-panels-strip", panels_state.TAB, -1, layout("Vertical", {
-			filler(),
+		columns[#columns + 1] = sized("lms-tab", "lms-panels-strip", panels_state.TAB, -1, layout("Horizontal", {
 			button("lms-tab-button", "lms-panels-tab", sizes.open and _("Hide the side panel.") or _("Show the side panel."),
 				sizes.open and "::/gui/menu/icons/chevron_left.tga" or "::/gui/menu/icons/chevron_right.tga",
 				function(now) now.open = not sizes.open end),
-			filler(),
-			corner(),
 		}))
 	end
 	return layout("Vertical", {
