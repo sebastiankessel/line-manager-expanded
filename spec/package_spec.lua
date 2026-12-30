@@ -79,15 +79,31 @@ describe("version", function()
 		end
 		assert.are.equal(4, count)
 	end)
-	-- Seb (2026-12-29): only the newest entry again; the ones since 2.0.0 are in the git history.
-	it("lists only the newest version in every description", function()
-		local version = read_file("CHANGELOG.md"):match("\n## Version (%d+%.%d+%.%d+)")
-		local text, count = read_file(MOD .. "/_metadata/modinfo.json"), 0
-		for shown in text:gmatch("<strong>v(%d+%.%d+%.%d+) %(") do
+	-- Seb (2026-12-30): "What's New" is right under the intro. It has the newest version, and the major and minor ones
+	-- uploaded in the 7 days before it; a patch only while it is the newest.
+	it("lists the versions of CHANGELOG.md under What's New, below the intro", function()
+		local versions, days = {}, {}
+		for version, kind, more in read_file("CHANGELOG.md"):gmatch("\n## Version (%d+%.%d+%.%d+) %((%a+)([^\n]*)%)") do
+			versions[#versions + 1] = version
+			assert.is_truthy(#versions == 1 or kind == "major" or kind == "minor", version .. " is a patch")
+			local y, m, d = more:match("uploaded (%d+)-(%d+)-(%d+)")
+			if y then days[#versions] = os.time({ year = tonumber(y), month = tonumber(m), day = tonumber(d), hour = 12 }) / 86400 end
+			assert.is_truthy(#versions == 1 or days[#versions], version .. " has no upload date")
+			if days[1] and days[#versions] then assert.is_truthy(days[1] - days[#versions] < 7.5, version .. " is too old") end
+		end
+		assert.is_truthy(#versions > 0)
+		local headings = { ["What's New"] = true, Neuigkeiten = true, Novedades = true, ["更新内容"] = true }
+		local count = 0
+		for raw in read_file(MOD .. "/_metadata/modinfo.json"):gmatch('"description": "(.-[^\\])"') do
 			count = count + 1
-			assert.are.equal(version, shown)
+			local heading, rest = raw:match("<h4>(.-)</h4>(.*)")
+			assert.is_truthy(headings[heading], heading)
+			headings[heading] = nil
+			local shown = {}
+			for version in rest:match("^(.-)<h4>"):gmatch("<strong>v(%d+%.%d+%.%d+) %(") do shown[#shown + 1] = version end
+			assert.are.equal(table.concat(versions, " "), table.concat(shown, " "))
+			assert.are.equal(#versions, select(2, raw:gsub("<strong>v%d+%.%d+%.%d+ %(", "")))
 		end
 		assert.are.equal(4, count)
-		assert.are.equal(1, select(2, read_file("CHANGELOG.md"):gsub("\n## Version ", "")))
 	end)
 end)
