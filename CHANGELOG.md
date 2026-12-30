@@ -5,7 +5,9 @@ when Seb moves the version (it replaces the entry in each description's changelo
 in `modinfo.json` shows only "X.Y"). Revisions in between leave the changelog alone. The date is
 the upload date, added once the version is uploaded.
 
-## Version 2.0.4 (patch, revision 20, uploaded 2026-12-29)
+## Version 3.0.0 (major, revision 21)
 
-- Fixed: the vehicle list cut off longer trains and their wagon count. The train picture now has more room. Very long trains still scroll.
-- Vehicle ages are shorter: "79 y" instead of "79 years". The tooltip shows the full age.
+- Resize the Line Manager by its bottom right corner, and drag the bars between lines, vehicles and stops.
+- Move the vehicles, the stops or both to a side panel, and hide or show it with one click.
+- The layout is the same in every savegame.
+- Panels are on from the start, but every size stays as it was until you drag something. You can turn them off in the settings.
