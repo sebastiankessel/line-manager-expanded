@@ -18,3 +18,6 @@ rebuild, put new crops there, adjust the coordinates in `tools/mod_images.py`, a
 `python3 tools/mod_images.py <folder with the Lato fonts> src/kesso247_line_manager_stats/_metadata`.
 
 When only the mod's name changes, `python3 tools/retitle_images.py` writes the name on the existing cards again.
+
+The cards still show ages as "79 years"; since 2.0.4 the game shows "79 y". Seb left that for the next time the
+cards change (2026-12-29).

@@ -76,10 +76,15 @@ describe("version", function()
 		end
 		assert.are.equal(4, count)
 	end)
-	-- Seb (2026-12-27): the entries since 2.0.0 stay.
-	it("lists 2.0.3, 2.0.2, 2.0.1 and 2.0.0 in every description", function()
-		local text = read_file(MOD .. "/_metadata/modinfo.json")
-		assert.are.equal(16, select(2, text:gsub("<strong>v%d+%.%d+%.%d+ %(", "")))
-		assert.are.equal(4, select(2, text:gsub("<strong>v2%.0%.3 %(.-<strong>v2%.0%.2 %(.-<strong>v2%.0%.1 %(.-<strong>v2%.0%.0 %(", "")))
+	-- Seb (2026-12-29): only the newest entry again; the ones since 2.0.0 are in the git history.
+	it("lists only the newest version in every description", function()
+		local version = read_file("CHANGELOG.md"):match("\n## Version (%d+%.%d+%.%d+)")
+		local text, count = read_file(MOD .. "/_metadata/modinfo.json"), 0
+		for shown in text:gmatch("<strong>v(%d+%.%d+%.%d+) %(") do
+			count = count + 1
+			assert.are.equal(version, shown)
+		end
+		assert.are.equal(4, count)
+		assert.are.equal(1, select(2, read_file("CHANGELOG.md"):gsub("\n## Version ", "")))
 	end)
 end)
