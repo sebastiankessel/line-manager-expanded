@@ -61,7 +61,7 @@ widths.MAX = { 1016, 894 } -- SJ Line Manager UI's widest window, and the game's
 -- fitted without them, observed in game, medium text), and 22 are for the icon of the waiting column.
 widths.WIDER = 302
 -- SJ Line Manager UI grows the window by the longest name plus a fixed room for what stands beside it: these
--- by text size (its alv_wide.css.lua, revision 28), and SJ_FULL with every column of ours beside SJ's.
+-- by text size (its alv_wide.css.lua, revision 37), and SJ_FULL with every column of ours beside SJ's.
 widths.SJ_PAD = { small = 410, medium = 427, large = 448 }
 widths.SJ_FULL = 448 + 164
 
@@ -90,7 +90,9 @@ end
 
 -- THE PICTURE in a vehicle row: a strip of one width, so the figures after it line up. A longer train scrolls in
 -- it: the game does not shrink a picture, it pushes what follows past the edge. The game's cell is 240 wide,
--- with a picture of up to 180 and nothing after it (line_vehicle_mgmt.css.lua). Ours is wider when the window is.
+-- with a picture of up to 180 and nothing after it (line_vehicle_mgmt.css.lua). Ours is wider when the window is,
+-- and always at its widest beside SJ Line Manager UI (window.lua). SJ's window ends at MAX: by its own widths
+-- (alv_row_items.lua, revision 37) a row with long names fits with up to 5 of its 8 row buttons on.
 widths.PICTURE_CELL = 240
 widths.PICTURE_GAME = 180
 widths.PICTURE_OTHER = 80 -- beside the figures of another mod's rows (UI Overhaul uses the same)

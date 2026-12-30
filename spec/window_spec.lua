@@ -176,6 +176,19 @@ describe("the window's width", function()
 		assert.equals("80", picture_of(instance))
 	end)
 
+	it("gives the picture its full width beside SJ, which sizes the window itself", function()
+		only({}, { scramjet_line_view = {} })
+		local instance = mounted()
+		instance.render({})
+		assert.equals("lms-room-0", class_of(instance)) -- no room for line columns
+		assert.equals("240", picture_of(instance))
+		assert.is_truthy(instance.internals.setStyleClasses[1]:find("lms-cell-390", 1, true))
+		for _i, column in ipairs(settings.VEHICLE_COLUMNS) do settings.set(column, false) end
+		instance.step()
+		instance.render({})
+		assert.equals("game", picture_of(instance))
+	end)
+
 	it("follows the text size", function()
 		only({ "health" })
 		local instance = mounted()
