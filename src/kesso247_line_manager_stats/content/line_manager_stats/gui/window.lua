@@ -44,11 +44,14 @@ function window.classes()
 		for _i, column in ipairs(settings.VEHICLE_COLUMNS) do
 			if not settings.enabled(column) then hidden[#hidden + 1] = column end
 		end
-		-- SJ Line Manager UI grows the window to what its vehicle rows need, whatever line columns we show: the picture
-		-- stayed at its least there, in a window of 900 (observed in game, 2026-12-29).
-		local room = sj_line_view.active() and widths.STEPS or step
-		cell = widths.picture_cell(room)
-		picture = widths.picture(room, hidden, SIZE_OF[text_width.font_size()])
+		local size = SIZE_OF[text_width.font_size()]
+		if sj_line_view.active() then
+			-- SJ Line Manager UI grows the window to what its vehicle rows need, whatever line columns we show: the
+			-- picture stayed at its least there, in a window of 900 (observed in game, 2026-12-29).
+			picture, cell = widths.PICTURE_SJ, widths.picture_cell_sj(hidden, size)
+		else
+			picture, cell = widths.picture(step, hidden, size), widths.picture_cell(step)
+		end
 	end
 	return table.concat({ widths.class(step), widths.picture_class(picture), widths.cell_class(cell) }, ", ")
 end

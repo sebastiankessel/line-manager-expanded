@@ -55,9 +55,9 @@ the window greys the buttons out and says why.
 With every line column on, the Line Manager is 302 wider than the game's, to make room for the columns
 and the line names. Hide some and it gets narrower; with none shown it has the game's own width.
 So the columns line up, line names in the Line Manager get a fixed width and long names are cut
-short. In the vehicle list, the vehicle picture gets a strip that is wider when the window is and
-when vehicle columns are hidden (90 to 240, and
-always 240 beside SJ Line Manager UI), and a longer train scrolls inside it. With every vehicle column off it is the game's own picture.
+short. In the vehicle list, the vehicle picture is as wide as the train, up to a limit; a longer train
+scrolls inside it. The limit is 90 to 240, more when the window is wider and when vehicle columns are
+hidden, and always 180 beside SJ Line Manager UI. With every vehicle column off it is the game's own.
 The width caps stay even with every column switched off, and when another Line Manager mod's version of
 the rows is used (it comes first in the mod list).
 

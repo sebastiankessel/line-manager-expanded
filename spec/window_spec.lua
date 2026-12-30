@@ -176,13 +176,18 @@ describe("the window's width", function()
 		assert.equals("80", picture_of(instance))
 	end)
 
-	it("gives the picture its full width beside SJ, which sizes the window itself", function()
+	it("gives the game's own width to the picture beside SJ, which sizes the window itself", function()
 		only({}, { scramjet_line_view = {} })
 		local instance = mounted()
 		instance.render({})
 		assert.equals("lms-room-0", class_of(instance)) -- no room for line columns
-		assert.equals("240", picture_of(instance))
-		assert.is_truthy(instance.internals.setStyleClasses[1]:find("lms-cell-390", 1, true))
+		assert.equals("180", picture_of(instance))
+		assert.is_truthy(instance.internals.setStyleClasses[1]:find("lms-cell-330", 1, true))
+		settings.set("age", false)
+		instance.step()
+		instance.render({})
+		assert.equals("180", picture_of(instance)) -- the room of the hidden column goes back to SJ's columns
+		assert.is_nil(instance.internals.setStyleClasses[1]:find("lms-cell-330", 1, true))
 		for _i, column in ipairs(settings.VEHICLE_COLUMNS) do settings.set(column, false) end
 		instance.step()
 		instance.render({})

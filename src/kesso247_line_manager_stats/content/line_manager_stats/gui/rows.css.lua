@@ -109,7 +109,7 @@ function data()
 	add("!font-large " .. lm .. "R::LineAndDepotListEntry Button!name", { minSize = { 96, -1 } })
 	-- Vehicle rows: the list's table gives every column its natural width, so a long train's picture
 	-- pushed the figures past the edge (observed in game). As UI Overhaul does: caps on the check
-	-- box, line and name columns, and a fixed strip for the picture, in which a long train scrolls. The strip is
+	-- box, line and name columns, and a fixed strip for the picture, in which a long train scrolls. It is
 	-- wider when the window is (window.lua sets the class): at 80 it cut trains with a long engine and the count
 	-- of their wagons although there was room (a player's report, 2026-12-29).
 	local vm = lm .. "R::VehicleManager "
@@ -123,10 +123,13 @@ function data()
 		-- maxSize too: SJ Line Manager UI caps the cell at the game's 240
 		add(prefix .. "R::VehicleManager R::VehicleIcon", { size = { width, -1 }, maxSize = { width, -1 } })
 	end
-	local function picture(prefix, width, button)
+	local function picture(prefix, width)
 		local icon = prefix .. "R::VehicleManager R::VehicleIcon "
-		add(icon .. "Button!icon", { maxSize = { button or math.max(widths.PICTURE_GAME, width + widths.PICTURE_FRAME), -1 } })
-		add(icon .. "R::VehicleWidget ScrollArea!vehicle-list", { size = { width, -1 } })
+		-- The button has the fixed room; the picture in it is as wide as the train, at the left. A fixed width on the
+		-- picture itself stretched the last wagon, and its count stood far from the train (observed in game).
+		local button = width and width + widths.PICTURE_FRAME
+		add(icon .. "Button!icon", { size = { button or -1, -1 }, maxSize = { button or widths.PICTURE_GAME, -1 } })
+		add(icon .. "R::VehicleWidget ScrollArea!vehicle-list", { size = { -1, -1 }, maxSize = { width or -1, -1 }, gravity = { 0, -1 } })
 	end
 	local function under(class) return lm .. "R::LmsManagerWindow!" .. class .. " " end
 	-- without a class: as with every line column and every vehicle column
@@ -140,6 +143,6 @@ function data()
 	end
 	picture(under(widths.picture_class(widths.PICTURE_OTHER)), widths.PICTURE_OTHER)
 	-- no figures of ours: the game's own picture, as wide as the train up to the button's width
-	picture(under(widths.picture_class()), -1, widths.PICTURE_GAME)
+	picture(under(widths.picture_class()))
 	return result
 end

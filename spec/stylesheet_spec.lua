@@ -85,15 +85,21 @@ describe("stylesheets", function()
 		local function under(class) return "#menu.management R::LmsManagerWindow!" .. class .. " R::VehicleManager R::VehicleIcon" end
 		local function picture(width)
 			local icon = under(widths.picture_class(width))
-			return { set[icon .. " R::VehicleWidget ScrollArea!vehicle-list"].size[1], set[icon .. " Button!icon"].maxSize[1] }
+			local area, button = set[icon .. " R::VehicleWidget ScrollArea!vehicle-list"], set[icon .. " Button!icon"]
+			assert.same({ -1, -1 }, area.size) -- as wide as the train, at the left: the wagon count stays on the wagon
+			assert.same({ 0, -1 }, area.gravity)
+			return { area.maxSize[1], button.size[1], button.maxSize[1] }
 		end
-		assert.same({ 80, 180 }, picture(80)) -- another mod's rows
-		assert.same({ 90, 180 }, picture(90))
-		assert.same({ 240, 260 }, picture(240))
-		assert.same({ -1, 180 }, picture()) -- every vehicle column off: the game's
+		assert.same({ 80, 86, 86 }, picture(80)) -- another mod's rows
+		assert.same({ 90, 96, 96 }, picture(90))
+		assert.same({ 240, 246, 246 }, picture(240))
+		assert.same({ -1, -1, 180 }, picture()) -- every vehicle column off: the game's
 		for _i, size in ipairs(widths.SIZES) do
 			for _j, hidden in ipairs({ {}, { "load" }, { "condition" }, { "age" }, { "load", "condition" }, { "load", "age" },
 				{ "condition", "age" } }) do
+				local beside_sj = widths.picture_cell_sj(hidden, size)
+				assert.is_truthy(set[under(widths.cell_class(beside_sj))])
+				assert.is_true(beside_sj >= 240 and beside_sj <= 330)
 				for step = 0, 20 do
 					local width, cell = widths.picture(step, hidden, size), widths.picture_cell(step)
 					assert.equals(width, picture(width)[1])
