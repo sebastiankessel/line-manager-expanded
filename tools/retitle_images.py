@@ -24,7 +24,7 @@ for n in "01":
     for y, text in ((190, "Line"), (330, "Insights")):
         d.text((118, y), text, font=mt.font("Bold", 124), fill=mt.WHITE)
     im.save(OUT / f"{n}.png", optimize=True)
-for n in "23":
+for n in "234":
     im = Image.open(OUT / f"{n}.png").convert("RGB")
     clear(im, (100, 290, 900, 345))
     d, x, f = ImageDraw.Draw(im), 120, mt.font("Bold", 32)

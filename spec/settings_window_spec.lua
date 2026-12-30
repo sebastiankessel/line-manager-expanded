@@ -134,6 +134,22 @@ describe("settings button and window", function()
 		assert.equals("lms-set-on", buttons(instance.render())[2 * #settings.COLUMNS + 1].meta.class)
 	end)
 
+	it("shows a change made in the Line Manager, a drag only at its end", function()
+		local instance, store = content(), load_mod("panels_store")
+		instance.render()
+		instance.step()
+		assert.is_falsy(instance.dirty)
+		store.live(function(state) state.mine = true end)
+		instance.step()
+		assert.is_falsy(instance.dirty)
+		store.keep()
+		instance.step()
+		assert.is_true(instance.dirty)
+		instance.render()
+		instance.step()
+		assert.is_falsy(instance.dirty)
+	end)
+
 	it("greys the panels out beside Resizable Line Manager, and says why", function()
 		mock.mod_params({ [MOD_ID] = {}, hary_resizable_line_manager = {} })
 		local node, said = content().render(), false
@@ -183,6 +199,20 @@ describe("with K247 Control Panel", function()
 			end
 		end
 		assert.equals(#settings.COLUMNS, count)
+	end)
+
+	it("without our columns the page still has the panels, and says why; without both it is locked", function()
+		start({ [MOD_ID] = {} })
+		local page = fake.react.k247ControlPanel.pages[MOD_ID]
+		settings.disable(function() return "why" end)
+		assert.is_nil(page.problem())
+		assert.is_truthy(page.intro():find("why", 1, true))
+		assert.equals(1, #page.groups())
+		assert.equals(5, #page.groups()[1].settings)
+		start({ [MOD_ID] = {}, hary_resizable_line_manager = {} })
+		page = fake.react.k247ControlPanel.pages[MOD_ID]
+		assert.is_nil(page.problem())
+		assert.equals(3, #page.groups())
 		settings.disable(function() return "why" end)
 		assert.equals("why", page.problem())
 	end)

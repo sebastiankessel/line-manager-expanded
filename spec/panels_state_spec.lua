@@ -202,13 +202,25 @@ describe("the layout of the panels", function()
 		assert.equals(340, panels.names(panels.clean(state), ROOM, true))
 	end)
 
+	it("forgets what the figures needed when other columns are shown", function()
+		ROOM.main, ROOM.rows = 780, "4 sj"
+		panels.drag(state, panels.press(state, ROOM, "grip"), 0, 0)
+		state.width = 900
+		state = panels.clean(state)
+		assert.equals(320, panels.names(state, ROOM, true)) -- 206 and the 120 more, in tens
+		for _i, rows in ipairs({ "4", "3 sj" }) do
+			ROOM.rows = rows
+			assert.equals(206, panels.names(state, ROOM, true))
+		end
+	end)
+
 	it("reads a senseless file as the defaults", function()
 		for _i, value in ipairs({ 7, "x", { on = "yes", width = -4, side = 0 / 0, height = 1 / 0, parts = { lines = "a" } } }) do
 			assert.same(panels.new(), panels.clean(value))
 		end
 	end)
 
-	it("takes the mod list's values only when they changed since the file was written", function()
+	it("takes the mod list's values only when they changed since they were last seen", function()
 		local now = { panels = 3, vehicles = 3, stops = 1 }
 		assert.is_true(panels.take_params(state, now, nil))
 		assert.is_true(state.on and state.vehicles)
@@ -216,10 +228,13 @@ describe("the layout of the panels", function()
 		state.vehicles = false -- in the game
 		assert.is_false(panels.take_params(state, now, now))
 		assert.is_false(state.vehicles)
-		assert.is_true(panels.take_params(state, { panels = 1, vehicles = 3, stops = 1 }, now)) -- "don't change anything"
+		assert.is_false(panels.are_new(now, now))
+		local neutral = { panels = 1, vehicles = 3, stops = 1 } -- "don't change anything"
+		assert.is_true(panels.are_new(neutral, now)) -- seen, so that a later 3 counts again
+		assert.is_false(panels.take_params(state, neutral, now))
 		assert.is_true(state.on)
 		assert.is_true(panels.take_params(state, { panels = 2, vehicles = 3, stops = 1 }, now))
 		assert.is_false(state.on)
-		assert.is_false(panels.take_params(state, { panels = 1, vehicles = 1, stops = 1 }, nil))
+		assert.is_false(panels.are_new({ panels = 1, vehicles = 1, stops = 1 }, nil))
 	end)
 end)

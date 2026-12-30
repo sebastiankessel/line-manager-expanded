@@ -2,6 +2,7 @@
 -- of a setting there (k247_client.lua). Unlike the columns they are the same in every save.
 local GUI = "kesso247_line_manager_stats::/line_manager_stats/gui/"
 local store = require(GUI .. "panels_store.lua")
+local panels_state = require(GUI .. "panels_state.lua")
 
 local panels_settings = {}
 
@@ -12,7 +13,7 @@ local function setting(key, field, name, help, description, off, on)
 		get = function() return store.state()[field] end,
 		set = function(value)
 			if type(value) ~= "boolean" or store.state()[field] == value then return end
-			store.change(function(state) state[field] = value end)
+			store.change(function(state) panels_state.set(state, field, value) end)
 		end,
 	}
 end
@@ -30,7 +31,7 @@ function panels_settings.list()
 			_("The tab at the right edge of the Line Manager does the same. A hidden panel keeps its sections."),
 			_("Hidden"), _("Shown")),
 		setting("panel_sizes", "mine", _("Sizes"), _("Your own sizes, or the sizes of the game."),
-			_("When you drag a bar or the grip, this changes to My sizes. The game's sizes do not delete yours."),
+			_("When you drag a bar or the grip, this changes to My sizes. A drag that begins at the game's sizes starts new sizes of yours."),
 			_("The game's"), _("My sizes")),
 	}
 end

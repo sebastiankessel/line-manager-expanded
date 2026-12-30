@@ -50,12 +50,14 @@ function panels_state.clean(value)
 			state.parts[name] = size_or_nil(value.parts[name]) or state.parts[name]
 		end
 	end
+	if type(value.rest_for) == "string" then state.rest_for = value.rest_for end
 	return state
 end
 
 --- Forgets the player's sizes.
 function panels_state.forget_sizes(state)
 	state.width, state.side, state.height, state.rest_main, state.rest_side = nil, nil, nil, nil, nil
+	state.rest_for = nil
 	state.parts = panels_state.new().parts
 end
 
@@ -130,7 +132,7 @@ end
 --- The sizes to draw. `room` has what the layout must fit: screen_width, screen_height, least_main and least_side
 -- (the least widths of the columns), side (the width of the side panel until it is dragged, or nil),
 -- side_natural (whether it is then as wide as its content, and side only what that was measured to be), names (how wide
--- the vehicles' names can be now), and, once measured, main
+-- the vehicles' names can be now), rows (which columns the vehicle rows have, as a text), and, once measured, main
 -- (the width of the window's column), head (the height of the game's top bar) and game (the heights the game gives the
 -- sections here: with a high top bar less than in its stylesheet). A size cut to the screen is only
 -- drawn: `state` keeps what the player chose.
@@ -172,6 +174,12 @@ function panels_state.press(state, room, kind, above, below)
 	return { kind = kind, above = above, below = below, shown = shown, room = room }
 end
 
+-- Keeps what everything but the names took in a column as wide as its content. It holds for these columns only.
+local function keep_rest(state, room, key, value)
+	if state.rest_for ~= room.rows then state.rest_main, state.rest_side, state.rest_for = nil, nil, room.rows end
+	state[key] = value
+end
+
 local function between(least, value, most) return math.max(least, math.min(math.max(least, most), value)) end
 
 --- The layout while the mouse is dx, dy (UI units) from where drag `press` began.
@@ -203,8 +211,8 @@ function panels_state.drag(state, press, dx, dy)
 	end
 	local all = width_for_columns(state, room)
 	-- a column that was as wide as its content: what everything but the names took (panels_state.names)
-	if shown.free_width and not state.vehicles then state.rest_main = shown.width - panels_state.NAMES end
-	if shown.free_side and shown.open then state.rest_side = shown.side - (room.names or panels_state.NAMES) end
+	if shown.free_width and not state.vehicles then keep_rest(state, room, "rest_main", shown.width - panels_state.NAMES) end
+	if shown.free_side and shown.open then keep_rest(state, room, "rest_side", shown.side - (room.names or panels_state.NAMES)) end
 	if press.kind == "split" then
 		local both = shown.width + shown.side
 		state.width = between(room.least_main, shown.width + dx, both - room.least_side)
@@ -232,6 +240,7 @@ function panels_state.names(state, room, sj)
 		if sizes.width == nil then return panels_state.NAMES end
 		width, rest, least = sizes.width, state.rest_main, room.least_main
 	end
+	if state.rest_for ~= room.rows then rest = nil end -- SJ Line Manager UI came or went, or other columns are on
 	if not rest then
 		if sj then return panels_state.NAMES end
 		rest = least - panels_state.NAMES
@@ -243,18 +252,31 @@ end
 local PARAMS = { panels = "on", vehicles = "vehicles", stops = "stops" }
 panels_state.PARAMS = { "panels", "vehicles", "stops" }
 
---- Takes over the mod-list values (`now`, name -> 1, 2 or 3) that changed since the file was written (`before`, nil:
--- no file). Returns whether the file needs to be written.
+--- Whether the mod-list values `now` (name -> 1, 2 or 3) differ from those the save has seen (`before`, nil: none).
+function panels_state.are_new(now, before)
+	for _i, name in ipairs(panels_state.PARAMS) do
+		if now[name] ~= (before and before[name] or 1) then return true end
+	end
+	return false
+end
+
+--- Sets a switch of the layout. A section that goes to the side opens the side panel, or it would vanish.
+function panels_state.set(state, field, value)
+	state[field] = value
+	if value and (field == "vehicles" or field == "stops") then state.open = true end
+end
+
+--- Takes over the values that differ from those the save has seen. Returns whether the layout has to be kept.
 function panels_state.take_params(state, now, before)
-	local write = false
+	local keep = false
 	for _i, name in ipairs(panels_state.PARAMS) do
 		local value = now[name]
-		if value ~= (before and before[name] or 1) then
-			write = true
-			if value == 2 or value == 3 then state[PARAMS[name]] = value == 3 end
+		if value ~= (before and before[name] or 1) and (value == 2 or value == 3) then
+			panels_state.set(state, PARAMS[name], value == 3)
+			keep = true
 		end
 	end
-	return write
+	return keep
 end
 
 return panels_state

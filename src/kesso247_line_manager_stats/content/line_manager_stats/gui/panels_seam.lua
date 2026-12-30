@@ -97,12 +97,21 @@ local function on_floating(prev, ...)
 	return prev(...)
 end
 
+-- The children in their order. The game leaves holes, and ipairs would stop at the first.
+local function in_order(children)
+	local places, result = {}, {}
+	for place in pairs(children) do if type(place) == "number" then places[#places + 1] = place end end
+	table.sort(places)
+	for i, place in ipairs(places) do result[i] = children[place] end
+	return result
+end
+
 local function on_box(prev, ...)
 	if not panels_seam.active or next(tags) == nil then return prev(...) end
 	local param = param_of(...)
 	if param == nil or type(param.children) ~= "table" or not in_content() then return prev(...) end
 	local found, before, after, count, twice = {}, {}, {}, 0, false
-	for _i, child in ipairs(param.children) do
+	for _i, child in ipairs(in_order(param.children)) do
 		local section = tagged(child)
 		if section then
 			twice = twice or found[section] ~= nil
