@@ -150,7 +150,7 @@ end
 function panels.window_class()
 	if not panels.active() or measuring() then return "" end
 	local state = store.state()
-	local class = ", " .. panels.CLASS
+	local class = ", " .. panels.CLASS .. (seam.no_lines and ", lms-panels-no-lines" or "")
 	local ok, wide = pcall(panels_state.names, state, room(), least.sj)
 	if not ok then
 		fail("sizes", wide)

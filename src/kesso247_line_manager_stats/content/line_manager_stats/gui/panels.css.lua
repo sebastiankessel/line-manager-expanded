@@ -23,6 +23,9 @@ function data()
 		{ size = { -1, -1 }, gravity = { -1, -1 }, margin = { 0, 0, 0, 0 } })
 	add(on .. "!lms-panels-box > BoxLayout, " .. on .. "!lms-panels-box > BoxLayout > *, "
 		.. on .. "!lms-panels-box > BoxLayout > Component > FloatingLayout", { gravity = { -1, -1 } })
+	-- Without lines, beside SJ Line Manager UI: the list is only as high as SJ's row, and the message has the rest
+	-- (panels_seam.lua). 120: a row in three lines.
+	add(window .. "lms-panels-no-lines R::LineManager R::LineAndDepotList", { gravity = { -1, 0 }, maxSize = { -1, 120 } })
 	-- The window's column beside a side panel: as wide as its content up to SJ Line Manager UI's widest, or as the
 	-- player dragged it. Then SJ's node for the room beside the longest name must not hold it open.
 	add(on .. "!lms-panels-main", { maxSize = { widths.MAX[1] - 2 * state.PAD, -1 } })
