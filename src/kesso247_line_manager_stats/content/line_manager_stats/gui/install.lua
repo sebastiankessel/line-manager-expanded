@@ -5,7 +5,8 @@
 --     which mods replace line_react_util.ManagerNotificationWidget.
 --   late (order 999999999, after ordinary mods): replaces the widget (rows.lua) unless a recorded
 --     mod comes first in the mod list. Anything that goes wrong in the check means "replace".
---     It also wraps the window's content, for its width (window.lua).
+--     It also wraps the window's content, for its width (window.lua), and watches the game's layouts for the
+--     sections of the window (panels_seam.lua).
 -- A mod whose config has an even higher order still has the last word; UI Overhaul (order 1e9)
 -- decides between itself and this mod in its own late config, by the same rule.
 local react = require("::/gui/main/react.lua")
@@ -16,6 +17,8 @@ local log = require("kesso247_line_manager_stats::/line_manager_stats/gui/log.lu
 
 local ROWS = "kesso247_line_manager_stats::/line_manager_stats/gui/rows.lua"
 local WINDOW = "kesso247_line_manager_stats::/line_manager_stats/gui/window.lua"
+local PANELS = "kesso247_line_manager_stats::/line_manager_stats/gui/panels.lua"
+local PANELS_SEAM = "kesso247_line_manager_stats::/line_manager_stats/gui/panels_seam.lua"
 
 local install = {}
 
@@ -60,6 +63,8 @@ function install.early(replacement_api)
 		end
 	end)
 	if not ok then log.once("could not watch the other mods' changes (" .. tostring(err) .. ")") end
+	local found, failure = pcall(function() require(PANELS_SEAM).early() end)
+	if not found then log.once("no panels: " .. tostring(failure)) end
 end
 
 local function widget_replaced()
@@ -130,6 +135,8 @@ function install.late(replacement_api)
 	-- also without our columns: the window then keeps the game's width
 	local sized, failure = pcall(function() require(WINDOW).install(replacement_api) end)
 	if not sized then log.once("could not size the Line Manager window: " .. tostring(failure)) end
+	local split, why = pcall(function() require(PANELS).install(replacement_api) end)
+	if not split then log.once("no panels: " .. tostring(why)) end
 end
 
 return install

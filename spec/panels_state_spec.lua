@@ -1,0 +1,162 @@
+-- The layout of the panels as plain values (panels_state.lua).
+local panels, state
+local ROOM
+
+local function sum(heights, list)
+	local total = (#list - 1) * panels.BAR
+	for _i, name in ipairs(list) do total = total + heights[name] end
+	return total
+end
+local function near(expected, value) assert.is_true(math.abs(expected - value) < 0.001, expected .. " ~ " .. tostring(value)) end
+
+describe("the layout of the panels", function()
+	before_each(function()
+		mock.reset()
+		unload_mod()
+		panels = load_mod("panels_state")
+		state = panels.new()
+		ROOM = { screen_width = 2400, screen_height = 1350, least_main = 484, least_side = 484 }
+	end)
+
+	it("is off at first, and has the game's sizes until something is dragged", function()
+		assert.is_false(state.on)
+		state.on = true
+		local sizes = panels.sizes(state, ROOM)
+		assert.same({ lines = 240, vehicles = 240, stops = 360 }, sizes.heights)
+		assert.is_nil(sizes.width)
+		assert.is_false(sizes.has_side)
+	end)
+
+	it("makes both columns equally tall, whatever stands at the side", function()
+		for _i, at in ipairs({ { true, false }, { false, true }, { true, true } }) do
+			state.vehicles, state.stops = at[1], at[2]
+			local main, side = panels.columns(state)
+			local sizes = panels.sizes(state, ROOM)
+			assert.equals(3, #main + #side)
+			assert.equals("lines", main[1])
+			near(872, sum(sizes.heights, main))
+			near(872, sum(sizes.heights, side))
+		end
+	end)
+
+	it("a bar makes one section shorter and the other taller, and nothing else", function()
+		local press = panels.press(state, ROOM, "bar", "lines", "vehicles")
+		panels.drag(state, press, 500, 30)
+		panels.drag(state, press, 0, 60) -- from the press, not from the last move
+		local sizes = panels.sizes(state, ROOM)
+		near(300, sizes.heights.lines)
+		near(180, sizes.heights.vehicles)
+		near(360, sizes.heights.stops)
+		assert.is_nil(sizes.width)
+		panels.drag(state, press, 0, 5000)
+		near(panels.LEAST.vehicles, panels.sizes(state, ROOM).heights.vehicles)
+		panels.drag(state, press, 0, -5000)
+		near(panels.LEAST.lines, panels.sizes(state, ROOM).heights.lines)
+	end)
+
+	it("a bar in the side panel works the same", function()
+		state.vehicles, state.stops = true, true
+		local before = panels.sizes(state, ROOM).heights
+		panels.drag(state, panels.press(state, ROOM, "bar", "vehicles", "stops"), 0, 100)
+		local after = panels.sizes(state, ROOM).heights
+		near(before.vehicles + 100, after.vehicles)
+		near(before.stops - 100, after.stops)
+		near(before.lines, after.lines)
+	end)
+
+	it("the grip sets height and width, down to the least and up to the screen", function()
+		ROOM.main = 700 -- measured
+		local press = panels.press(state, ROOM, "grip")
+		panels.drag(state, press, 100, 50)
+		local sizes = panels.sizes(state, ROOM)
+		assert.equals(800, sizes.width)
+		assert.equals(922, sizes.height)
+		panels.drag(state, press, -9000, -9000)
+		sizes = panels.sizes(state, ROOM)
+		assert.equals(484, sizes.width)
+		assert.same(panels.LEAST, sizes.heights)
+		panels.drag(state, press, 9000, 9000)
+		sizes = panels.sizes(state, ROOM)
+		assert.equals(2400 - 75 - 16 - 8, sizes.width)
+		assert.equals(1350, 75 + 34 + sizes.height + 16 + 8 + 8)
+	end)
+
+	it("with the side panel shown the grip makes that wider, with it hidden the window", function()
+		state.vehicles = true
+		ROOM.main = 600
+		panels.drag(state, panels.press(state, ROOM, "grip"), 40, 0)
+		assert.equals(524, state.side)
+		assert.is_nil(state.width)
+		state.open = false
+		panels.drag(state, panels.press(state, ROOM, "grip"), 40, 0)
+		assert.equals(640, state.width)
+		assert.equals(524, state.side)
+	end)
+
+	it("the bar between the columns moves room from one to the other", function()
+		state.stops = true
+		ROOM.main = 800
+		local press = panels.press(state, ROOM, "split")
+		panels.drag(state, press, -100, 0)
+		assert.equals(700, state.width)
+		assert.equals(584, state.side)
+		panels.drag(state, press, 5000, 0)
+		assert.equals(484, state.side)
+		panels.drag(state, press, -5000, 0)
+		assert.equals(484, state.width)
+	end)
+
+	it("cuts the drawn sizes to a small screen and keeps the player's", function()
+		state.vehicles, state.mine = true, true
+		state.width, state.side, state.height = 1000, 900, 1200
+		local kept = panels.clean(state)
+		ROOM.screen_width, ROOM.screen_height = 1920, 1080
+		local sizes = panels.sizes(state, ROOM)
+		assert.is_true(75 + 8 + sizes.width + 12 + sizes.side + 16 + 8 + 8 <= 1920)
+		assert.is_true(75 + 34 + sizes.height + 16 + 8 + 8 <= 1080)
+		assert.same(kept, panels.clean(state))
+		ROOM.screen_width = 1200
+		sizes = panels.sizes(state, ROOM)
+		assert.equals(484, sizes.side)
+		assert.equals(1200 - 75 - 16 - 8 - 16 - 12 - 484, sizes.width)
+	end)
+
+	it("never draws the window's column narrower than its rows", function()
+		state.mine, state.width = true, 500
+		ROOM.least_main = 786
+		assert.equals(786, panels.sizes(state, ROOM).width)
+		assert.equals(500, state.width)
+	end)
+
+	it("the game's sizes leave the player's in place, until the next drag", function()
+		state.mine, state.width, state.height = true, 900, 1000
+		state.mine = false
+		assert.is_nil(panels.sizes(state, ROOM).width)
+		assert.equals(872, panels.sizes(state, ROOM).height)
+		assert.equals(900, state.width)
+		panels.drag(state, panels.press(state, ROOM, "bar", "lines", "vehicles"), 0, 10)
+		assert.is_true(state.mine)
+		assert.is_nil(state.width) -- or the window would jump
+	end)
+
+	it("reads a senseless file as the defaults", function()
+		for _i, value in ipairs({ 7, "x", { on = "yes", width = -4, side = 0 / 0, height = 1 / 0, parts = { lines = "a" } } }) do
+			assert.same(panels.new(), panels.clean(value))
+		end
+	end)
+
+	it("takes the mod list's values only when they changed since the file was written", function()
+		local now = { panels = 3, vehicles = 3, stops = 1 }
+		assert.is_true(panels.take_params(state, now, nil))
+		assert.is_true(state.on and state.vehicles)
+		assert.is_false(state.stops)
+		state.vehicles = false -- in the game
+		assert.is_false(panels.take_params(state, now, now))
+		assert.is_false(state.vehicles)
+		assert.is_true(panels.take_params(state, { panels = 1, vehicles = 3, stops = 1 }, now)) -- "don't change anything"
+		assert.is_true(state.on)
+		assert.is_true(panels.take_params(state, { panels = 2, vehicles = 3, stops = 1 }, now))
+		assert.is_false(state.on)
+		assert.is_false(panels.take_params(state, { panels = 1, vehicles = 1, stops = 1 }, nil))
+	end)
+end)

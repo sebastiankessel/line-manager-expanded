@@ -16,7 +16,7 @@ MOD = ROOT / "src" / "kesso247_line_manager_stats"
 LOCALES = ["en", "de", "fr", "it", "es", "nl", "ja", "ko", "pl", "pt_BR", "ru", "zh_CN", "zh_TW"]
 # The game's own texts: translated by the game in every locale (base/strings/<locale>/LC_MESSAGES/
 # base.mo, checked for build 40444).
-GAME_STRINGS = {"Vehicles", "{total} of Lifetime ({age} Remaining)", "Lifetime Reached", "On", "Off"}
+GAME_STRINGS = {"Vehicles", "Stops", "{total} of Lifetime ({age} Remaining)", "Lifetime Reached", "On", "Off"}
 TEXT_SUFFIXES = {".lua", ".json", ".txt", ".md", ".html"}
 
 LITERAL = re.compile(r'(?<![\w.])_\(\s*"((?:[^"\\]|\\.)*)"\s*\)')

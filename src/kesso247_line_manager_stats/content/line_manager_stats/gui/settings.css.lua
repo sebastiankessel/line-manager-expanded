@@ -5,6 +5,7 @@ function data()
 	local result = {}
 	local add = ssu.makeAdder(result)
 	add("Window#kesso247-lms-settings", { anchorPoint = { 0.5, 0.5 }, gravity = { 0.5, 0.5 } })
+	add("BoxLayout!lms-set-groups, BoxLayout!lms-set-groups > *", { gravity = { 0, 0 } })
 	add("BoxLayout!lms-set-col, BoxLayout!lms-set-row", { gravity = { 0, 0 } })
 	add("!lms-set-col > *", { gravity = { 0, 0 } }) -- stacked: from the top, at the left
 	add("!lms-set-row > *", { gravity = { 0, 0.5 } }) -- side by side: middles in line

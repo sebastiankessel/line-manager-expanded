@@ -4,6 +4,7 @@ local GUI = "kesso247_line_manager_stats::/line_manager_stats/gui/"
 local client = require(GUI .. "k247_client.lua")
 local settings = require(GUI .. "settings.lua")
 local sj_line_view = require(GUI .. "sj_line_view.lua")
+local panels_settings = require(GUI .. "panels_settings.lua")
 
 local panel_page = {}
 
@@ -25,12 +26,15 @@ panel_page.PAGE = {
 	name = "Line Insights",
 	intro = function()
 		local intro = _("Hover over a column for more details.")
+		local note = panels_settings.note()
+		if note then intro = intro .. " " .. note end
 		if not sj_line_view.active() then return intro end
 		return intro .. " " .. _("SJ Line Manager UI already shows the cargo, the vehicle count and the balance, so those columns are left out here.")
 	end,
 	problem = settings.reason,
 	groups = function()
-		return { group(_("Line rows"), settings.LINE_COLUMNS), group(_("Vehicle rows"), settings.VEHICLE_COLUMNS) }
+		return { group(_("Line rows"), settings.LINE_COLUMNS), group(_("Vehicle rows"), settings.VEHICLE_COLUMNS),
+			{ name = _("Panels (the same in every savegame)"), settings = panels_settings.list() } }
 	end,
 }
 

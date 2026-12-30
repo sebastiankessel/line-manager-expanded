@@ -80,7 +80,7 @@ describe("settings button and window", function()
 		local list = buttons(node)
 		local shown_text = {}
 		for _i, t in ipairs(find(node, "TextView")) do shown_text[(t.text:gsub("\n", " "))] = true end
-		assert.equals(2 * #settings.COLUMNS, #list)
+		assert.equals(2 * (#settings.COLUMNS + 5), #list) -- and the settings of the panels
 		for i, column in ipairs(settings.COLUMNS) do
 			assert.is_true(shown_text[settings.name(column)])
 			assert.is_true(shown_text[settings.help(column)])
@@ -120,8 +120,26 @@ describe("settings button and window", function()
 	it("greys the buttons out and gives the reason when the columns can't be switched", function()
 		settings.disable(function() return "why" end)
 		local node = content().render()
-		for _i, button in ipairs(buttons(node)) do assert.is_false(button.meta.enabled) end
+		for i, button in ipairs(buttons(node)) do assert.equals(i > 2 * #settings.COLUMNS, button.meta.enabled) end
 		assert.equals("why", find(node, "TextView")[2].text)
+	end)
+
+	it("shows the panels beside the columns, and a click changes them", function()
+		local instance = content()
+		local list = buttons(instance.render())
+		local on = list[2 * #settings.COLUMNS + 2]
+		assert.equals("lms-set", on.meta.class)
+		on.onClick()
+		assert.is_true(load_mod("panels_store").state().on)
+		assert.equals("lms-set-on", buttons(instance.render())[2 * #settings.COLUMNS + 2].meta.class)
+	end)
+
+	it("greys the panels out beside Resizable Line Manager, and says why", function()
+		mock.mod_params({ [MOD_ID] = {}, hary_resizable_line_manager = {} })
+		local node, said = content().render(), false
+		for i, button in ipairs(buttons(node)) do assert.equals(i <= 2 * #settings.COLUMNS, button.meta.enabled) end
+		for _i, t in ipairs(find(node, "TextView")) do said = said or t.text:find("Resizable Line Manager", 1, true) ~= nil end
+		assert.is_true(said)
 	end)
 end)
 
@@ -153,8 +171,11 @@ describe("with K247 Control Panel", function()
 		start({ [MOD_ID] = {} })
 		local page, count = fake.react.k247ControlPanel.pages[MOD_ID], 0
 		assert.is_nil(page.problem())
-		for _i, group in ipairs(page.groups()) do
-			for _j, setting in ipairs(group.settings) do
+		local groups = page.groups()
+		assert.equals(3, #groups)
+		assert.equals(5, #groups[3].settings) -- the panels: panels_store_spec.lua
+		for i = 1, 2 do
+			for _j, setting in ipairs(groups[i].settings) do
 				count = count + 1
 				assert.is_true(setting.get())
 				setting.set(false)

@@ -1,5 +1,5 @@
 local install
-local ids, widget, other_recipe, installs, windows, rapi
+local ids, widget, other_recipe, installs, windows, panels, rapi
 
 local function call_as(mod, recipe, replacement)
 	local caller = load("local rapi, recipe, replacement = ...; rapi.ReplaceRecipe(recipe, replacement)",
@@ -35,6 +35,13 @@ describe("install", function()
 		package.loaded[MOD_ID .. "::/line_manager_stats/gui/window.lua"] = {
 			install = function(api_table) windows = windows + 1; assert(api_table == rapi) end,
 		}
+		panels = {}
+		package.loaded[MOD_ID .. "::/line_manager_stats/gui/panels_seam.lua"] = {
+			early = function() panels[#panels + 1] = "early" end,
+		}
+		package.loaded[MOD_ID .. "::/line_manager_stats/gui/panels.lua"] = {
+			install = function(api_table) panels[#panels + 1] = "late" assert(api_table == rapi) end,
+		}
 		install = load_mod("install")
 		rapi = { ReplaceRecipe = function(recipe, replacement) _react.recipeReplace[ids[recipe]] = replacement end }
 	end)
@@ -43,6 +50,7 @@ describe("install", function()
 		install.early(rapi)
 		install.late(rapi)
 		assert.equals(1, installs)
+		assert.same({ "early", "late" }, panels)
 		assert.equals(0, #LOG)
 	end)
 

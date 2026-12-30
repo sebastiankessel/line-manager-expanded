@@ -153,6 +153,28 @@ describe("the window's width", function()
 		assert.is_true(class_of(instance) ~= "lms-room-0")
 	end)
 
+	it("with the panels on carries their class, and is drawn anew when a section moves", function()
+		local panels = load_mod("panels")
+		local structure = ""
+		panels.structure = function() return structure end
+		local instance = mounted()
+		local params = { toolParam = {} }
+		instance.render(params)
+		local plain = instance.internals.setStyleClasses[1]
+		assert.is_nil(plain:find("lms-panels", 1, true))
+		structure = "on vehicles"
+		instance.step()
+		assert.is_true(instance.dirty)
+		instance.render(params)
+		assert.equals(plain .. ", lms-panels", instance.internals.setStyleClasses[1])
+		assert.is_true(calls[2] ~= params) -- or the game could keep the old drawing
+		assert.same(params, calls[2])
+		structure = ""
+		instance.step()
+		instance.render(params)
+		assert.equals(plain, instance.internals.setStyleClasses[1])
+	end)
+
 	it("sizes the picture in the vehicle rows with it", function()
 		only(settings.LINE_COLUMNS)
 		local instance = mounted()
