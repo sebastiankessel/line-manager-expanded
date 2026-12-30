@@ -19,7 +19,8 @@ local SECTION = {
 local COUNT = 3
 
 panels_seam.active = false -- set by panels.lua: whether to act
-panels_seam.refs = nil -- section -> node ref for its cover, for the log lines of a test build
+panels_seam.measuring = false -- whether to draw the game's window, only with the covers as large as their sections
+panels_seam.refs = nil -- section -> node ref for its cover, to measure it
 panels_seam.failed = nil -- why the sections were not found
 panels_seam.found = 0 -- how often they were
 
@@ -71,7 +72,8 @@ local function on_child(prev, ...)
 	local param = param_of(...)
 	if param == nil then return prev(...) end
 	local inner = tagged(param.item)
-	if select("#", ...) == 1 and (inner or (param.h == nil and param.v == nil and in_content())) then
+	if select("#", ...) == 1 and (inner
+		or (not panels_seam.measuring and param.h == nil and param.v == nil and in_content())) then
 		-- a section itself, or its cover: as large as the room it gets, as the game does for its top bar
 		local filling = {}
 		for key, value in pairs(param) do filling[key] = value end
@@ -115,6 +117,10 @@ local function on_box(prev, ...)
 	tags = {}
 	if count ~= COUNT or twice then
 		panels_seam.failed = "found " .. count .. " sections in the Line Manager instead of 3"
+		return prev(...)
+	end
+	if panels_seam.measuring then
+		panels_seam.found = panels_seam.found + 1
 		return prev(...)
 	end
 	local ok, node = pcall(make, found, before, after)

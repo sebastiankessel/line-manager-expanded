@@ -128,10 +128,10 @@ describe("settings button and window", function()
 		local instance = content()
 		local list = buttons(instance.render())
 		local on = list[2 * #settings.COLUMNS + 2]
-		assert.equals("lms-set", on.meta.class)
-		on.onClick()
-		assert.is_true(load_mod("panels_store").state().on)
-		assert.equals("lms-set-on", buttons(instance.render())[2 * #settings.COLUMNS + 2].meta.class)
+		assert.equals("lms-set-on", on.meta.class) -- on at first
+		list[2 * #settings.COLUMNS + 1].onClick()
+		assert.is_false(load_mod("panels_store").state().on)
+		assert.equals("lms-set-on", buttons(instance.render())[2 * #settings.COLUMNS + 1].meta.class)
 	end)
 
 	it("greys the panels out beside Resizable Line Manager, and says why", function()

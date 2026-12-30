@@ -66,14 +66,14 @@ local function classes()
 	return widths.class(widths.STEPS)
 end
 
--- The classes, and where the panels have the sections ("" while they are off: then this is exactly the classes).
+-- The classes, with those of the panels, and where the panels have the sections ("" while they are off, and no class).
 local function look()
 	local ok, structure = pcall(panels.structure)
 	if not ok then
 		log.once("no panels: " .. tostring(structure))
 		structure = ""
 	end
-	return classes(), structure
+	return classes() .. (structure ~= "" and panels.window_class() or ""), structure
 end
 
 -- The same params in a new table, so that the game can't take the drawing for the one it has.
@@ -106,14 +106,15 @@ function window.install(replacement_api)
 		return original(params)
 	end
 
-	local moved = false -- whether the panels changed in this game
+	local moved = false -- whether a section moved in this game
+	local source, place_drawn, given -- the params the game gave, where the sections were, and the params passed on
 	replacement_api.ReplaceRecipe(content, react.RegisterRecipe("LmsManagerWindow", function(params)
 		local classes_now, structure_now = look()
 		local shown = react.useState(classes_now)
 		local structure = react.useState(structure_now)
 		local covers = panels.use()
 		react.onStep(function() -- on the main thread, unlike a step timer
-			local ok, err = pcall(panels.step)
+			local ok, err = pcall(panels.step, covers)
 			if not ok then log.once("the panels' step failed: " .. tostring(err)) end
 			local now, place = look()
 			if now ~= shown:old() then shown:set(now) end
@@ -123,8 +124,11 @@ function window.install(replacement_api)
 			end
 		end)
 		pcall(panels.before_drawing, covers)
-		react.setStyleClasses(structure:old() == "" and shown:old() or shown:old() .. ", " .. panels.CLASS)
-		return builtin.BoxLayout{ children = { draw(moved and anew(params) or params) } }
+		react.setStyleClasses(shown:old())
+		if params ~= source or structure:old() ~= place_drawn then
+			source, place_drawn, given = params, structure:old(), moved and anew(params) or params
+		end
+		return builtin.BoxLayout{ children = { draw(given) } }
 	end))
 end
 

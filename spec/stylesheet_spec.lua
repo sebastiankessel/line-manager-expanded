@@ -135,7 +135,7 @@ describe("stylesheets", function()
 		assert.is_true(#rules >= 10)
 		for _i, rule in ipairs(rules) do
 			for part in (rule[1] .. ","):gmatch("%s*(.-),") do
-				assert.is_truthy(part:find("^#menu%.management R::LmsManagerWindow!lms%-panels ") or part:find("^R::LmsPanels"), part)
+				assert.is_truthy(part:find("^#menu%.management R::LmsManagerWindow!lms%-panels[ !]") or part:find("^R::LmsPanels"), part)
 			end
 		end
 	end)

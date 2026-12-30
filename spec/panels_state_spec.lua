@@ -18,9 +18,10 @@ describe("the layout of the panels", function()
 		ROOM = { screen_width = 2400, screen_height = 1350, least_main = 484, least_side = 484 }
 	end)
 
-	it("is off at first, and has the game's sizes until something is dragged", function()
-		assert.is_false(state.on)
-		state.on = true
+	it("is on at first, and has the game's sizes until something is dragged", function()
+		assert.is_true(state.on)
+		assert.is_true(panels.clean(nil).on)
+		assert.is_false(panels.clean({ on = false }).on)
 		local sizes = panels.sizes(state, ROOM)
 		assert.same({ lines = 240, vehicles = 240, stops = 360 }, sizes.heights)
 		assert.is_nil(sizes.width)
@@ -34,8 +35,8 @@ describe("the layout of the panels", function()
 			local sizes = panels.sizes(state, ROOM)
 			assert.equals(3, #main + #side)
 			assert.equals("lines", main[1])
-			near(872, sum(sizes.heights, main))
-			near(872, sum(sizes.heights, side))
+			near(852, sum(sizes.heights, main))
+			near(852, sum(sizes.heights, side))
 		end
 	end)
 
@@ -70,15 +71,15 @@ describe("the layout of the panels", function()
 		panels.drag(state, press, 100, 50)
 		local sizes = panels.sizes(state, ROOM)
 		assert.equals(800, sizes.width)
-		assert.equals(922, sizes.height)
+		assert.equals(902, sizes.height)
 		panels.drag(state, press, -9000, -9000)
 		sizes = panels.sizes(state, ROOM)
 		assert.equals(484, sizes.width)
 		assert.same(panels.LEAST, sizes.heights)
 		panels.drag(state, press, 9000, 9000)
 		sizes = panels.sizes(state, ROOM)
-		assert.equals(2400 - 75 - 16 - 8, sizes.width)
-		assert.equals(1350, 75 + 34 + sizes.height + 16 + 8 + 8)
+		assert.equals(2400 - 75 - 8 - 8, sizes.width)
+		assert.equals(1350, 75 + 34 + sizes.height + 8 + 8)
 	end)
 
 	it("with the side panel shown the grip makes that wider, with it hidden the window", function()
@@ -112,13 +113,13 @@ describe("the layout of the panels", function()
 		local kept = panels.clean(state)
 		ROOM.screen_width, ROOM.screen_height = 1920, 1080
 		local sizes = panels.sizes(state, ROOM)
-		assert.is_true(75 + 8 + sizes.width + 12 + sizes.side + 16 + 8 + 8 <= 1920)
-		assert.is_true(75 + 34 + sizes.height + 16 + 8 + 8 <= 1080)
+		assert.is_true(75 + 8 + sizes.width + 12 + sizes.side + 16 + 8 <= 1920)
+		assert.is_true(75 + 34 + sizes.height + 8 + 8 <= 1080)
 		assert.same(kept, panels.clean(state))
 		ROOM.screen_width = 1200
 		sizes = panels.sizes(state, ROOM)
 		assert.equals(484, sizes.side)
-		assert.equals(1200 - 75 - 16 - 8 - 16 - 12 - 484, sizes.width)
+		assert.equals(1200 - 75 - 8 - 8 - 16 - 12 - 484, sizes.width)
 	end)
 
 	it("never draws the window's column narrower than its rows", function()
@@ -132,11 +133,72 @@ describe("the layout of the panels", function()
 		state.mine, state.width, state.height = true, 900, 1000
 		state.mine = false
 		assert.is_nil(panels.sizes(state, ROOM).width)
-		assert.equals(872, panels.sizes(state, ROOM).height)
+		assert.equals(852, panels.sizes(state, ROOM).height)
 		assert.equals(900, state.width)
 		panels.drag(state, panels.press(state, ROOM, "bar", "lines", "vehicles"), 0, 10)
 		assert.is_true(state.mine)
 		assert.is_nil(state.width) -- or the window would jump
+	end)
+
+	it("the first drag starts from what is on the screen, and changes only what is dragged", function()
+		ROOM.game = { lines = 236, vehicles = 235, stops = 355 } -- as measured
+		ROOM.main = 859
+		for _i, docked in ipairs({ "none", "vehicles", "stops" }) do
+			for _j, kind in ipairs({ "bar", "grip", "split" }) do
+				state = panels.new()
+				if docked ~= "none" then state[docked] = true end
+				local main = panels.columns(state)
+				local before = panels.sizes(state, ROOM)
+				if #main > 1 and (kind ~= "split" or docked ~= "none") then
+					panels.drag(state, panels.press(state, ROOM, kind, main[1], main[2]), 0, 0)
+					local after = panels.sizes(state, ROOM)
+					near(before.height, after.height)
+					for name, height in pairs(before.heights) do near(height, after.heights[name]) end
+					near(859, after.width or ROOM.main)
+					near(before.side_shown, after.side_shown)
+					if kind == "bar" then assert.is_nil(after.width) assert.is_nil(state.height) end
+				end
+			end
+		end
+	end)
+
+	it("a bar in one column leaves the shares for the other place of a section", function()
+		state.stops = true
+		panels.drag(state, panels.press(state, ROOM, "bar", "lines", "vehicles"), 0, 0)
+		state.stops = false
+		local heights = panels.sizes(state, ROOM).heights
+		near(240, heights.lines) near(240, heights.vehicles) near(360, heights.stops)
+	end)
+
+	it("the game's sizes are the start again, whatever was dragged", function()
+		local start = panels.sizes(state, ROOM)
+		panels.drag(state, panels.press(state, ROOM, "grip"), 90, 90)
+		panels.drag(state, panels.press(state, ROOM, "bar", "lines", "vehicles"), 0, 30)
+		state.mine = false
+		assert.same(start, panels.sizes(state, ROOM))
+	end)
+
+	it("gives the vehicles' names the room the figures don't need", function()
+		assert.equals(206, panels.names(state, ROOM, false)) -- the game's window
+		assert.equals(206, panels.names(state, ROOM, true))
+		state.mine, state.width = true, 484 + 57
+		assert.equals(260, panels.names(state, ROOM, false))
+		assert.equals(206, panels.names(state, ROOM, true)) -- what SJ's columns need is not known
+		state.width = 5000
+		assert.equals(340, panels.names(state, ROOM, false))
+		state = panels.new()
+		state.vehicles, ROOM.side = true, 484 + 134
+		assert.equals(340, panels.names(state, ROOM, false))
+		-- as wide as its rows: 900 with names of 340. Dragged narrower, the names give way first.
+		ROOM.side, ROOM.side_natural, ROOM.names = 900, true, 340
+		assert.is_nil(panels.sizes(state, ROOM).side)
+		assert.equals(340, panels.names(state, ROOM, true))
+		local press = panels.press(state, ROOM, "grip")
+		panels.drag(state, press, -50, 0)
+		assert.equals(850, panels.sizes(state, ROOM).side)
+		assert.equals(290, panels.names(state, ROOM, true))
+		panels.drag(state, press, 100, 0)
+		assert.equals(340, panels.names(panels.clean(state), ROOM, true))
 	end)
 
 	it("reads a senseless file as the defaults", function()

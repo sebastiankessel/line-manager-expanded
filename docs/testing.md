@@ -92,14 +92,17 @@ each run, look for lines starting with `[kesso247_line_manager_stats]` in
 - [x] No `[kesso247_line_manager_stats]` error lines in the log
 - [x] Mod Hub validation (upload screen, without publishing) passes
 
-## Panels (off at first; Resizable Line Manager must be off)
+## Panels (on at first; Resizable Line Manager must be off)
 
 - [ ] Off: the Line Manager looks as before
-- [ ] On: the sections keep the game's heights, with a bar above Vehicles and above Stops and a grip at the bottom right
+- [ ] On, nothing dragged ("The game's" at Sizes): the window and every section are as large as with the panels off, and in the same places (`the whole window at` in the log gives both sizes). The bars are in the gaps between the sections, the grip in the bottom right corner
+- [ ] The first time the window opens in a game, it changes to the panels after a moment, without a jump
+- [ ] A section moved to the side: the window keeps its width and height
 - [ ] A bar makes one section taller and the other shorter; the grip resizes the window; both follow the mouse, also when it leaves the handle
-- [ ] The button above Vehicles moves them to the side panel and back; the same for Stops; the panel is as tall as the window
+- [ ] The small button at the right edge of Vehicles moves them to the side panel and back; the same for Stops; the panel is as tall as the window
 - [ ] Both at the side: one panel with one bar, which can be dragged; the bar between the columns sets the width
 - [ ] The tab at the right edge hides and shows the side panel; the list in it keeps its scroll position; the grip stays
+- [ ] Vehicles at the side, beside SJ Line Manager UI: long names show in full, no figure is cut; narrower, the names give way first
 - [ ] The game's close button is free in every layout
 - [ ] Closed and reopened, in another save, and after a restart: the same layout
 - [ ] The settings are in the mod's own window and in K247 Control Panel, and match the buttons

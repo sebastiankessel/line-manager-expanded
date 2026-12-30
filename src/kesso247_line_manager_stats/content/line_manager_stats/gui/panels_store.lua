@@ -40,7 +40,8 @@ local function write()
 	local ok, err = pcall(function()
 		app.saveUserdata(panels_store.DIR, panels_store.FILE, { v = VERSION, params = params, on = state.on,
 			vehicles = state.vehicles, stops = state.stops, open = state.open, mine = state.mine, width = state.width,
-			side = state.side, height = state.height, parts = state.parts })
+			side = state.side, height = state.height,
+			rest_main = state.rest_main, rest_side = state.rest_side, parts = state.parts })
 	end)
 	if not ok then
 		can_write = false

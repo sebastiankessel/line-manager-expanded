@@ -157,9 +157,13 @@ describe("the window's width", function()
 		local panels = load_mod("panels")
 		local structure = ""
 		panels.structure = function() return structure end
+		panels.window_class = function() return structure ~= "" and ", lms-panels" or "" end
 		local instance = mounted()
 		local params = { toolParam = {} }
 		instance.render(params)
+		instance.render(params)
+		assert.equals(params, calls[2])
+		calls = { calls[1] }
 		local plain = instance.internals.setStyleClasses[1]
 		assert.is_nil(plain:find("lms-panels", 1, true))
 		structure = "on vehicles"

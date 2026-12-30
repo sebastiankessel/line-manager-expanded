@@ -5,6 +5,18 @@ local fake_react = require("fake_react")
 
 local KINDS = { "Component", "FloatingLayoutChild", "FloatingLayout", "BoxLayout", "Button", "ImageView" }
 local COVER = { lines = "line-manager, greyed-out", vehicles = "vehicle-manager, greyed-out", stops = "line-panel, greyed-out" }
+--- Where the game has them, in UI units: x, y, width, height (2 px in a unit here).
+local places
+local function node_at(name)
+	local place = function() return places[name] end
+	return { getIdentity = function() return name end, getPosition = function(_self, h, v)
+		local p = place()
+		return { x = (p[1] + h * p[3]) * 2 / 3840, y = (p[2] + v * p[4]) * 2 / 2160 }
+	end }
+end
+local function game_places()
+	return { window = { 75, 75, 500, 894 }, lines = { 83, 109, 484, 246 }, vehicles = { 83, 355, 484, 246 }, stops = { 83, 601, 484, 360 } }
+end
 local Type = { Pressed = 1, Released = 2, Moved = 3 }
 
 local fake, builtin, panels, store, seam, content, outer, content_instance, gamepad, window_children
@@ -15,6 +27,9 @@ local function make_builtins()
 	for _i, kind in ipairs(KINDS) do
 		_react.originalRecipeFn[kind] = function(...)
 			local first, second = ...
+			for section, class in pairs(COVER) do
+				if second and second.meta and second.meta.class == class then first.data:set(node_at(section)) end
+			end
 			return { kind = kind, param = second or first, ref = second and first.data or nil }
 		end
 		builtin[kind] = function(...) return (_react.recipeReplace[kind] or _react.originalRecipeFn[kind])(...) end
@@ -49,8 +64,18 @@ end
 
 --- Draws the window: a set of what is in it, by key, class or section, with the path to it.
 local function drawn()
-	outer.render({ toolParam = {} })
+	local game = {}
+	outer.render(game)
+	for _i, slot in ipairs(outer.slots) do
+		if slot.kind == "useRef" then slot.value = slot.value or node_at("window") end -- the last one is its own
+	end
 	local root = content_instance.render()
+	for _i = 1, 200 do
+		if panels.structure() ~= "measure" then break end
+		outer.step()
+	end
+	outer.render(game)
+	root = content_instance.render()
 	local result = { root = root, count = {}, key = {}, class = {}, path = {} }
 	walk(root, function(node, path)
 		local meta = (node.recipe and node.args[1] or node.param or {}).meta or {}
@@ -76,7 +101,7 @@ local function start(mods)
 	local params = mods or {}
 	params[MOD_ID] = params[MOD_ID] or {}
 	mock.mod_params(params)
-	gamepad, instances = false, {}
+	gamepad, instances, places = false, {}, game_places()
 	app = { getAllUserdata = function() return {} end, saveUserdata = function() end } -- luacheck: ignore 111
 	fake = fake_react.new()
 	_react = { recipeReplace = {}, originalRecipeFn = {} } -- luacheck: ignore 111
@@ -124,11 +149,21 @@ end
 
 local function set(field, value) store.live(function(state) state[field] = value end) end
 
+local function near(expected, value) assert.is_true(math.abs(expected - value) < 0.001, expected .. " ~ " .. tostring(value)) end
+
 describe("the panels", function()
 	before_each(function() start() end)
 	after_each(function() app = nil end) -- luacheck: ignore 111
 
+	it("are on without a choice, and an explicit off is the game's window", function()
+		assert.is_true(panels.active())
+		assert.is_truthy(drawn().key["lms-grip"])
+		set("on", false)
+		assert.is_nil(drawn().key["lms-grip"])
+	end)
+
 	it("off: the window is exactly the game's", function()
+		set("on", false)
 		local with = drawn().root
 		_react.recipeReplace = {}
 		assert.same(content_instance.render(), with)
@@ -141,7 +176,7 @@ describe("the panels", function()
 		assert.same({ lines = 1, vehicles = 1, stops = 1 }, now.count)
 		for section, height in pairs({ lines = 240, vehicles = 240, stops = 360 }) do
 			assert.is_truthy(now.path[section]:find("lms-main", 1, true))
-			assert.same({ -1, height }, now.key["lms-box-" .. section].param.meta.styleSheet.size)
+			assert.same({ -1, height }, now.key["lms-row-" .. section].param.meta.styleSheet.size)
 		end
 		assert.is_truthy(now.key["lms-barlinesvehicles"] and now.key["lms-barvehiclesstops"] and now.key["lms-grip"])
 		assert.is_truthy(now.key["lms-dock-vehicles"] and now.key["lms-dock-stops"])
@@ -149,6 +184,55 @@ describe("the panels", function()
 		assert.is_nil(now.key["lms-tab-button"])
 		assert.is_truthy(now.class["top"])
 		assert.equals(0, #LOG)
+	end)
+
+	it("first draws the game's window and measures it, once in a game", function()
+		outer.render({})
+		local root = content_instance.render()
+		walk(root, function(node) assert.is_nil(node.recipe) end, "")
+		assert.is_nil(outer.internals.setStyleClasses[1]:find("lms-panels", 1, true))
+		assert.equals("measure", panels.structure())
+		drawn()
+		assert.equals("on", panels.structure())
+		instances["LmsPanelsnil"].unmount()
+		assert.equals("on", panels.structure())
+	end)
+
+	it("nothing dragged: exactly as high as the game's window, also under a high top bar", function()
+		places = { window = { 75, 75, 867, 894 }, lines = { 83, 123, 851, 242 }, vehicles = { 83, 365, 851, 241 }, stops = { 83, 606, 851, 355 } }
+		local now = drawn()
+		local function height(key) return now.key[key].param.meta.styleSheet.size[2] end
+		assert.equals(236, height("lms-row-lines"))
+		assert.equals(235, height("lms-row-vehicles"))
+		assert.equals(355, height("lms-row-stops"))
+		assert.equals(894, 48 + 236 + height("lms-bar-vehicles") + 235 + height("lms-bar-stops") + 355 + height("lms-foot"))
+		-- and as wide: the game's rules for its window stay
+		assert.equals(-1, now.key["lms-main"].param.meta.styleSheet.size[1])
+		assert.equals(1, now.key["lms-strut"].param.meta.styleSheet.size[1])
+		assert.is_nil(outer.internals.setStyleClasses[1]:find("any", 1, true))
+	end)
+
+	it("a section at the side leaves the window's width and height", function()
+		places.window[3] = 867
+		for _i, section in ipairs({ "vehicles", "stops" }) do
+			start()
+			places.window[3] = 867
+			set(section, true)
+			local now = drawn()
+			assert.equals(859, now.key["lms-strut"].param.meta.styleSheet.size[1]) -- and 8 left of it
+			local main = 0
+			for _j, key in ipairs({ "lms-row-lines", "lms-bar-vehicles", "lms-row-vehicles", "lms-bar-stops", "lms-row-stops" }) do
+				local under_main = section ~= key:match("%a+$")
+				if under_main and now.key[key] then main = main + now.key[key].param.meta.styleSheet.size[2] end
+			end
+			near(852, main)
+		end
+	end)
+
+	it("without a measure the sizes of the game's stylesheet are used", function()
+		places.lines, places.stops = { 0, 0, 0, 0 }, { 0, 0, 0, 0 }
+		local now = drawn()
+		assert.same({ -1, 240 }, now.key["lms-row-lines"].param.meta.styleSheet.size)
 	end)
 
 	it("a section and its cover fill the room they get", function()
@@ -206,7 +290,6 @@ describe("the panels", function()
 
 	it("beside Resizable Line Manager the panels stay off, with one line in the log", function()
 		start({ hary_resizable_line_manager = {} })
-		set("on", true)
 		local now = drawn()
 		steps(5)
 		assert.is_nil(now.key["lms-grip"])
@@ -297,9 +380,26 @@ describe("dragging the panels", function()
 		assert.equals(0, writes)
 		assert.is_true(grip("Released", 1040, 1040))
 		assert.equals(1, writes)
-		assert.equals(872 + 20, store.state().height)
+		assert.equals(852 + 20, store.state().height)
 		assert.is_false(grip("Moved", 2000, 2000)) -- the drag is over
-		assert.equals(872 + 20, store.state().height)
+		assert.equals(852 + 20, store.state().height)
+	end)
+
+	it("does not draw the whole window again on the way, only for its limits and for the names at the end", function()
+		set("vehicles", true)
+		local grip = handle("lms-grip")
+		grip("Pressed", 1000, 1000)
+		grip("Moved", 1001, 1001)
+		outer.step()
+		outer.render({})
+		for i = 1, 40 do
+			grip("Moved", 1000 - 5 * i, 1000)
+			outer.step()
+			assert.is_falsy(outer.dirty)
+		end
+		grip("Released", 800, 1000)
+		outer.step()
+		assert.is_true(outer.dirty)
 	end)
 
 	it("needs a press on the handle", function()

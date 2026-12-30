@@ -128,7 +128,7 @@
         {
             "key": "lms_panels",
             "name": "Panels",
-            "tooltip": "Lets you resize the Line Manager and move its sections to a side panel. The same in every savegame. Don't change: keeps what you chose in the game; at first the panels are off.",
+            "tooltip": "Lets you resize the Line Manager and move its sections to a side panel. The same in every savegame. Don't change: keeps what you chose in the game; at first the panels are on, with the game's sizes.",
             "uiType": "Button",
             "values": [
                 "Don't change",
