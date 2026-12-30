@@ -60,6 +60,7 @@ function data()
 	add(row .. "Component!lms-condition", { size = { 16, 16 } })
 	-- the age ("55 years") needs its room: the vehicle row cut it to its first letters (observed in game)
 	add(row .. "TextView!lms-age", { minSize = { 56, -1 }, textAlignment = { 0, 0.5 } })
+	add(row .. "TextView!lms-age-short", { minSize = { widths.AGE.small, -1 }, textAlignment = { 0, 0.5 } })
 	if ok and type(colors) == "table" and colors.NeutralMedium then
 		add(row .. "TextView!lms-young", { color = colors.NeutralMedium })
 	end
@@ -72,6 +73,7 @@ function data()
 		add(text .. "load", { size = { widths.LOAD[font], -1 } })
 		add(text .. "waiting", { size = { widths.WAITING[font], -1 } })
 		add(text .. "age", { minSize = { age, -1 } })
+		add(text .. "age-short", { minSize = { widths.AGE[font], -1 } })
 	end
 	-- The game's own elements, in the Line Manager window only.
 	local lm = "#menu.management "
@@ -107,7 +109,9 @@ function data()
 	add("!font-large " .. lm .. "R::LineAndDepotListEntry Button!name", { minSize = { 96, -1 } })
 	-- Vehicle rows: the list's table gives every column its natural width, so a long train's picture
 	-- pushed the figures past the edge (observed in game). As UI Overhaul does: caps on the check
-	-- box, line and name columns, and a fixed strip for the picture, in which a long train scrolls.
+	-- box, line and name columns, and a fixed strip for the picture, in which a long train scrolls. It is
+	-- wider when the window is (window.lua sets the class): at 80 it cut trains with a long engine and the count
+	-- of their wagons although there was room (a player's report, 2026-12-29).
 	local vm = lm .. "R::VehicleManager "
 	add(vm .. "R::ToggleSelectVehicle", { maxSize = { 32, -1 } })
 	add(vm .. "R::VehicleLineSmall", { maxSize = { 32, -1 } })
@@ -115,6 +119,31 @@ function data()
 	-- alv_row.css.lua). The cell also holds the row's hover buttons (locate pin, statistics); a cap at
 	-- 100 let them spill over the length column (observed in game).
 	add(vm .. "R::VehicleName", { size = { -1, -1 }, maxSize = { 206, -1 } })
-	add(vm .. "R::VehicleIcon R::VehicleWidget ScrollArea!vehicle-list", { size = { 80, -1 } })
+	local function cell(prefix, width)
+		-- maxSize too: SJ Line Manager UI caps the cell at the game's 240
+		add(prefix .. "R::VehicleManager R::VehicleIcon", { size = { width, -1 }, maxSize = { width, -1 } })
+	end
+	local function picture(prefix, width)
+		local icon = prefix .. "R::VehicleManager R::VehicleIcon "
+		-- The button has the fixed room; the picture in it is as wide as the train, at the left. A fixed width on the
+		-- picture itself stretched the last wagon, and its count stood far from the train (observed in game).
+		local button = width and width + widths.PICTURE_FRAME
+		add(icon .. "Button!icon", { size = { button or -1, -1 }, maxSize = { button or widths.PICTURE_GAME, -1 } })
+		add(icon .. "Button!icon R::VehicleWidget", { gravity = { 0, 0.5 } }) -- the game centres what is in a button
+		add(icon .. "R::VehicleWidget ScrollArea!vehicle-list", { size = { -1, -1 }, maxSize = { width or -1, -1 }, gravity = { 0, -1 } })
+	end
+	local function under(class) return lm .. "R::LmsManagerWindow!" .. class .. " " end
+	-- without a class: as with every line column and every vehicle column
+	cell(lm, widths.picture_cell(widths.STEPS))
+	picture(lm, widths.PICTURE_MOST)
+	for width = widths.PICTURE_CELL, widths.picture_cell(widths.STEPS), widths.PICTURE_UNIT do
+		cell(under(widths.cell_class(width)), width)
+	end
+	for width = widths.PICTURE_LEAST, widths.PICTURE_MOST, widths.PICTURE_UNIT do
+		picture(under(widths.picture_class(width)), width)
+	end
+	picture(under(widths.picture_class(widths.PICTURE_OTHER)), widths.PICTURE_OTHER)
+	-- no figures of ours: the game's own picture, as wide as the train up to the button's width
+	picture(under(widths.picture_class()))
 	return result
 end

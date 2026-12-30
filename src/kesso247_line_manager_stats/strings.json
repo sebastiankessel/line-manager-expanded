@@ -1,5 +1,8 @@
 {
     "en": {
+        "1 y": "1 y",
+        "{years} y (number ends in 1 to 4)": "{years} y",
+        "{years} y": "{years} y",
         "Line is less than a month old": "Line is less than a month old",
         "Line is 1 month old": "Line is 1 month old",
         "Line is {months} months old": "Line is {months} months old",
@@ -56,6 +59,9 @@
         "SJ Line Manager UI already shows the cargo, the vehicle count and the balance, so those columns are left out here.": "SJ Line Manager UI already shows the cargo, the vehicle count and the balance, so those columns are left out here."
     },
     "de": {
+        "1 y": "1 J.",
+        "{years} y (number ends in 1 to 4)": "{years} J.",
+        "{years} y": "{years} J.",
         "Line is less than a month old": "Linie ist weniger als einen Monat alt",
         "Line is 1 month old": "Linie ist 1 Monat alt",
         "Line is {months} months old": "Linie ist {months} Monate alt",
@@ -112,6 +118,9 @@
         "SJ Line Manager UI already shows the cargo, the vehicle count and the balance, so those columns are left out here.": "SJ Line Manager UI zeigt Güter, Fahrzeuganzahl und Ertrag schon an, deshalb fehlen diese Spalten hier."
     },
     "fr": {
+        "1 y": "1 an",
+        "{years} y (number ends in 1 to 4)": "{years} ans",
+        "{years} y": "{years} ans",
         "Line is less than a month old": "La ligne a moins d'un mois",
         "Line is 1 month old": "La ligne a 1 mois",
         "Line is {months} months old": "La ligne a {months} mois",
@@ -168,6 +177,9 @@
         "SJ Line Manager UI already shows the cargo, the vehicle count and the balance, so those columns are left out here.": "SJ Line Manager UI affiche déjà le fret, le nombre de véhicules et le solde ; ces colonnes sont donc omises ici."
     },
     "it": {
+        "1 y": "1 a.",
+        "{years} y (number ends in 1 to 4)": "{years} a.",
+        "{years} y": "{years} a.",
         "Line is less than a month old": "La linea ha meno di un mese",
         "Line is 1 month old": "La linea ha 1 mese",
         "Line is {months} months old": "La linea ha {months} mesi",
@@ -224,6 +236,9 @@
         "SJ Line Manager UI already shows the cargo, the vehicle count and the balance, so those columns are left out here.": "SJ Line Manager UI mostra già le merci, il numero di veicoli e il saldo, quindi qui queste colonne sono omesse."
     },
     "es": {
+        "1 y": "1 a.",
+        "{years} y (number ends in 1 to 4)": "{years} a.",
+        "{years} y": "{years} a.",
         "Line is less than a month old": "La línea tiene menos de un mes",
         "Line is 1 month old": "La línea tiene 1 mes",
         "Line is {months} months old": "La línea tiene {months} meses",
@@ -280,6 +295,9 @@
         "SJ Line Manager UI already shows the cargo, the vehicle count and the balance, so those columns are left out here.": "SJ Line Manager UI ya muestra la carga, el número de vehículos y el saldo, así que esas columnas se omiten aquí."
     },
     "nl": {
+        "1 y": "1 j.",
+        "{years} y (number ends in 1 to 4)": "{years} j.",
+        "{years} y": "{years} j.",
         "Line is less than a month old": "Lijn is minder dan een maand oud",
         "Line is 1 month old": "Lijn is 1 maand oud",
         "Line is {months} months old": "Lijn is {months} maanden oud",
@@ -336,6 +354,9 @@
         "SJ Line Manager UI already shows the cargo, the vehicle count and the balance, so those columns are left out here.": "SJ Line Manager UI toont de vracht, het aantal voertuigen en het saldo al, dus die kolommen zijn hier weggelaten."
     },
     "ja": {
+        "1 y": "1年",
+        "{years} y (number ends in 1 to 4)": "{years}年",
+        "{years} y": "{years}年",
         "Line is less than a month old": "路線は開業から1か月未満です",
         "Line is 1 month old": "路線は開業から1か月です",
         "Line is {months} months old": "路線は開業から{months}か月です",
@@ -392,6 +413,9 @@
         "SJ Line Manager UI already shows the cargo, the vehicle count and the balance, so those columns are left out here.": "貨物、車両数、損益は SJ Line Manager UI がすでに表示しているため、ここではその列を省略します。"
     },
     "ko": {
+        "1 y": "1년",
+        "{years} y (number ends in 1 to 4)": "{years}년",
+        "{years} y": "{years}년",
         "Line is less than a month old": "노선이 생긴 지 한 달이 안 됨",
         "Line is 1 month old": "노선이 생긴 지 1개월",
         "Line is {months} months old": "노선이 생긴 지 {months}개월",
@@ -448,6 +472,9 @@
         "SJ Line Manager UI already shows the cargo, the vehicle count and the balance, so those columns are left out here.": "SJ Line Manager UI가 이미 화물, 운송 수단 수, 손익을 표시하므로 여기서는 해당 열을 생략합니다."
     },
     "pl": {
+        "1 y": "1 r.",
+        "{years} y (number ends in 1 to 4)": "{years} l.",
+        "{years} y": "{years} l.",
         "Line is less than a month old": "Linia ma mniej niż miesiąc",
         "Line is 1 month old": "Linia ma 1 miesiąc",
         "Line is {months} months old": "Wiek linii: {months} mies.",
@@ -504,6 +531,9 @@
         "SJ Line Manager UI already shows the cargo, the vehicle count and the balance, so those columns are left out here.": "SJ Line Manager UI pokazuje już towary, liczbę pojazdów i bilans, więc te kolumny są tu pominięte."
     },
     "pt_BR": {
+        "1 y": "1 a.",
+        "{years} y (number ends in 1 to 4)": "{years} a.",
+        "{years} y": "{years} a.",
         "Line is less than a month old": "A linha tem menos de um mês",
         "Line is 1 month old": "A linha tem 1 mês",
         "Line is {months} months old": "A linha tem {months} meses",
@@ -560,6 +590,9 @@
         "SJ Line Manager UI already shows the cargo, the vehicle count and the balance, so those columns are left out here.": "O SJ Line Manager UI já mostra a carga, o número de veículos e o saldo, por isso essas colunas são omitidas aqui."
     },
     "ru": {
+        "1 y": "1 г.",
+        "{years} y (number ends in 1 to 4)": "{years} г.",
+        "{years} y": "{years} л.",
         "Line is less than a month old": "Возраст маршрута: меньше месяца",
         "Line is 1 month old": "Возраст маршрута: 1 месяц",
         "Line is {months} months old": "Возраст маршрута: {months} мес.",
@@ -616,6 +649,9 @@
         "SJ Line Manager UI already shows the cargo, the vehicle count and the balance, so those columns are left out here.": "SJ Line Manager UI уже показывает груз, количество транспорта и баланс, поэтому здесь эти столбцы скрыты."
     },
     "zh_CN": {
+        "1 y": "1年",
+        "{years} y (number ends in 1 to 4)": "{years}年",
+        "{years} y": "{years}年",
         "Line is less than a month old": "线路开通不足一个月",
         "Line is 1 month old": "线路已开通 1 个月",
         "Line is {months} months old": "线路已开通 {months} 个月",
@@ -672,6 +708,9 @@
         "SJ Line Manager UI already shows the cargo, the vehicle count and the balance, so those columns are left out here.": "SJ Line Manager UI 已显示货物、载具数量和结余，因此这里省略这些列。"
     },
     "zh_TW": {
+        "1 y": "1年",
+        "{years} y (number ends in 1 to 4)": "{years}年",
+        "{years} y": "{years}年",
         "Line is less than a month old": "路線開通未滿一個月",
         "Line is 1 month old": "路線已開通 1 個月",
         "Line is {months} months old": "路線已開通 {months} 個月",

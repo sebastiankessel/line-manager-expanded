@@ -46,6 +46,13 @@ each run, look for lines starting with `[kesso247_line_manager_stats]` in
 - [ ] Train with old and new carriages: condition averaged, age from the oldest part
 - [ ] Vehicle past its lifespan: age red, tooltip "Lifetime Reached"; otherwise "..% of Lifetime (.. Remaining)"
 - [x] Long vehicle name and long train: the figures stay inside the list (decide here whether the vehicle-list width caps are needed)
+- [ ] A train with a long engine, and one with two engines: the picture and the wagon count show in full with every line column on, with and without SJ Line Manager UI
+- [ ] Every line column off: the picture is narrower, a long train scrolls in it, and load, condition and age still show in full
+- [ ] The wagon count sits on the wagon, not at the end of the free room; the figures line up in rows with trains of different lengths
+- [x] Beside SJ Line Manager UI, every line column of ours off: the picture has room up to 180; vehicle names and SJ's length, load, balance and row buttons are not cut off at the right
+- [ ] Every line column off and only Vehicle Condition on: the picture gets the room of the other two columns, and the condition icon still shows in every row
+- [ ] Every vehicle column off: the vehicle rows look as in the game without the mod
+- [ ] Age: "79 y", with the game's "79 years" on top of the tooltip; a vehicle younger than a year keeps the game's text
 
 ## Settings
 

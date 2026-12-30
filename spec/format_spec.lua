@@ -19,6 +19,13 @@ describe("format", function()
 		assert.same({ false, 0.25 }, { format.lifetime(0, 100, 25) })
 		assert.same({ true }, { format.lifetime(0, 100, 100) })
 	end)
+	it("years_form", function()
+		for years, form in pairs({ [1] = "one", [2] = "few", [5] = "many", [11] = "many", [12] = "many", [20] = "many",
+			[21] = "few", [24] = "few", [79] = "many", [100] = "many", [112] = "many", [122] = "few" }) do
+			assert.equals(form, format.years_form(years), tostring(years))
+		end
+	end)
+
 	it("young lines", function()
 		assert.is_true(format.is_young(Y * 2 - Y / 6, Y * 2, Y)) -- 2 months old
 		assert.equals(2, format.months_old(Y * 2 - Y / 6, Y * 2, Y))

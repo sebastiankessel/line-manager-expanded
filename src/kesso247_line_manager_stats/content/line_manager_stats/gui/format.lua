@@ -32,6 +32,15 @@ function format.months_old(oldest, now, year_ms)
 	return math.floor((now - oldest) * 12 / year_ms)
 end
 
+--- How a language with several plurals counts `years`: "one" (only 1), "few" (ends in 1 to 4, but not 11 to
+-- 14: Russian writes 22 with another word than 25) or "many".
+function format.years_form(years)
+	if years == 1 then return "one" end
+	local last, teens = years % 10, math.floor(years % 100 / 10) == 1
+	if last >= 1 and last <= 4 and not teens then return "few" end
+	return "many"
+end
+
 --- Whether a line is younger than a year, so its balance covers only part of the period.
 function format.is_young(oldest, now, year_ms)
 	return oldest ~= nil and now - oldest < year_ms

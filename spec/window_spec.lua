@@ -29,7 +29,8 @@ local function mounted()
 	return fake.mount(replacement)
 end
 
-local function class_of(instance) return instance.internals.setStyleClasses[1] end
+local function class_of(instance) return (instance.internals.setStyleClasses[1]:match("^[^,]+")) end
+local function picture_of(instance) return instance.internals.setStyleClasses[1]:match("lms%-picture%-(%w+)") end
 
 describe("the window's width", function()
 	before_each(function()
@@ -150,6 +151,47 @@ describe("the window's width", function()
 		assert.is_true(instance.dirty)
 		instance.render(params)
 		assert.is_true(class_of(instance) ~= "lms-room-0")
+	end)
+
+	it("sizes the picture in the vehicle rows with it", function()
+		only(settings.LINE_COLUMNS)
+		local instance = mounted()
+		instance.render({})
+		assert.equals("240", picture_of(instance))
+		only({})
+		instance.step()
+		instance.render({})
+		assert.equals("90", picture_of(instance))
+		settings.set("load", false)
+		instance.step()
+		instance.render({})
+		assert.is_true(tonumber(picture_of(instance)) > 90) -- the room of the hidden column
+		for _i, column in ipairs(settings.VEHICLE_COLUMNS) do settings.set(column, false) end
+		instance.step()
+		instance.render({})
+		assert.equals("game", picture_of(instance))
+		settings.disable(function() return "" end)
+		instance.step()
+		instance.render({})
+		assert.equals("80", picture_of(instance))
+	end)
+
+	it("gives the game's own width to the picture beside SJ, which sizes the window itself", function()
+		only({}, { scramjet_line_view = {} })
+		local instance = mounted()
+		instance.render({})
+		assert.equals("lms-room-0", class_of(instance)) -- no room for line columns
+		assert.equals("180", picture_of(instance))
+		assert.is_truthy(instance.internals.setStyleClasses[1]:find("lms-cell-330", 1, true))
+		settings.set("age", false)
+		instance.step()
+		instance.render({})
+		assert.equals("180", picture_of(instance)) -- the room of the hidden column goes back to SJ's columns
+		assert.is_nil(instance.internals.setStyleClasses[1]:find("lms-cell-330", 1, true))
+		for _i, column in ipairs(settings.VEHICLE_COLUMNS) do settings.set(column, false) end
+		instance.step()
+		instance.render({})
+		assert.equals("game", picture_of(instance))
 	end)
 
 	it("follows the text size", function()

@@ -31,11 +31,36 @@ function window.step()
 	return widths.step(shown, possible, SIZE_OF[text_width.font_size()])
 end
 
-local function step()
-	local ok, value = pcall(window.step)
+--- The style classes for the columns shown now: the window's room, and the picture in the vehicle rows with its cell.
+function window.classes()
+	local step = window.step()
+	local picture, cell
+	if not settings.available() then
+		picture, cell = widths.PICTURE_OTHER, widths.PICTURE_CELL
+	elseif not settings.any(settings.VEHICLE_COLUMNS) then
+		picture, cell = nil, widths.PICTURE_CELL
+	else
+		local hidden = {}
+		for _i, column in ipairs(settings.VEHICLE_COLUMNS) do
+			if not settings.enabled(column) then hidden[#hidden + 1] = column end
+		end
+		local size = SIZE_OF[text_width.font_size()]
+		if sj_line_view.active() then
+			-- SJ Line Manager UI grows the window to what its vehicle rows need, whatever line columns we show: the
+			-- picture stayed at its least there, in a window of 900 (observed in game, 2026-12-29).
+			picture, cell = widths.PICTURE_SJ, widths.picture_cell_sj(hidden, size)
+		else
+			picture, cell = widths.picture(step, hidden, size), widths.picture_cell(step)
+		end
+	end
+	return table.concat({ widths.class(step), widths.picture_class(picture), widths.cell_class(cell) }, ", ")
+end
+
+local function classes()
+	local ok, value = pcall(window.classes)
 	if ok then return value end
 	log.once("could not size the Line Manager: " .. tostring(value))
-	return widths.STEPS
+	return widths.class(widths.STEPS)
 end
 
 --- Called by install.lua before the UI starts. Draws an earlier mod's version of the window inside ours
@@ -61,12 +86,12 @@ function window.install(replacement_api)
 	end
 
 	replacement_api.ReplaceRecipe(content, react.RegisterRecipe("LmsManagerWindow", function(params)
-		local shown = react.useState(step())
+		local shown = react.useState(classes())
 		react.onStep(function() -- on the main thread, unlike a step timer
-			local now = step()
+			local now = classes()
 			if now ~= shown:old() then shown:set(now) end
 		end)
-		react.setStyleClasses(widths.class(shown:old()))
+		react.setStyleClasses(shown:old())
 		return builtin.BoxLayout{ children = { draw(params) } }
 	end))
 end

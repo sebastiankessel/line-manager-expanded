@@ -11,6 +11,7 @@ widths.SIZES = { "small", "medium", "large" }
 widths.COUNT = { small = 28, medium = 30, large = 34 }
 widths.MONEY = { small = 64, medium = 72, large = 84 }
 widths.LOAD = { small = 36, medium = 40, large = 46 }
+widths.AGE = { small = 44, medium = 52, large = 58 } -- "79 y", in the vehicle rows
 widths.WAITING = { small = 36, medium = 40, large = 46 }
 -- the icons, the same at every text size; the cargo column holds three with 2 between them
 widths.ICON = 16
@@ -60,7 +61,7 @@ widths.MAX = { 1016, 894 } -- SJ Line Manager UI's widest window, and the game's
 -- fitted without them, observed in game, medium text), and 22 are for the icon of the waiting column.
 widths.WIDER = 302
 -- SJ Line Manager UI grows the window by the longest name plus a fixed room for what stands beside it: these
--- by text size (its alv_wide.css.lua, revision 28), and SJ_FULL with every column of ours beside SJ's.
+-- by text size (its alv_wide.css.lua, revision 37), and SJ_FULL with every column of ours beside SJ's.
 widths.SJ_PAD = { small = 410, medium = 427, large = 448 }
 widths.SJ_FULL = 448 + 164
 
@@ -86,6 +87,61 @@ function widths.wider(step) return part(widths.WIDER, step) end
 function widths.sj_pad(step, size)
 	return widths.SJ_PAD[size] + part(widths.SJ_FULL - widths.SJ_PAD[size], step)
 end
+
+-- THE PICTURE in a vehicle row has a fixed room, so the figures after it line up. In it the picture is as wide as
+-- the train; a longer train scrolls: the game does not shrink a picture, it pushes what follows past the edge.
+-- The game's cell is 240 wide, with a picture of up to 180 and nothing after it (line_vehicle_mgmt.css.lua). Ours
+-- is wider when the window is.
+widths.PICTURE_CELL = 240
+widths.PICTURE_GAME = 180
+widths.PICTURE_OTHER = 80 -- beside the figures of another mod's rows (UI Overhaul uses the same)
+widths.PICTURE_LEAST = 90 -- what our three figures leave of the game's cell
+widths.PICTURE_MOST = 240
+widths.PICTURE_UNIT = 10 -- classes are fixed when the game starts, so both widths go in tens, rounded down
+widths.PICTURE_FRAME = 6 -- the edges of the button around it, together
+-- Beside SJ Line Manager UI, which sizes the window to its rows up to MAX: the game's own picture. With 240 a train
+-- with two cargoes cut the names and SJ's columns there (observed in game, 2026-12-29).
+widths.PICTURE_SJ = widths.PICTURE_GAME
+
+-- What each vehicle column takes in a row.
+local VEHICLE_TAKES = {
+	load = text(widths.LOAD),
+	condition = fixed(widths.ICON),
+	age = text(widths.AGE),
+}
+
+local function in_units(width)
+	return math.floor(width / widths.PICTURE_UNIT) * widths.PICTURE_UNIT
+end
+
+--- How wide the cell with the picture and our figures is when the window is at `step`.
+function widths.picture_cell(step)
+	local most = widths.PICTURE_MOST - widths.PICTURE_LEAST
+	return widths.PICTURE_CELL + in_units(math.min(most, widths.wider(step)))
+end
+
+-- The room of the vehicle columns `hidden` (a list).
+local function freed(hidden, size)
+	local room = 0
+	for _i, column in ipairs(hidden) do room = room + VEHICLE_TAKES[column](size) + widths.SPACING end
+	return room
+end
+
+--- How wide the picture can be in that cell: it also gets the room of the hidden vehicle columns.
+function widths.picture(step, hidden, size)
+	local room = widths.PICTURE_LEAST + widths.picture_cell(step) - widths.PICTURE_CELL
+	return math.min(widths.PICTURE_MOST, in_units(room + freed(hidden, size)))
+end
+
+--- The cell beside SJ, around a picture of PICTURE_SJ: hidden vehicle columns make it narrower.
+function widths.picture_cell_sj(hidden, size)
+	local full = widths.PICTURE_CELL + widths.PICTURE_SJ - widths.PICTURE_LEAST
+	return math.max(widths.PICTURE_CELL, full - in_units(freed(hidden, size)))
+end
+
+--- The style classes for a picture and its cell; without a picture's width, the game's own (no figures after it).
+function widths.picture_class(picture) return "lms-picture-" .. (picture and tostring(picture) or "game") end
+function widths.cell_class(cell) return "lms-cell-" .. tostring(cell) end
 
 --- The style class of the window at `step`.
 function widths.class(step) return "lms-room-" .. tostring(step) end
