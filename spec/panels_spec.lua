@@ -390,6 +390,66 @@ describe("the panels", function()
 		end
 	end)
 
+	describe("a Lines section without lines", function()
+		local message, sj
+		--- What the game's LineManager draws: its toolbar, the message or nothing, and its list.
+		local function lines_box(orientation)
+			local given = { orientation = orientation or "v", children = { "toolbar", message, "list" } }
+			local recipe = fake.react.RegisterRecipe("LineManager", function() return builtin.BoxLayout(given) end)
+			return fake.mount(recipe).render().param, given
+		end
+		local function class()
+			steps()
+			outer.render({})
+			return outer.internals.setStyleClasses[1]
+		end
+		before_each(function()
+			message, sj = "message", true
+			load_mod("sj_line_view").active = function() return sj end
+			drawn()
+		end)
+
+		it("has the message after the list, where SJ Line Manager UI's row stands at the top", function()
+			local box = lines_box()
+			assert.equals("toolbar", box.children[1])
+			assert.is_nil(box.children[2])
+			assert.equals("list", box.children[3]) -- its place with lines: it does not start anew
+			assert.equals("message", box.children[4])
+			assert.equals("v", box.orientation)
+			assert.is_truthy(class():find(", lms-panels-no-lines", 1, true))
+			message = nil -- the first line
+			local with_lines, given = lines_box()
+			assert.equals(given, with_lines)
+			assert.is_nil(class():find("lms-panels-no-lines", 1, true))
+			message = "message" -- the last one is gone
+			assert.equals("message", lines_box().children[4])
+			assert.is_truthy(class():find("lms-panels-no-lines", 1, true))
+		end)
+
+		it("is the game's without SJ Line Manager UI, with the panels off, and when it looks different", function()
+			local function untouched(orientation)
+				local box, given = lines_box(orientation)
+				assert.equals(given, box)
+				assert.is_nil(class():find("lms-panels-no-lines", 1, true))
+			end
+			untouched("h")
+			sj = false
+			untouched()
+			sj = function() error("no") end
+			load_mod("sj_line_view").active = sj
+			untouched()
+			load_mod("sj_line_view").active = function() return true end
+			set("on", false)
+			drawn()
+			untouched()
+			set("on", true)
+			drawn()
+			local given = { orientation = "v", children = { "toolbar", "message", "list" } }
+			local other = fake.react.RegisterRecipe("Other", function() return builtin.BoxLayout(given) end)
+			assert.equals(given, fake.mount(other).render().param)
+		end)
+	end)
+
 	it("the hooks are the same in every state", function()
 		local own
 		local function check()

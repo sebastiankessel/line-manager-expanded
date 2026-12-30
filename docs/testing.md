@@ -110,6 +110,7 @@ each run, look for lines starting with `[kesso247_line_manager_stats]` in
 - [ ] The settings window stays open while a section is moved or a bar dragged in the Line Manager: it shows the new values, a drag at its end
 - [ ] A value of the mod list (Panels, Vehicles, Stops) counts once in a savegame: changed in the game, then another save and back, it does not return. Moved to the side there or in the settings, a section is shown also when the side panel was hidden
 - [ ] Only a height dragged and Vehicles at the side: after a restart the window's column is as wide as before
+- [ ] A game without lines and depots, with SJ Line Manager UI: its row (Flat List, Level ...) is right under the toolbar, and "No lines or depots exist." is in the middle of the room below. The same place after the first line or depot, and after the last one is deleted. Without SJ: as in the game
 - [ ] With Resizable Line Manager on: the panels stay off, the settings say why, the columns work
 - [ ] With SJ Line Manager UI and with Platform Picker
 - [ ] Text Scaling Large, and UI scaling below 100%: nothing is cut off

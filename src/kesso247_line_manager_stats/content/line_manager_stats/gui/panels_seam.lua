@@ -6,11 +6,13 @@
 -- While the panels are off every call goes straight on to the game (or to the mod that replaced the builtin before).
 local react = require("::/gui/main/react.lua")
 local builtin = require("::/gui/main/builtin.lua")
+local sj_line_view = require("kesso247_line_manager_stats::/line_manager_stats/gui/sj_line_view.lua")
 local log = require("kesso247_line_manager_stats::/line_manager_stats/gui/log.lua")
 
 local panels_seam = {}
 
 panels_seam.CONTENT = "ManagerWindowContent"
+panels_seam.LINES = "LineManager" -- the section with the lines
 local SECTION = {
 	["line-manager, greyed-out"] = "lines",
 	["vehicle-manager, greyed-out"] = "vehicles",
@@ -23,6 +25,7 @@ panels_seam.measuring = false -- whether to draw the game's window, only with th
 panels_seam.refs = nil -- section -> node ref for its cover, to measure it
 panels_seam.failed = nil -- why the sections were not found
 panels_seam.found = 0 -- how often they were
+panels_seam.no_lines = false -- whether the Lines section was last drawn with its message after the list (no_lines_box)
 
 local make -- function(found, before, after) -> node, by panels.lua
 local tags = {} -- node -> section, for the drawing under way
@@ -106,7 +109,31 @@ local function in_order(children)
 	return result
 end
 
+-- Without a line or a depot the game puts "No lines or depots exist." between the toolbar and the list. SJ Line Manager UI
+-- has its row of buttons at the top of the list, so the message pushes it down. Then the message goes after the list, and
+-- the list keeps its place, so that it does not start anew with the first line. Returns the params to draw, or nil for
+-- the game's.
+local function no_lines_box(param)
+	local children = type(param) == "table" and param.children
+	if type(children) ~= "table" or children[1] == nil or children[3] == nil
+		or param.orientation ~= builtin.type.Orientation.Vertical then return nil end
+	for place in pairs(children) do if place ~= 1 and place ~= 2 and place ~= 3 then return nil end end
+	if react.getCurrentRecipeName() ~= panels_seam.LINES then return nil end
+	panels_seam.no_lines = false
+	if children[2] == nil or not sj_line_view.active() then return nil end
+	local changed = {}
+	for key, value in pairs(param) do changed[key] = value end
+	changed.children = { children[1], nil, children[3], children[2] }
+	panels_seam.no_lines = true
+	return changed
+end
+
 local function on_box(prev, ...)
+	if panels_seam.active and select("#", ...) == 1 then
+		local ok, changed = pcall(no_lines_box, (...))
+		if ok and changed then return prev(changed) end
+		if not ok then log.once("the empty list of lines stays as it is: " .. tostring(changed)) end
+	end
 	if not panels_seam.active or next(tags) == nil then return prev(...) end
 	local param = param_of(...)
 	if param == nil or type(param.children) ~= "table" or not in_content() then return prev(...) end
