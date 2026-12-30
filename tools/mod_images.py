@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Builds the mod.io cards, 1920x1080: _metadata/0.png (cover) and 1.png (first gallery image) the title
-card, 2.png line rows, 3.png vehicle rows.
+card, 2.png the layout (resizing and the side panel), 3.png line rows, 4.png vehicle rows.
 Dev only, not shipped. Needs Pillow.
 
 Usage: python3 tools/mod_images.py <fonts dir> <output dir>
@@ -18,8 +18,8 @@ OUT = sys.argv[2]
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SHOTS = os.path.join(ROOT, "assets/screenshots")
 W, H = 1920, 1080
-LINES, TOOLTIP, VEHICLES, PASSENGERS = (Image.open(os.path.join(SHOTS, n + ".png")).convert("RGB")
-                            for n in ("lines", "tooltip", "vehicles", "passengers"))
+LINES, TOOLTIP, PASSENGERS, SIDE = (Image.open(os.path.join(SHOTS, n + ".png")).convert("RGB")
+                            for n in ("lines", "tooltip", "passengers", "side_vehicles"))
 UI_BG = (33, 38, 46)
 YELLOW = (240, 184, 64)
 SUB = (214, 226, 242)
@@ -85,9 +85,14 @@ def caption(draw, cx, y, text, fnt=None):
     fnt = fnt or font("Regular", 36)
     draw.text((cx - draw.textlength(text, font=fnt) / 2, y), text, font=fnt, fill=(255, 255, 255))
 
-line_list = crop(LINES, 14, 18, 1720, 522)                # the seven lines, without the empty right end
 line_list_tip = crop(TOOLTIP, 0, 10, 1064, 514)          # the columns, with a triangle's tooltip
-line_and_vehicles = crop(VEHICLES, 0, 222, 2076, 800)    # selected line row down to its vehicles
+window_shot = crop(SIDE, 28, 14, 2566, 1408)             # the whole window, vehicles at the side
+layout_shot = crop(SIDE, 621, 16, 2566, 960)             # from the line columns to the right: bars, buttons, side panel
+vehicle_list = crop(SIDE, 1344, 90, 2530, 384)           # the side panel's vehicles with their buttons
+# the handles: a bar between two sections, a button that moves a section, the tab that hides the side panel
+bar_tile = crop(SIDE, 560, 829, 760, 905)
+button_tile = crop(SIDE, 1100, 780, 1332, 912)
+tab_tile = crop(SIDE, 2430, 640, 2566, 785)
 
 def spotlight(img, region, keep):
     """`region` of `img` with every part but the x-ranges in `keep` dimmed."""
@@ -107,12 +112,12 @@ health_tile = spotlight(LINES, LEFT, [(1035, 1105)])
 trend_tile = spotlight(LINES, RIGHT, [(1470, 1535)])
 # three passenger lines: load, and the passengers waiting
 waiting_tile = spotlight(PASSENGERS, (1469, 144, 1794, 360), [(1642, 1794)])
-# the two vehicle rows, load | condition | age
-VEHICLE_ROWS = (1345, 656, 1728, 792)
-load_tile = spotlight(VEHICLES, VEHICLE_ROWS, [(1345, 1435)])
-cond_tile = spotlight(VEHICLES, VEHICLE_ROWS, [(1435, 1503)])
-age_tile = spotlight(VEHICLES, VEHICLE_ROWS, [(1503, 1728)])
-vehicle_tile = crop(VEHICLES, *VEHICLE_ROWS)
+# three of the vehicle rows, load | condition | age
+VEHICLE_ROWS = (2296, 265, 2482, 382)
+load_tile = spotlight(SIDE, VEHICLE_ROWS, [(2296, 2372)])
+cond_tile = spotlight(SIDE, VEHICLE_ROWS, [(2372, 2408)])
+age_tile = spotlight(SIDE, VEHICLE_ROWS, [(2408, 2482)])
+vehicle_tile = crop(SIDE, *VEHICLE_ROWS)
 
 def tiles_row(bg, d, tiles, y):
     tw, th, gap = 290, 190, 25
@@ -128,10 +133,10 @@ def title_card():
     d.text((118, 190), "Line", font=big, fill=(255, 255, 255))
     d.text((118, 330), "Insights", font=big, fill=(255, 255, 255))
     d.rectangle((122, 512, 252, 520), fill=YELLOW)
-    text_block(d, 120, 570, "See which lines lose money, run old vehicles or leave passengers waiting, and how full, worn "
-               "and old every vehicle is, all in the Line Manager.", font("Light", 44), SUB, 700)
-    paste_card(bg, line_list, 940, 110, w=920)
-    tiles_row(bg, d, [(health_tile, "Line Health"), (trend_tile, "Balance Trend"), (vehicle_tile, "Vehicle Stats")], 520)
+    text_block(d, 120, 570, "Make the Line Manager as big as you like, put vehicles and stops at the side, and see which lines "
+               "lose money, run old vehicles or leave passengers waiting.", font("Light", 44), SUB, 700)
+    paste_card(bg, window_shot, 940, 110, w=920)
+    tiles_row(bg, d, [(health_tile, "Line Health"), (trend_tile, "Balance Trend"), (vehicle_tile, "Vehicle Stats")], 690)
     add_logo(bg)
     return bg
 
@@ -166,16 +171,21 @@ def feature_card(kicker, title, body, panel, tiles):
 title = title_card()
 title.save(OUT + "/0.png", optimize=True)  # cover (mod grid)
 title.save(OUT + "/1.png", optimize=True)  # first gallery image
+feature_card("LINE INSIGHTS", "Your Layout",
+             "Resize the window by its corner and drag the bars between its parts. Move the vehicles, the stops or "
+             "both to the side, and hide them with one click. Every savegame keeps the same layout.",
+             layout_shot, [(bar_tile, "Drag a Bar"), (button_tile, "Move to the Side"), (tab_tile, "Hide or Show")]
+             ).save(OUT + "/2.png", optimize=True)
 feature_card("LINE INSIGHTS", "Line Rows",
              "A triangle marks a line that needs attention, and its tooltip says why. Beside it: cargo, vehicles, "
              "12-month balance, trend, load and the number of passengers waiting.",
              line_list_tip, [(health_tile, "Line Health"), (trend_tile, "Balance Trend"), (waiting_tile, "Passengers Waiting")]
-             ).save(OUT + "/2.png", optimize=True)
+             ).save(OUT + "/3.png", optimize=True)
 feature_card("LINE INSIGHTS", "Vehicle Rows",
              "How full each vehicle is right now, its condition and its age. The age turns red once the "
              "vehicle's lifespan is reached.",
-             line_and_vehicles, [(load_tile, "Load"), (cond_tile, "Condition"), (age_tile, "Age")]
-             ).save(OUT + "/3.png", optimize=True)
-for n in "0123":
+             vehicle_list, [(load_tile, "Load"), (cond_tile, "Condition"), (age_tile, "Age")]
+             ).save(OUT + "/4.png", optimize=True)
+for n in "01234":
     p = OUT + "/" + n + ".png"
     print(n, Image.open(p).size, os.path.getsize(p))

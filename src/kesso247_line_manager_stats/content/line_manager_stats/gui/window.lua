@@ -3,12 +3,14 @@
 -- lms-room-20, column_widths.lua) and rows.css.lua has the widths for each. The game does the same with
 -- its own window (manager3DMode on ManagerWindowContent, line_vehicle_mgmt.css.lua).
 -- Without this recipe, or when it fails, the window keeps the width for every column.
+-- The same recipe carries the class for the panels (panels.lua) and has the window drawn again when a section moves.
 local react = require("::/gui/main/react.lua")
 local builtin = require("::/gui/main/builtin.lua")
 local widths = require("kesso247_line_manager_stats::/line_manager_stats/gui/column_widths.lua")
 local text_width = require("kesso247_line_manager_stats::/line_manager_stats/gui/text_width.lua")
 local settings = require("kesso247_line_manager_stats::/line_manager_stats/gui/settings.lua")
 local sj_line_view = require("kesso247_line_manager_stats::/line_manager_stats/gui/sj_line_view.lua")
+local panels = require("kesso247_line_manager_stats::/line_manager_stats/gui/panels.lua")
 local log = require("kesso247_line_manager_stats::/line_manager_stats/gui/log.lua")
 
 local window = {}
@@ -53,6 +55,7 @@ function window.classes()
 			picture, cell = widths.picture(step, hidden, size), widths.picture_cell(step)
 		end
 	end
+	panels.set_least(step, cell, sj_line_view.active() and SIZE_OF[text_width.font_size()] or nil)
 	return table.concat({ widths.class(step), widths.picture_class(picture), widths.cell_class(cell) }, ", ")
 end
 
@@ -61,6 +64,24 @@ local function classes()
 	if ok then return value end
 	log.once("could not size the Line Manager: " .. tostring(value))
 	return widths.class(widths.STEPS)
+end
+
+-- The classes, with those of the panels, and where the panels have the sections ("" while they are off, and no class).
+local function look()
+	local ok, structure = pcall(panels.structure)
+	if not ok then
+		log.once("no panels: " .. tostring(structure))
+		structure = ""
+	end
+	return classes() .. (structure ~= "" and panels.window_class() or ""), structure
+end
+
+-- The same params in a new table, so that the game can't take the drawing for the one it has.
+local function anew(params)
+	if type(params) ~= "table" then return params end
+	local copy = {}
+	for key, value in pairs(params) do copy[key] = value end
+	return copy
 end
 
 --- Called by install.lua before the UI starts. Draws an earlier mod's version of the window inside ours
@@ -85,14 +106,29 @@ function window.install(replacement_api)
 		return original(params)
 	end
 
+	local moved = false -- whether a section moved in this game
+	local source, place_drawn, given -- the params the game gave, where the sections were, and the params passed on
 	replacement_api.ReplaceRecipe(content, react.RegisterRecipe("LmsManagerWindow", function(params)
-		local shown = react.useState(classes())
+		local classes_now, structure_now = look()
+		local shown = react.useState(classes_now)
+		local structure = react.useState(structure_now)
+		local covers = panels.use()
 		react.onStep(function() -- on the main thread, unlike a step timer
-			local now = classes()
+			local ok, err = pcall(panels.step, covers)
+			if not ok then log.once("the panels' step failed: " .. tostring(err)) end
+			local now, place = look()
 			if now ~= shown:old() then shown:set(now) end
+			if place ~= structure:old() then
+				moved = true
+				structure:set(place)
+			end
 		end)
+		pcall(panels.before_drawing, covers)
 		react.setStyleClasses(shown:old())
-		return builtin.BoxLayout{ children = { draw(params) } }
+		if params ~= source or structure:old() ~= place_drawn then
+			source, place_drawn, given = params, structure:old(), moved and anew(params) or params
+		end
+		return builtin.BoxLayout{ children = { draw(given) } }
 	end))
 end
 

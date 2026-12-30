@@ -1,6 +1,7 @@
 --- The settings window, opened with the button at the top of the screen (button.script.lua): the
 -- columns in two groups, a row for each with Off and On buttons, as in Platform Picker. A click
--- applies at once; settings.lua keeps it in the save. What a column shows is under its name, with more
+-- applies at once; settings.lua keeps it in the save. Beside them the settings of the panels (panels_settings.lua),
+-- which every save shares. What a column shows is under its name, with more
 -- in the row's tooltip.
 --
 -- What the game does with sizes and alignment (learned in Line Names): a layout ignores a size
@@ -16,6 +17,7 @@ local styleutil = req("::/gui/main/styleutil.tl")
 local game_globals = req("::/gui/main/game_react_globals.tl")
 local settings = require(GUI .. "settings.lua")
 local sj_line_view = require(GUI .. "sj_line_view.lua")
+local panels_settings = require(GUI .. "panels_settings.lua")
 local log = require(GUI .. "log.lua")
 
 local text_width = require(GUI .. "text_width.lua")
@@ -35,6 +37,7 @@ local BUTTON_GAP = 4
 local MIN_BUTTON = 116 -- a button's whole width
 local LABEL_GAP = 24
 local MIN_LABEL = 320 -- room for the help under the name
+local GROUP_GAP = 24 -- between the columns and the panels
 
 local function text(value, color, tooltip, width)
 	local style = { color = color }
@@ -86,11 +89,27 @@ local function wrap(value, width)
 	return table.concat(lines, "\n")
 end
 
---- The widths every row uses in the game's language.
-local function measure()
+-- The columns as settings with the same fields as those of the panels.
+local function column_settings(columns)
+	local list = {}
+	for i, column in ipairs(columns) do
+		list[i] = {
+			key = column, name = settings.name(column), help = settings.help(column), description = settings.description(column),
+			options = { { value = false, label = _("Off") }, { value = true, label = _("On") } },
+			get = function() return settings.enabled(column) end,
+			set = function(on) settings.set(column, on) end,
+		}
+	end
+	return list
+end
+
+--- The widths the rows of these settings use in the game's language.
+local function measure(list)
 	local label, button = MIN_LABEL, MIN_BUTTON
-	for _i, column in ipairs(settings.COLUMNS) do label = math.max(label, width_of(settings.name(column))) end
-	for _i, value in ipairs({ _("Off"), _("On") }) do button = math.max(button, width_of(value) + 20) end
+	for _i, setting in ipairs(list) do
+		label = math.max(label, width_of(setting.name))
+		for _j, option in ipairs(setting.options) do button = math.max(button, width_of(option.label) + 20) end
+	end
 	return { label = label, button = button, row = label + LABEL_GAP + 2 * button + BUTTON_GAP }
 end
 
@@ -106,39 +125,39 @@ local function vertical(children)
 		meta = { class = "lms-set-col" } }
 end
 
-local function value_button(column, on, label, tooltip, width, changed)
-	local chosen = settings.enabled(column) == on
+local function value_button(setting, option, enabled, width, changed)
+	local chosen = setting.get() == option.value
 	return builtin.Button{
 		meta = {
 			class = chosen and "lms-set-on" or "lms-set",
-			tooltip = tooltip,
-			enabled = settings.available(),
+			tooltip = setting.description,
+			enabled = enabled,
 			styleSheet = styleutil.makeStyle{ size = { width, -1 }, maxSize = { width, -1 } },
 		},
-		content = text(label, chosen and WHITE or MUTED),
+		content = text(option.label, chosen and WHITE or MUTED),
 		onClick = function()
-			local ok, err = pcall(settings.set, column, on)
-			if not ok then log.once("could not switch " .. column .. ": " .. tostring(err)) end
+			local ok, err = pcall(setting.set, option.value)
+			if not ok then log.once("could not switch " .. setting.key .. ": " .. tostring(err)) end
 			changed()
 		end,
 	}
 end
 
-local function row(column, widths, changed)
-	local tooltip = settings.description(column)
+local function row(setting, enabled, widths, changed)
+	local tooltip = setting.description
 	local width = widths.button - BUTTON_EXTRA
 	return block({ 4, 8, 4, 12 }, builtin.BoxLayout{
 		orientation = builtin.type.Orientation.Horizontal,
 		meta = { class = "lms-set-row" },
 		children = {
 			vertical({
-				text(settings.name(column), WHITE, tooltip, widths.label),
-				text(wrap(settings.help(column), widths.label), MUTED, tooltip, widths.label),
+				text(setting.name, WHITE, tooltip, widths.label),
+				text(wrap(setting.help, widths.label), MUTED, tooltip, widths.label),
 			}),
 			gap(LABEL_GAP, 1),
-			value_button(column, false, _("Off"), tooltip, width, changed),
+			value_button(setting, setting.options[1], enabled, width, changed),
 			gap(BUTTON_GAP, 1),
-			value_button(column, true, _("On"), tooltip, width, changed),
+			value_button(setting, setting.options[2], enabled, width, changed),
 		},
 	}, STRIP)
 end
@@ -146,8 +165,18 @@ end
 local Content = react.RegisterRecipe("LmsSettingsContent", function()
 	local drawn = react.useState(0) -- the only hook: bumped on a click, so the rows show the new value
 	local ok, node = pcall(function()
-		local widths = measure()
 		local function changed() drawn:set(drawn:old() + 1) end
+		local function add_group(rows, title, list, enabled, widths)
+			rows[#rows + 1] = gap(1, 14)
+			rows[#rows + 1] = text(title, AMBER)
+			rows[#rows + 1] = gap(1, 4)
+			for i, setting in ipairs(list) do
+				if i > 1 then rows[#rows + 1] = gap(1, 2) end
+				rows[#rows + 1] = row(setting, enabled, widths, changed)
+			end
+		end
+
+		local widths = measure(column_settings(settings.COLUMNS))
 		local rows = { text(wrap(_("Hover over a column for more details."), widths.row), MUTED) }
 		if settings.available() then
 			rows[#rows + 1] = text(wrap(_("Changes are kept in this savegame."), widths.row), MUTED)
@@ -157,18 +186,19 @@ local Content = react.RegisterRecipe("LmsSettingsContent", function()
 		else
 			rows[#rows + 1] = text(wrap(settings.reason(), widths.row), RED)
 		end
-		local function group(title, columns)
-			rows[#rows + 1] = gap(1, 14)
-			rows[#rows + 1] = text(title, AMBER)
-			rows[#rows + 1] = gap(1, 4)
-			for i, column in ipairs(columns) do
-				if i > 1 then rows[#rows + 1] = gap(1, 2) end
-				rows[#rows + 1] = row(column, widths, changed)
-			end
-		end
-		group(_("Line rows"), settings.LINE_COLUMNS)
-		group(_("Vehicle rows"), settings.VEHICLE_COLUMNS)
-		return vertical({ block({ 4, 16, 16, 16 }, vertical(rows)) })
+		add_group(rows, _("Line rows"), column_settings(settings.LINE_COLUMNS), settings.available(), widths)
+		add_group(rows, _("Vehicle rows"), column_settings(settings.VEHICLE_COLUMNS), settings.available(), widths)
+
+		-- the panels stand beside the columns: under them the window would be taller than the screen
+		local list, note = panels_settings.list(), panels_settings.note()
+		local panel_widths, panel_rows = measure(list), {}
+		if note then panel_rows[1] = text(wrap(note, panel_widths.row), AMBER) end
+		add_group(panel_rows, _("Panels (the same in every savegame)"), list, note == nil, panel_widths)
+		return vertical({ block({ 4, 16, 16, 16 }, builtin.BoxLayout{
+			orientation = builtin.type.Orientation.Horizontal,
+			meta = { class = "lms-set-groups" },
+			children = { vertical(rows), gap(GROUP_GAP, 1), vertical(panel_rows) },
+		}) })
 	end)
 	if ok then return node end
 	log.once("the settings window failed: " .. tostring(node))

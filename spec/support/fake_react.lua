@@ -194,7 +194,8 @@ function fake_react.new()
 	---@param action? string
 	---@return { forward: any, action: string? }
 	function react.iaForward(target, action) return { forward = target, action = action } end
-	function react.onMouseEvent() hook("onMouseEvent") end
+	---@param fn fun(evt: table): boolean
+	function react.onMouseEvent(fn) local _, instance = hook("onMouseEvent") instance.mouse = fn end
 	function react.useAction() hook("useAction") end
 	---@generic F
 	---@param fn F
@@ -243,6 +244,7 @@ function fake_react.new()
 		---@field on_step fun()[]
 		---@field on_mount fun()[]
 		---@field on_unmount fun()[]
+		---@field mouse (fun(evt: table): boolean)? the mouse listener of the last render
 		---@field input_actions table<string, any> what the last render declared for each input action
 		local instance = { slots = {}, hooks = {}, renders = 0, dirty = false, name = fake.names[recipe],
 			on_step = {}, on_mount = {}, on_unmount = {}, internals = {}, input_actions = {} }

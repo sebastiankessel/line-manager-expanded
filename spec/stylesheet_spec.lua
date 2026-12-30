@@ -130,6 +130,15 @@ describe("stylesheets", function()
 		end
 		error("no cargo column rule")
 	end)
+	it("the panels' rules apply only while the panels are drawn", function()
+		local rules = load_rules("panels.css.lua")
+		assert.is_true(#rules >= 10)
+		for _i, rule in ipairs(rules) do
+			for part in (rule[1] .. ","):gmatch("%s*(.-),") do
+				assert.is_truthy(part:find("^#menu%.management R::LmsManagerWindow!lms%-panels[ !]") or part:find("^R::LmsPanels"), part)
+			end
+		end
+	end)
 	it("the settings button and window style only themselves", function()
 		local rules = load_rules("settings.css.lua")
 		assert.is_true(#rules >= 5)

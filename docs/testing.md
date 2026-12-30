@@ -92,6 +92,24 @@ each run, look for lines starting with `[kesso247_line_manager_stats]` in
 - [x] No `[kesso247_line_manager_stats]` error lines in the log
 - [x] Mod Hub validation (upload screen, without publishing) passes
 
+## Panels (on at first; Resizable Line Manager must be off)
+
+- [ ] Off: the Line Manager looks as before
+- [ ] On, nothing dragged ("The game's" at Sizes): the window is as large as with the panels off (`the whole window at` in the log gives both sizes). Each section is about 9 units lower: that is the room for the bars and the strip with the grip. No button, the statistics line and the row for the next stop are cut
+- [ ] The first time the window opens in a game, it changes to the panels after a moment, without a jump
+- [ ] A section moved to the side: the window keeps its width and height
+- [ ] A bar makes one section taller and the other shorter; the grip resizes the window; both follow the mouse, also when it leaves the handle
+- [ ] The button at the right end of the bar above Vehicles moves them to the side panel, and the one above the panel back; the same for Stops; the panel is as tall as the window
+- [ ] Both at the side: one panel with one bar, which can be dragged; the bar between the columns sets the width
+- [ ] The tab at the right edge hides and shows the side panel; the list in it keeps its scroll position; the grip stays
+- [ ] Vehicles at the side, beside SJ Line Manager UI: long names show in full, no figure is cut; narrower, the names give way first
+- [ ] The game's close button is free in every layout
+- [ ] Closed and reopened, in another save, and after a restart: the same layout
+- [ ] The settings are in the mod's own window and in K247 Control Panel, and match the buttons
+- [ ] With Resizable Line Manager on: the panels stay off, the settings say why, the columns work
+- [ ] With SJ Line Manager UI and with Platform Picker
+- [ ] Text Scaling Large, and UI scaling below 100%: nothing is cut off
+
 ## Results (2026-11-29, build 40444)
 
 - Vanilla test game and the user's own save (with Improved Line Manager and other GUI mods): columns

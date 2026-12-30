@@ -124,6 +124,42 @@
                 "Off"
             ],
             "defaultIndex": 0
+        },
+        {
+            "key": "lms_panels",
+            "name": "Panels",
+            "tooltip": "Lets you resize the Line Manager and move its sections to a side panel. The same in every savegame. Don't change: keeps what you chose in the game; at first the panels are on, with the game's sizes.",
+            "uiType": "Button",
+            "values": [
+                "Don't change",
+                "Off",
+                "On"
+            ],
+            "defaultIndex": 0
+        },
+        {
+            "key": "lms_panel_vehicles",
+            "name": "Vehicles",
+            "tooltip": "Where the list of vehicles is in the Line Manager. Needs Panels. Don't change: keeps what you chose in the game.",
+            "uiType": "Button",
+            "values": [
+                "Don't change",
+                "In the window",
+                "Side panel"
+            ],
+            "defaultIndex": 0
+        },
+        {
+            "key": "lms_panel_stops",
+            "name": "Stops",
+            "tooltip": "Where the stops and the statistics of the line are in the Line Manager. Needs Panels. Don't change: keeps what you chose in the game.",
+            "uiType": "Button",
+            "values": [
+                "Don't change",
+                "In the window",
+                "Side panel"
+            ],
+            "defaultIndex": 0
         }
     ],
     "postRunScript": {
@@ -132,7 +168,7 @@
     "preRunScript": {
         "fileName": ""
     },
-    "revision": 20,
+    "revision": 21,
     "runScript": {
         "fileName": ""
     },
