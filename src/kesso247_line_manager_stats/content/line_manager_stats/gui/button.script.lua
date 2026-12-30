@@ -22,6 +22,8 @@ local function step()
 	local ok, err = pcall(function()
 		local settings = require(GUI .. "settings.lua")
 		settings.load()
+		local taken, why = pcall(function() require(GUI .. "panels_store.lua").take_params() end)
+		if not taken then log.once("could not take the mod list's values for the panels: " .. tostring(why)) end
 		settings.step()
 	end)
 	if not ok then log.once("could not keep the switches: " .. tostring(err)) end

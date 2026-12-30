@@ -41,7 +41,8 @@ local failed = false
 local least = { main = panels_state.WINDOW - 2 * panels_state.PAD, cell = 0 }
 local measured = {} -- main, head and unit, from the window as drawn
 local baseline = {} -- game: the heights the game gives the sections; key: the text size they were measured with
-local names = { width = panels_state.NAMES_MOST, most = 0 } -- the room for names in a side panel as wide as its rows
+-- the room for names in a side panel as wide as its rows; wait: steps until the game has laid out the last change of it
+local names = { width = panels_state.NAMES_MOST, most = 0, wait = 0 }
 local drag -- the drag under way: the press (panels_state.press), the mouse there, and what to log
 
 local function fail(where, err)
@@ -62,9 +63,12 @@ local function text_key()
 end
 
 -- Whether the game's own sizes are needed and not known yet: then its window is drawn, and panels.step measures it.
+-- Beside a side panel that is also the width, unless the player has set one.
 local function measuring()
 	local state = store.state()
-	return not (state.mine and state.height) and (baseline.game == nil or baseline.key ~= text_key())
+	if baseline.game ~= nil and baseline.key == text_key() then return false end
+	return not (state.mine and state.height)
+		or (state.vehicles or state.stops) and not (state.mine and state.width) and measured.plain == nil
 end
 
 --- What only a new drawing of the whole window can change: "" while the panels are off.
@@ -82,6 +86,7 @@ function panels.set_least(step, cell, sj_size)
 	least.main = math.max(panels_state.WINDOW, rows) - 2 * panels_state.PAD
 	least.cell = cell - widths.PICTURE_CELL
 	least.sj = sj_size ~= nil
+	least.rows = tostring(step) .. (sj_size and " sj" or "")
 end
 
 -- MEASURING ----------------------------------------------------------------------------------------------------------
@@ -137,7 +142,7 @@ local function room()
 	return { screen_width = w / u, screen_height = h / u, least_main = least.main, least_side = side, side = first,
 		main = measured.main and math.max(least.main, measured.main), head = measured.head,
 		game = baseline.game,
-		side_natural = natural, names = natural and names.width or nil }
+		rows = least.rows, side_natural = natural, names = natural and names.width or nil }
 end
 
 --- The classes for LmsManagerWindow, to follow its others: "" while the game's window is drawn. The game's limits for
@@ -176,11 +181,15 @@ local function measure(refs)
 		local side = pixels(refs.side)
 		if side and side > 0 then
 			measured.side = side / unit()
-			if asked.side_most > names.most + 1 then names.width, names.most = panels_state.NAMES_MOST, asked.side_most end
-			-- the rows want more than there is: the names give way, so that no figure is cut
-			if measured.side >= asked.side_most - 1 and names.width > panels_state.NAMES then
-				names.width = math.max(panels_state.NAMES, names.width - 40)
+			local width = names.width
+			if asked.side_most > names.most + 1 then
+				width = panels_state.NAMES_MOST
+			-- the rows want more than there is: the names give way, so that no figure is cut. One step at a time, and
+			-- only from a panel that shows the last one: during a drag the names stay as they are.
+			elseif names.wait == 0 and not drag and measured.side >= asked.side_most - 1 then
+				width = math.max(panels_state.NAMES, width - 40)
 			end
+			if width ~= names.width then names.width, names.wait = width, WAIT end
 			names.most = asked.side_most
 		end
 	end
@@ -263,6 +272,11 @@ local function mouse(evt, handle, on_handle)
 		return true
 	end
 	if drag == nil then return false end
+	-- A press while a drag goes on: its release never came. Not the press the drag began with, which others get too.
+	if (evt.type == Type.PressedOutside or evt.type == Type.Pressed) and evt.button == 0 then
+		if evt.x ~= drag.x or evt.y ~= drag.y then end_drag("a press elsewhere, no release came") end
+		return false
+	end
 	if evt.type == Type.Moved then
 		if on_handle then drag.inside = drag.inside + 1 else drag.outside = drag.outside + 1 end
 		local dx, dy = (evt.x - drag.x) / drag.unit, (evt.y - drag.y) / drag.unit
@@ -489,6 +503,7 @@ local Panels = react.RegisterRecipe("LmsPanels", function(params)
 	react.onStep(function() -- on the main thread
 		local ok, err = pcall(function()
 			steps = steps + 1
+			names.wait = math.max(0, names.wait - 1)
 			if steps <= 5 or steps % 30 == 0 then measure(refs) end
 			local structure = panels.structure()
 			if structure ~= "measure" and structure ~= params.structure and structure ~= late:old() then

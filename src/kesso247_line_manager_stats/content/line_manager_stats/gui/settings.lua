@@ -7,6 +7,7 @@
 --    of the screen (button.script.lua), switches each column on and off while the game runs. A
 --    switched value that differs from the Settings is kept in this mod's GUI save data, so it holds
 --    for that save.
+-- The same save data has the values of the panels' params that this save has seen (panels_store.lua).
 local log = require("kesso247_line_manager_stats::/line_manager_stats/gui/log.lua")
 
 local settings = {}
@@ -85,6 +86,7 @@ end
 -- not yet saved, the save read, the reason the switches can't be used (nil: they can), and a
 -- counter bumped on every change.
 local switched = {}
+local seen_params -- the values of the panels' params this save has seen (name -> number), or nil
 local dirty = false
 local loaded = false
 local save_failed = false
@@ -169,6 +171,12 @@ function settings.load()
 		return
 	end
 	loaded = true
+	if type(data) == "table" and type(data.panels) == "string" then
+		for name, n in string.gmatch(data.panels, "([%w_]+)=(%d+)") do
+			seen_params = seen_params or {}
+			seen_params[name] = tonumber(n)
+		end
+	end
 	if type(data) ~= "table" or data.switchesVersion ~= SAVE_VERSION or type(data.switches) ~= "string" then return end
 	local any = false
 	for column, n in string.gmatch(data.switches, "([%w_]+)=(%d+)") do
@@ -183,6 +191,28 @@ function settings.load()
 	if any then revision = revision + 1 end
 end
 
+--- The values of the panels' params this save has seen: nil while the save is not read, false when it can't be, and
+-- true with the values (nil: none yet).
+function settings.seen_params()
+	if save_failed then return false end
+	if not loaded then return nil end
+	return true, seen_params
+end
+
+--- Keeps the values this save has seen now (name -> number); the next step writes them.
+function settings.keep_params(values)
+	seen_params, dirty = values, true
+end
+
+-- "a=1;b=2", by name, or nil.
+local function packed(values)
+	if values == nil then return nil end
+	local parts = {}
+	for name, value in pairs(values) do parts[#parts + 1] = name .. "=" .. string.format("%d", value) end
+	table.sort(parts)
+	return table.concat(parts, ";")
+end
+
 --- Writes a change into the save (the button calls it on every game step).
 function settings.step()
 	if not dirty or not loaded or save_failed then return end
@@ -191,9 +221,10 @@ function settings.step()
 	for _i, column in ipairs(settings.COLUMNS) do
 		if switched[column] ~= nil then parts[#parts + 1] = column .. "=" .. tostring(switched[column]) end
 	end
-	-- this mod keeps nothing else in its GUI save data, so the table is written whole
+	-- the table is written whole: what is not in it is gone
 	local ok, err = pcall(function()
-		api.gui.game.setGuiSaveData(settings.MOD_ID, { switchesVersion = SAVE_VERSION, switches = table.concat(parts, ";") })
+		api.gui.game.setGuiSaveData(settings.MOD_ID, { switchesVersion = SAVE_VERSION, switches = table.concat(parts, ";"),
+			panels = packed(seen_params) })
 	end)
 	if not ok then
 		save_failed = true
@@ -203,7 +234,7 @@ end
 
 --- Forgets everything read and switched, so the next question starts anew (specs).
 function settings.reset()
-	params = nil
+	params, seen_params = nil, nil
 	switched, dirty, loaded, save_failed, unavailable, revision = {}, false, false, false, nil, 0
 end
 

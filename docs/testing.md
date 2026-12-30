@@ -99,6 +99,7 @@ each run, look for lines starting with `[kesso247_line_manager_stats]` in
 - [ ] The first time the window opens in a game, it changes to the panels after a moment, without a jump
 - [ ] A section moved to the side: the window keeps its width and height
 - [ ] A bar makes one section taller and the other shorter; the grip resizes the window; both follow the mouse, also when it leaves the handle
+- [ ] A drag whose button is released outside the game's window (windowed mode) ends there; if it ever goes on, the next click ends it
 - [ ] The button at the right end of the bar above Vehicles moves them to the side panel, and the one above the panel back; the same for Stops; the panel is as tall as the window
 - [ ] Both at the side: one panel with one bar, which can be dragged; the bar between the columns sets the width
 - [ ] The tab at the right edge hides and shows the side panel; the list in it keeps its scroll position; the grip stays
@@ -106,6 +107,9 @@ each run, look for lines starting with `[kesso247_line_manager_stats]` in
 - [ ] The game's close button is free in every layout
 - [ ] Closed and reopened, in another save, and after a restart: the same layout
 - [ ] The settings are in the mod's own window and in K247 Control Panel, and match the buttons
+- [ ] The settings window stays open while a section is moved or a bar dragged in the Line Manager: it shows the new values, a drag at its end
+- [ ] A value of the mod list (Panels, Vehicles, Stops) counts once in a savegame: changed in the game, then another save and back, it does not return. Moved to the side there or in the settings, a section is shown also when the side panel was hidden
+- [ ] Only a height dragged and Vehicles at the side: after a restart the window's column is as wide as before
 - [ ] With Resizable Line Manager on: the panels stay off, the settings say why, the columns work
 - [ ] With SJ Line Manager UI and with Platform Picker
 - [ ] Text Scaling Large, and UI scaling below 100%: nothing is cut off

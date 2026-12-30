@@ -17,7 +17,7 @@ end
 local function game_places()
 	return { window = { 75, 75, 500, 894 }, lines = { 83, 109, 484, 246 }, vehicles = { 83, 355, 484, 246 }, stops = { 83, 601, 484, 360 } }
 end
-local Type = { Pressed = 1, Released = 2, Moved = 3 }
+local Type = { Pressed = 1, Released = 2, Moved = 3, PressedOutside = 4 }
 
 local fake, builtin, panels, store, seam, content, outer, content_instance, gamepad, window_children
 
@@ -231,6 +231,30 @@ describe("the panels", function()
 		end
 	end)
 
+	it("after a restart the window's column is as wide as before, also with only a height of the player's", function()
+		places.window[3] = 867
+		set("mine", true) set("height", 900) set("vehicles", true)
+		assert.equals(851, drawn().key["lms-strut"].param.meta.styleSheet.size[1])
+		-- measured once, also when it gave nothing
+		start()
+		places.lines = { 0, 0, 0, 0 }
+		set("mine", true) set("height", 900) set("vehicles", true)
+		drawn()
+		steps(400)
+		assert.equals("on vehicles", panels.structure())
+	end)
+
+	it("a hole among the window's children hides no section", function()
+		local whole = window_children
+		window_children = function()
+			local children = whole()
+			return { [1] = children[1], [3] = children[2], [4] = children[3], [6] = children[4], [7] = { kind = "after" } }
+		end
+		local now = drawn()
+		assert.same({ lines = 1, vehicles = 1, stops = 1 }, now.count)
+		assert.is_truthy(now.key["lms-grip"])
+	end)
+
 	it("without a measure the sizes of the game's stylesheet are used", function()
 		places.lines, places.stops = { 0, 0, 0, 0 }, { 0, 0, 0, 0 }
 		local now = drawn()
@@ -338,6 +362,34 @@ describe("the panels", function()
 		assert.is_true(own.dirty)
 	end)
 
+	it("beside SJ Line Manager UI the names give way only as far as the rows need", function()
+		for _i, case in ipairs({ { 560, 340 }, { 1450, 300 }, { 5000, 206 } }) do
+			start()
+			load_mod("sj_line_view").active = function() return true end
+			set("vehicles", true)
+			drawn()
+			local own, shown = instances["LmsPanelsnil"], {}
+			local most = panels.asked.side_most
+			local function names() return tonumber((outer.internals.setStyleClasses[1]:match("lms%-names%-(%d+)"))) or 206 end
+			-- what the rows want: `case[1]` beside the names, but not more than there is. Laid out 3 steps late.
+			local others = case[2] == 300 and most - 310 or case[1]
+			local side = { hasExpired = function() return false end, get = function(self) return self end,
+				getPosition = function(_self, h, v)
+					return { x = h * math.min(most, others + (shown[#shown - 3] or 340)) * 2 / 3840, y = v }
+				end }
+			local refs = 0
+			for index, slot in ipairs(own.slots) do
+				if slot.kind == "useRef" then refs = refs + 1 if refs == 2 then own.slots[index].value = side end end
+			end
+			for _j = 1, 400 do
+				steps()
+				if outer.dirty then outer.render({}) end
+				shown[#shown + 1] = names()
+			end
+			assert.equals(case[2], names())
+		end
+	end)
+
 	it("the hooks are the same in every state", function()
 		local own
 		local function check()
@@ -419,6 +471,25 @@ describe("dragging the panels", function()
 		assert.is_true(around({ type = Type.Released, button = 0, x = 100, y = 160 }))
 		near(270 - 28 / 3, store.state().parts.lines)
 		assert.is_false(around({ type = Type.Moved, button = 0, x = 0, y = 0 }))
+	end)
+
+	it("ends with the next press anywhere when the release never came", function()
+		for _i, how in ipairs({ "outside", "around" }) do
+			start()
+			local grip = handle("lms-grip")
+			grip("Pressed", 1000, 1000)
+			grip("PressedOutside", 1000, 1000) -- the same press, as another handle can get it
+			grip("Moved", 1020, 1020)
+			assert.is_true(store.state().mine)
+			local height = store.state().height
+			if how == "outside" then
+				assert.is_false(grip("PressedOutside", 400, 400))
+			else
+				assert.is_false(instances["LmsPanelsnil"].mouse({ type = Type.Pressed, button = 0, x = 400, y = 400 }))
+			end
+			assert.is_false(grip("Moved", 1200, 1200))
+			assert.equals(height, store.state().height)
+		end
 	end)
 
 	it("ends when the window closes, and when a new press comes", function()

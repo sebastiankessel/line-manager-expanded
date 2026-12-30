@@ -18,6 +18,7 @@ local game_globals = req("::/gui/main/game_react_globals.tl")
 local settings = require(GUI .. "settings.lua")
 local sj_line_view = require(GUI .. "sj_line_view.lua")
 local panels_settings = require(GUI .. "panels_settings.lua")
+local panels_store = require(GUI .. "panels_store.lua")
 local log = require(GUI .. "log.lua")
 
 local text_width = require(GUI .. "text_width.lua")
@@ -163,7 +164,13 @@ local function row(setting, enabled, widths, changed)
 end
 
 local Content = react.RegisterRecipe("LmsSettingsContent", function()
-	local drawn = react.useState(0) -- the only hook: bumped on a click, so the rows show the new value
+	local drawn = react.useState(0) -- bumped on a click, so the rows show the new value
+	-- and when the layout changes in the Line Manager itself; a drag counts at its end
+	local layout_seen = react.useState(panels_store.kept())
+	react.onStep(function()
+		local now = panels_store.kept()
+		if now ~= layout_seen:old() then layout_seen:set(now) end
+	end)
 	local ok, node = pcall(function()
 		local function changed() drawn:set(drawn:old() + 1) end
 		local function add_group(rows, title, list, enabled, widths)
