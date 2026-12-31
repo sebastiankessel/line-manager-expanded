@@ -6,6 +6,10 @@ only while it is the newest version. Older entries are in the git history. A new
 when Seb moves the version; the mod name in `modinfo.json` shows only "X.Y". Revisions in between leave
 the changelog alone. The date is the upload date, added once the version is uploaded.
 
+## Version 3.0.1 (patch, revision 23)
+
+- The Line Manager no longer shows an empty strip on the right when you make it narrow.
+
 ## Version 3.0.0 (major, revision 21, uploaded 2026-12-30)
 
 - Resize the Line Manager by its bottom right corner, and drag the bars between lines, vehicles and stops.
