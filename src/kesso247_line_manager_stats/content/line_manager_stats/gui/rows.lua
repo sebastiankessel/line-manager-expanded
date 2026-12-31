@@ -295,16 +295,27 @@ end
 
 local Replacement = react.RegisterRecipe("LmsManagerNotificationWidget", function(params)
 	local children = {}
+	local fits = false -- a vehicle row beside SJ: its figures line up from the right (column_widths.lua, FIT)
 	local ok, err = pcall(function()
 		local entity = type(params) == "table" and params.entity or params
 		-- this runs when the game draws the row, as SJ's part of it does
 		local kind = row_kind(entity)
 		if kind then children[#children + 1] = RowInfo(entity, kind == "line" and sj_line_view.icons_drawn()) end
+		fits = kind == "vehicle" and sj_line_view.active()
 	end)
 	if not ok then log.once("could not set up a row: " .. tostring(err)) end
 	local node = original(params)
 	if node ~= nil then
-		children[#children + 1] = builtin.BoxLayout{ meta = { class = "lms-icons" }, children = { node } }
+		local icons = builtin.BoxLayout{ meta = { class = "lms-icons" }, children = { node } }
+		if fits then
+			-- the same room with and without a problem icon; an image holds it open, as in icon_cell
+			icons = builtin.BoxLayout{ meta = { class = "lms-problems" }, orientation = builtin.type.Orientation.Vertical, children = {
+				builtin.ImageView{ meta = { class = "lms-problem-room" }, path = ICONS .. "health.tga",
+					scaling = builtin.type.ImageViewScaling.AutoFit },
+				icons,
+			} }
+		end
+		children[#children + 1] = icons
 	end
 	return horizontal(children, "lms-row")
 end)

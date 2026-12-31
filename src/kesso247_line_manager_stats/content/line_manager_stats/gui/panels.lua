@@ -86,7 +86,7 @@ function panels.set_least(step, cell, sj_size)
 	least.main = math.max(panels_state.WINDOW, rows) - 2 * panels_state.PAD
 	least.cell = cell - widths.PICTURE_CELL
 	least.sj = sj_size ~= nil
-	least.rows = tostring(step) .. (sj_size and " sj" or "")
+	least.rows = tostring(step) .. (sj_size and " sj fit" or "") -- "fit": sizes kept before revision 22 had wider pictures in them
 end
 
 -- MEASURING ----------------------------------------------------------------------------------------------------------

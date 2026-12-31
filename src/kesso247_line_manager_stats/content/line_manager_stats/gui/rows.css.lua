@@ -26,6 +26,9 @@ function data()
 	local own = "R::LmsManagerNotificationWidget "
 	add(own .. "BoxLayout!lms-row", { gravity = { 0, 0.5 }, innerSpacing = { 0, 0 } })
 	add(own .. "BoxLayout!lms-icons", { gravity = { 0, 0.5 } })
+	add(own .. "BoxLayout!lms-problems", { gravity = { 0, 0.5 }, innerSpacing = { 0, 0 } })
+	add(own .. "ImageView!lms-problem-room", { size = { widths.PROBLEM, 1 }, minSize = { widths.PROBLEM, 1 }, margin = { 0, 0, 0, 0 },
+		padding = { 0, 0, 0, 0 }, color = { 1, 1, 1, 0 } })
 	add(row .. "BoxLayout!lms-info", { innerSpacing = { widths.SPACING, 0 }, margin = { 0, widths.END, 0, 0 }, gravity = { 0, 0.5 } })
 	-- three 16-wide icons and their spacing: a fixed width (on the cell and its layout), so the
 	-- columns after it line up
@@ -59,20 +62,20 @@ function data()
 	add(row .. "ImageView!lms-condition", { size = { 16, 16 }, gravity = { 0, 0.5 } })
 	add(row .. "Component!lms-condition", { size = { 16, 16 } })
 	-- the age ("55 years") needs its room: the vehicle row cut it to its first letters (observed in game)
-	add(row .. "TextView!lms-age", { minSize = { 56, -1 }, textAlignment = { 0, 0.5 } })
+	add(row .. "TextView!lms-age", { minSize = { widths.AGE_FULL.small, -1 }, textAlignment = { 0, 0.5 } })
 	add(row .. "TextView!lms-age-short", { minSize = { widths.AGE.small, -1 }, textAlignment = { 0, 0.5 } })
 	if ok and type(colors) == "table" and colors.NeutralMedium then
 		add(row .. "TextView!lms-young", { color = colors.NeutralMedium })
 	end
 	-- an orange between the normal colour and the game's red ("negative"). Only a colour: it needs no room.
 	add(row .. "TextView!lms-aging", { color = ORANGE })
-	for font, age in pairs({ medium = 64, large = 74 }) do
+	for _i, font in ipairs({ "medium", "large" }) do
 		local text = "!font-" .. font .. " " .. row .. "TextView!lms-"
 		add(text .. "count", { size = { widths.COUNT[font], -1 } })
 		add(text .. "money", { size = { widths.MONEY[font], -1 } })
 		add(text .. "load", { size = { widths.LOAD[font], -1 } })
 		add(text .. "waiting", { size = { widths.WAITING[font], -1 } })
-		add(text .. "age", { minSize = { age, -1 } })
+		add(text .. "age", { minSize = { widths.AGE_FULL[font], -1 } })
 		add(text .. "age-short", { minSize = { widths.AGE[font], -1 } })
 	end
 	-- The game's own elements, in the Line Manager window only.
@@ -145,5 +148,17 @@ function data()
 	picture(under(widths.picture_class(widths.PICTURE_OTHER)), widths.PICTURE_OTHER)
 	-- no figures of ours: the game's own picture, as wide as the train up to the button's width
 	picture(under(widths.picture_class()))
+	-- Beside SJ Line Manager UI (widths.FIT): these widths are only the most. The cell fills its column, and the game's
+	-- own gap after the picture takes what a shorter picture leaves. Two classes, to win over the rules above.
+	local function fit(class) return under(widths.FIT .. "!" .. class) .. "R::VehicleManager R::VehicleIcon" end
+	for width = widths.PICTURE_CELL, widths.picture_cell(widths.STEPS), widths.PICTURE_UNIT do
+		add(fit(widths.cell_class(width)), { size = { -1, -1 }, gravity = { -1, -1 } })
+	end
+	add(fit(widths.picture_class(widths.PICTURE_SJ)) .. " Button!icon", { size = { -1, -1 } })
+	-- the ages end at the same place, so they must be as wide as each other too
+	for _i, size in ipairs(widths.SIZES) do
+		add((size == "small" and "" or "!font-" .. size .. " ") .. under(widths.FIT) .. row .. "TextView!lms-age-short",
+			{ minSize = { widths.AGE_FULL[size], -1 } })
+	end
 	return result
 end

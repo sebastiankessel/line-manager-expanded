@@ -37,6 +37,7 @@ end
 function window.classes()
 	local step = window.step()
 	local picture, cell
+	local sj = sj_line_view.active()
 	if not settings.available() then
 		picture, cell = widths.PICTURE_OTHER, widths.PICTURE_CELL
 	elseif not settings.any(settings.VEHICLE_COLUMNS) then
@@ -47,7 +48,7 @@ function window.classes()
 			if not settings.enabled(column) then hidden[#hidden + 1] = column end
 		end
 		local size = SIZE_OF[text_width.font_size()]
-		if sj_line_view.active() then
+		if sj then
 			-- SJ Line Manager UI grows the window to what its vehicle rows need, whatever line columns we show: the
 			-- picture stayed at its least there, in a window of 900 (observed in game, 2026-12-29).
 			picture, cell = widths.PICTURE_SJ, widths.picture_cell_sj(hidden, size)
@@ -55,8 +56,10 @@ function window.classes()
 			picture, cell = widths.picture(step, hidden, size), widths.picture_cell(step)
 		end
 	end
-	panels.set_least(step, cell, sj_line_view.active() and SIZE_OF[text_width.font_size()] or nil)
-	return table.concat({ widths.class(step), widths.picture_class(picture), widths.cell_class(cell) }, ", ")
+	panels.set_least(step, cell, sj and SIZE_OF[text_width.font_size()] or nil)
+	local names = { widths.class(step), widths.picture_class(picture), widths.cell_class(cell) }
+	if sj then names[#names + 1] = widths.FIT end -- the column is as wide as its pictures; the width is the most
+	return table.concat(names, ", ")
 end
 
 local function classes()
