@@ -38,7 +38,7 @@ local WAIT = 10 -- steps for the game to draw the window again after a section m
 
 local installed = false
 local failed = false
-local least = { main = panels_state.WINDOW - 2 * panels_state.PAD, cell = 0 }
+local least = { main = widths.WINDOW, cell = 0 }
 local measured = {} -- main, head and unit, from the window as drawn
 local baseline = {} -- game: the heights the game gives the sections; key: the text size they were measured with
 -- the room for names in a side panel as wide as its rows; wait: steps until the game has laid out the last change of it
@@ -82,8 +82,10 @@ end
 --- For window.lua, on every step and drawing: the least widths for the columns shown at `step`. The vehicle rows' cell
 -- grows with the window (column_widths.lua), so a side panel with them must grow too.
 function panels.set_least(step, cell, sj_size)
-	local rows = sj_size and widths.sj_pad(step, sj_size) + 130 or panels_state.WINDOW + widths.wider(step)
-	least.main = math.max(panels_state.WINDOW, rows) - 2 * panels_state.PAD
+	-- What rows.css.lua gives the window at least, without its padding. A column dragged narrower than that left an empty
+	-- strip at its right (76 of 802, observed in game, 2026-12-31).
+	least.main = widths.WINDOW + widths.wider(step)
+	if sj_size then least.main = math.max(least.main, widths.sj_pad(step, sj_size) + 130 - 2 * panels_state.PAD) end
 	least.cell = cell - widths.PICTURE_CELL
 	least.sj = sj_size ~= nil
 	least.rows = tostring(step) .. (sj_size and " sj fit" or "") -- "fit": sizes kept before revision 22 had wider pictures in them

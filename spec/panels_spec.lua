@@ -362,6 +362,21 @@ describe("the panels", function()
 		assert.is_true(own.dirty)
 	end)
 
+	it("dragged narrow, the sections still fill the least width that the stylesheet gives the window", function()
+		local widths = load_mod("column_widths")
+		for _i, sj_size in ipairs({ "none", "small", "medium", "large" }) do
+			for step = 0, widths.STEPS do
+				start()
+				set("mine", true) set("width", 100) set("height", 900)
+				drawn()
+				panels.set_least(step, widths.PICTURE_CELL, sj_size ~= "none" and sj_size or nil)
+				walk(content_instance.render(), function() end, "")
+				-- minSize of ManagerWindowContent (rows.css.lua): its padding is not in it
+				assert.is_true(panels.asked.width >= widths.WINDOW + widths.wider(step), sj_size .. " at step " .. step)
+			end
+		end
+	end)
+
 	it("beside SJ Line Manager UI the names give way only as far as the rows need", function()
 		for _i, case in ipairs({ { 560, 340 }, { 1450, 300 }, { 5000, 206 } }) do
 			start()

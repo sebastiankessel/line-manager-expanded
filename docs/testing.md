@@ -99,6 +99,7 @@ each run, look for lines starting with `[kesso247_line_manager_stats]` in
 - [ ] Off: the Line Manager looks as before
 - [ ] On, nothing dragged ("The game's" at Sizes): the window is as large as with the panels off (`the whole window at` in the log gives both sizes). Each section is about 9 units lower: that is the room for the bars and the strip with the grip. No button, the statistics line and the row for the next stop are cut
 - [ ] The first time the window opens in a game, it changes to the panels after a moment, without a jump
+- [ ] The grip dragged as far left as it goes, with and without SJ Line Manager UI, and with the side panel hidden: the sections reach the right edge of the window, no empty strip beside them; the hover buttons of a line row show in full
 - [ ] A section moved to the side: the window keeps its width and height
 - [ ] A bar makes one section taller and the other shorter; the grip resizes the window; both follow the mouse, also when it leaves the handle
 - [ ] A drag whose button is released outside the game's window (windowed mode) ends there; if it ever goes on, the next click ends it
